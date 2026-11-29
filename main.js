@@ -3,7 +3,8 @@
 window.cbReguli = (() => {
   const md = k => +k.slice(5, 7) * 100 + +k.slice(8, 10);
   const r = {
-    pretCamera: 250, pretCasa: 3000, pachetCraciun: 8000, minNoptiIarna: 2, minNoptiCraciun: 3,
+    // reducereIarna: oferta de iarnă pentru toată lumea (3.000 − 500 = 2.500 RON/noapte), în afară de nopțile de Crăciun (pachet)
+    pretCamera: 250, pretCasa: 3000, reducereIarna: 500, pachetCraciun: 7000, minNoptiIarna: 2, minNoptiCraciun: 3,
     iarna: { start: '11-01', sfarsit: '03-31' }, craciun: { start: '12-23', sfarsit: '12-27' },
     // nopți blocate (Revelion 2026/27 rezervat integral: check-in 30 dec, check-out 3 ian) — ca în backend
     blocate: [['2026-12-30', '2027-01-03']],
@@ -253,6 +254,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const phone = '40733623000';
 
+    // Paginile de oferte trimit aici cu /?mesaj=...#rezerva — completăm mesajul din formular
+    const mesajLink = new URLSearchParams(location.search).get('mesaj');
+    const noteEl = document.getElementById('note');
+    if (mesajLink && noteEl && !noteEl.value) noteEl.value = mesajLink.slice(0, 300);
+
     // Modal helpers
     const modal      = document.getElementById('modalOverlay');
     const modalClose = document.getElementById('modalClose');
@@ -341,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Calculator pret — pe nopți: iarna toată casa (pachet la Crăciun), în rest pe camere.
-    // Reducerea câștigată la brad vine din sarbatori.js prin window.xmPretNoapte (dacă există).
+    // Iarna (în afară de Crăciun) se aplică oferta de iarnă pentru toți — nu mai depinde de jocul cu bradul.
     const R = window.cbReguli;
     const lei = n => `${n.toLocaleString('ro-RO')} RON`;
     const nopti = (ci, co) => {
@@ -378,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let total = 0;
 
       if (craciun) {
-        // prețul întreg pe nopți, apoi reducerea pachetului de Crăciun (3 nopți: 9.000 → 8.000)
+        // prețul întreg pe nopți, apoi reducerea pachetului de Crăciun (3 nopți: 9.000 → 7.000)
         const intreg = craciun * R.pretCasa;
         const reducere = craciun >= 3 ? 3 * R.pretCasa - R.pachetCraciun : 0;
         randuri.push([`Toată casa de Crăciun · ${nN(craciun)} × ${lei(R.pretCasa)}`, intreg]);
@@ -386,12 +392,11 @@ document.addEventListener('DOMContentLoaded', () => {
         total += intreg - reducere;
       }
       if (iarna.length) {
-        const preturi = iarna.map(k => window.xmPretNoapte?.(k) ?? R.pretCasa);
-        const reduse  = preturi.filter(p => p < R.pretCasa).length;
-        const s = preturi.reduce((a, b) => a + b, 0);
-        randuri.push([`Toată casa · ${nN(iarna.length)} × ${lei(R.pretCasa)}`, iarna.length * R.pretCasa]);
-        if (reduse) randuri.push([`🎁 Cadoul de la brad · ${nN(reduse)}`, s - iarna.length * R.pretCasa]);
-        total += s;
+        const intreg = iarna.length * R.pretCasa;
+        const reducere = iarna.length * (R.reducereIarna || 0);
+        randuri.push([`Toată casa · ${nN(iarna.length)} × ${lei(R.pretCasa)}`, intreg]);
+        if (reducere > 0) randuri.push([`❄️ Oferta de iarnă · −${lei(R.reducereIarna)} / noapte`, -reducere]);
+        total += intreg - reducere;
       }
       if (vara) {
         const s = vara * camere * R.pretCamera;
@@ -408,9 +413,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="price-note">* Estimare orientativă${craciun || iarna.length ? ' · iarna se închiriază toată casa' : ''}</div>
       `;
-      // „Vrei reducere? Împodobește bradul” (din sarbatori.js, doar în sezon și dacă nu a câștigat deja)
-      const promo = window.xmPromoBrad?.(zile);
-      if (promo) priceEl.appendChild(promo);
     };
     window.cbRecalcPret = calcPret;
 
@@ -840,12 +842,12 @@ document.addEventListener('DOMContentLoaded', () => {
           jos = '<span class="zi-pret">–</span>';
         } else if (preaScurt(k) && k !== limita) {
           cls += ' scurt'; dis = 'disabled';
-          jos = `<span class="zi-pret">${R.esteIarna(k) ? (R.esteCraciun(k) ? 'pachet' : R.pretCasa) : pret}</span>`;
+          jos = `<span class="zi-pret">${R.esteIarna(k) ? (R.esteCraciun(k) ? 'pachet' : R.pretCasa - (R.reducereIarna || 0)) : pret}</span>`;
         } else {
           if (plin && k === limita) cls += ' plin-checkout';
           else if (R.esteIarna(k)) {
             // iarna: toată casa (la Crăciun, pachetul de 3 nopți)
-            jos = `<span class="zi-pret">${R.esteCraciun(k) ? 'pachet' : R.pretCasa}</span>`;
+            jos = `<span class="zi-pret">${R.esteCraciun(k) ? 'pachet' : R.pretCasa - (R.reducereIarna || 0)}</span>`;
             cls += ' casa';
           } else {
             jos = `<span class="zi-pret">${pret}</span>`;

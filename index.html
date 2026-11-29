@@ -937,6 +937,8 @@ html.xm-night body{ background:linear-gradient(180deg,#0b1a22,#060f13); }
 .rv-price-main{ display:flex; align-items:baseline; gap:8px; }
 .rv-price-main strong{ font-family:'Prata',serif; font-weight:400; font-size:2rem; color:var(--accent); line-height:1; }
 .rv-price-main span{ color:var(--muted); font-size:.85rem; }
+.rv-price-main s{ color:var(--muted); font-size:1.05rem; text-decoration-thickness:1.5px; }
+.rv-price-badge{ display:inline-block; margin-bottom:10px; padding:3px 12px; border-radius:999px; background:rgba(214,179,106,.16); color:var(--accent); font-size:.74rem; letter-spacing:1px; }
 .rv-price-sub{ margin-top:10px; color:var(--text); font-size:.86rem; font-weight:600; }
 .rv-price-note{ margin-top:6px; color:var(--muted); font-size:.78rem; line-height:1.5; }
 .rv-facts{ margin-top:28px; }
@@ -1737,6 +1739,12 @@ a:focus, button:focus{
 @media (max-width: 600px){
   .zona-grid{ grid-template-columns:1fr; }
 }
+.zona-more{ text-align:center; margin-top:22px !important; }
+
+/* Linkuri spre paginile de oferte și ghiduri (subsol) */
+.footer-pages{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 18px; margin:14px 0 4px; font-size:.74rem; letter-spacing:1px; }
+.footer-pages a{ color:var(--muted); }
+.footer-pages a:hover{ color:var(--accent); }
 
 /* Footer social */
 .footer-social{
@@ -2107,8 +2115,8 @@ html{ -webkit-tap-highlight-color: transparent; }
           <p>Munții Bucovinei, vibe de postcard.</p>
         </div>
         <div class="feature reveal" data-delay="380">
-          <div class="feature-top"><svg class="icon" aria-hidden="true"><use href="#bed"></use></svg><h3>Confort</h3></div>
-          <p>Cazare tihnită, curățenie și atmosferă caldă.</p>
+          <div class="feature-top"><svg class="icon" aria-hidden="true"><use href="#user"></use></svg><h3>Salon de evenimente</h3></div>
+          <p>Salon mare, de aproximativ 80 de persoane, pentru mese festive și <a href="/cabana-grupuri-teambuilding/" style="color:var(--accent)">evenimente</a>.</p>
         </div>
       </div>
     </div>
@@ -2130,7 +2138,8 @@ html{ -webkit-tap-highlight-color: transparent; }
 
             <!-- prețul se schimbă după sezon (main.js ascunde blocul care nu e valabil azi) -->
             <div class="rv-price" data-sezon="iarna">
-              <div class="rv-price-main"><strong>3.000 RON</strong><span>/ noapte</span></div>
+              <div class="rv-price-badge">❄️ Ofertă de iarnă · −500 RON / noapte</div>
+              <div class="rv-price-main"><s>3.000</s><strong>2.500 RON</strong><span>/ noapte</span></div>
               <div class="rv-price-sub">Toată casa doar pentru voi · până la 14 persoane</div>
               <div class="rv-price-note">Noiembrie – martie se închiriază doar casa întreagă, minim 2 nopți.</div>
             </div>
@@ -2285,6 +2294,7 @@ html{ -webkit-tap-highlight-color: transparent; }
           <span class="zona-dist"><svg class="icon" aria-hidden="true"><use href="#car"></use></svg> ~1 oră</span>
         </div>
       </div>
+      <p class="zona-more reveal"><a class="btn" href="/ce-vizitezi-in-bucovina/">Ghidul complet + itinerar de 3 zile ›</a></p>
     </div>
   </section>
 
@@ -2384,6 +2394,12 @@ html{ -webkit-tap-highlight-color: transparent; }
           <svg class="icon" aria-hidden="true"><use href="#instagram"></use></svg>
         </a>
       </div>
+      <nav class="footer-pages" aria-label="Oferte și ghiduri">
+        <a href="/craciun-la-munte/">Crăciun la munte</a>
+        <a href="/cazare-iarna-bucovina/">Cazare iarna în Bucovina</a>
+        <a href="/cabana-grupuri-teambuilding/">Grupuri &amp; teambuilding</a>
+        <a href="/ce-vizitezi-in-bucovina/">Ce vizitezi în Bucovina</a>
+      </nav>
       <p style="margin-top:10px;">
         <a href="/privacy.html">Politică de confidențialitate</a>
       </p>

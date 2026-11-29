@@ -10,8 +10,6 @@
 
   /* ---------- CONFIGURARE ---------- */
   const SEZON = { start: [11, 15], sfarsit: [1, 10] };  // [luna, zi] — decorul apare în intervalul ăsta
-  // Perioada premiului de la brad (folosită la calculul prețului). Nopțile de Crăciun sunt excluse: pentru ele e pachetul de Crăciun.
-  const PERIOADA_SARBATORI = { start: [11, 30], sfarsit: [1, 10], exclus: [[12, 23], [12, 27]], text: '30 nov – 22 dec și 28 dec – 10 ian' };
 
   const API = 'https://cheile-branistei-backend-production.up.railway.app/api';
   const URL_SITE = 'https://cheilebranistei.ro/';
@@ -20,11 +18,11 @@
   const CADOU = {
     activPanaLa: '2027-01-08',                  // ultima zi în care jocul apare (minim 2 nopți până pe 10 ian)
     reducere:  '-500 RON',
-    perioada:  '30 nov – 22 dec și 28 dec – 10 ian',
+    perioada:  'Noiembrie – martie · în afară de Crăciun',
     pret:      { vechi: '3.000', nou: '2.500', unitate: 'pe noapte · închiriere integrală', economie: 'Economisești 1.000 RON la 2 nopți' },
-    conditii:  'Reducerea se aplică la închirierea integrală a casei, pentru minim 2 nopți, între 30 noiembrie – 22 decembrie și 28 decembrie – 10 ianuarie. Pentru Crăciun (23 – 27 decembrie) avem pachetul de Crăciun. Revelionul este deja rezervat integral.',
-    mesajRezervare: 'Cadoul de la brad 🎁 — 500 RON/noapte reducere, închiriere integrală, minim 2 nopți (30 nov – 22 dec sau 28 dec – 10 ian)',
-    whatsapp: 'Bună! Am câștigat cadoul de la brad 🎁 (500 RON/noapte reducere la închirierea integrală, minim 2 nopți) și aș dori detalii.',
+    conditii:  'Oferta de iarnă: toată casa la 2.500 RON pe noapte în loc de 3.000 RON, minim 2 nopți, din noiembrie până în martie. Pentru Crăciun (23 – 27 decembrie) avem pachetul de Crăciun: 7.000 RON pentru 3 nopți. Revelionul este deja rezervat integral.',
+    mesajRezervare: 'Oferta de iarnă ❄️ — toată casa la 2.500 RON/noapte, minim 2 nopți',
+    whatsapp: 'Bună! Am văzut Oferta de iarnă ❄️ (toată casa la 2.500 RON/noapte, minim 2 nopți) și aș dori detalii.',
   };
 
   // Oferta de Crăciun (butonul din hero): pachet toată casa, 3 nopți, în jurul Crăciunului
@@ -44,10 +42,10 @@
       ['fire',          'Seri la foc în foișor',       'Grătar, povești și cer înstelat.'],
       ['xm-snowflake',  'Pârtia Rarău la 35 de minute','Schi ziua, liniște seara.'],
     ],
-    pret:     { vechi: '9.000', nou: '8.000', unitate: 'pachet 3 nopți · toată casa', economie: 'Economisești 1.000 RON' },
+    pret:     { vechi: '8.000', nou: '7.000', unitate: 'pachet 3 nopți · toată casa', economie: 'Economisești 1.000 RON' },
     conditii: 'Pachet pentru închirierea integrală a casei, 3 nopți în perioada Crăciunului (în limita disponibilității).',
-    mesajRezervare: 'Doresc Oferta de Crăciun 🎄 — toată casa, pachet 3 nopți (8.000 RON)',
-    whatsapp: 'Bună! Aș dori detalii despre Oferta de Crăciun 🎄 (toată casa, pachet 3 nopți, 8.000 RON)',
+    mesajRezervare: 'Doresc Oferta de Crăciun 🎄 — toată casa, pachet 3 nopți (7.000 RON)',
+    whatsapp: 'Bună! Aș dori detalii despre Oferta de Crăciun 🎄 (toată casa, pachet 3 nopți, 7.000 RON)',
   };
 
   const TELEFON_WA = '40733623000';
@@ -68,34 +66,6 @@
 
   const AN = azi.getMonth() === 0 ? azi.getFullYear() - 1 : azi.getFullYear();
   const CRACIUN = new Date(AN, 11, 24);
-
-  // Prețul unei nopți cu premiul de la brad (folosit de calculatorul de preț din main.js).
-  // null = fără reducere (nu a câștigat sau noaptea nu e în perioada premiului).
-  const noapteCuPremiu = k => {
-    const P = PERIOADA_SARBATORI, md = +k.slice(5, 7) * 100 + +k.slice(8, 10);
-    const start = `${AN}-${String(P.start[0]).padStart(2, '0')}-${String(P.start[1]).padStart(2, '0')}`;
-    const sfarsit = `${AN + 1}-${String(P.sfarsit[0]).padStart(2, '0')}-${String(P.sfarsit[1]).padStart(2, '0')}`;
-    if (k < start || k >= sfarsit) return false;
-    return !(md >= P.exclus[0][0] * 100 + P.exclus[0][1] && md <= P.exclus[1][0] * 100 + P.exclus[1][1]);
-  };
-  const aCastigat = () => stoc.get(localStorage, 'xm-cadou') === '1';
-  const reducerePeNoapte = () => +CADOU.pret.vechi.replace('.', '') - +CADOU.pret.nou.replace('.', '');
-
-  window.xmPretNoapte = k => aCastigat() && noapteCuPremiu(k) ? +CADOU.pret.nou.replace('.', '') : null;
-
-  // Sub prețul din formular: „Vrei reducere? Împodobește bradul” — doar dacă nu a câștigat încă
-  // și perioada aleasă are nopți în perioada premiului. Întoarce un element sau null.
-  window.xmPromoBrad = zile => {
-    if (aCastigat() || !stare.deschideJoc) return null;
-    const n = zile.filter(noapteCuPremiu).length;
-    if (!n) return null;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'xm-promo';
-    b.innerHTML = `<span class="xm-promo-ico">🎄</span><span><strong>Vrei ${(n * reducerePeNoapte()).toLocaleString('ro-RO')} RON reducere?</strong>Împodobește bradul și câștigi ${reducerePeNoapte()} RON pe noapte</span><span class="xm-promo-go">›</span>`;
-    b.addEventListener('click', () => stare.deschideJoc());
-    return b;
-  };
 
   // Stare comună (modul „Seară de iarnă” influențează ninsoarea)
   const stare = { noapte: false, reinit: null, deschideOferta: null, deschideJoc: null };
@@ -217,13 +187,6 @@ html.xm-modal body{overflow:hidden}
 .xm-ins small{font-size:.5em;letter-spacing:1px;margin-top:2px;font-weight:700}
 .xm-badge{width:64px;height:64px;font-size:.92rem}
 .xm-save{display:block;margin-top:4px;font-style:normal;font-size:.74rem;font-weight:600;color:#8fe0a8}
-/* „Vrei reducere? Împodobește bradul” sub prețul din formular */
-.xm-promo{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(226,96,106,.45);background:linear-gradient(135deg,rgba(168,40,52,.35),rgba(168,40,52,.12));color:var(--text);text-align:left;cursor:pointer;font-family:inherit;transition:transform .18s ease,border-color .18s ease}
-.xm-promo:hover{transform:translateY(-1px);border-color:rgba(243,220,157,.6)}
-.xm-promo-ico{font-size:1.4rem;line-height:1}
-.xm-promo strong{display:block;color:#f3dc9d;font-size:.88rem}
-.xm-promo span:nth-child(2){flex:1;font-size:.76rem;color:var(--muted);line-height:1.4}
-.xm-promo-go{font-size:1.5rem;color:#f3dc9d;line-height:1}
 /* Revelion — sold out */
 .xm-nye{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:14px;text-align:left;border:1px dashed rgba(243,220,157,.4);background:radial-gradient(240px 120px at 20% 50%,rgba(243,220,157,.10),transparent 70%),rgba(0,0,0,.2);overflow:hidden}
 .xm-nye-art{flex:0 0 74px;width:74px;height:auto}
@@ -1337,13 +1300,13 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
     <button type="button" class="btn primary full xm-open">${ico('xm-gift')} Deschide cadoul</button>
   </div>
   <div class="xm-stage xm-j3" data-wide hidden>
-    <div class="xm-kicker">Cadoul tău de sărbători</div>
+    <div class="xm-kicker">🎁 Ai deblocat Oferta de iarnă!</div>
     <div class="xm-big">${insigna(CADOU.reducere)}</div>
-    <h3>500 RON reducere pe noapte la închirierea întregii case</h3>
+    <h3>Toată casa la 2.500 RON pe noapte</h3>
     <div class="xm-period">${ico('calendar-check')} ${CADOU.perioada}</div>
     <ul class="xm-list">
       <li style="animation-delay:120ms">${ico('xm-house')}<div><strong>Toată casa doar pentru voi</strong><span>Închiriere integrală — perfectă pentru familie sau prieteni.</span></div></li>
-      <li style="animation-delay:210ms">${ico('moon')}<div><strong>Minim 2 nopți</strong><span>Alegi tu zilele: ${CADOU.perioada}.</span></div></li>
+      <li style="animation-delay:210ms">${ico('moon')}<div><strong>Minim 2 nopți</strong><span>Alegi tu zilele, din noiembrie până în martie. De Crăciun avem pachetul de 7.000 RON / 3 nopți.</span></div></li>
       <li style="animation-delay:300ms">${ico('xm-tree')}<div><strong>Casă de sărbătoare</strong><span>Brad împodobit, seri la foc în foișor și liniște la munte.</span></div></li>
     </ul>
     <div class="xm-price">
@@ -1352,7 +1315,7 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
     </div>
     <p class="xm-terms">${CADOU.conditii}</p>
     <div class="xm-actions">
-      <button type="button" class="btn primary full xm-book">${ico('calendar-check')} Revendică reducerea</button>
+      <button type="button" class="btn primary full xm-book">${ico('calendar-check')} Rezervă cu oferta de iarnă</button>
       <a class="btn full" href="${linkWA(CADOU.whatsapp)}" target="_blank" rel="noopener">${ico('whatsapp')} Întreabă pe WhatsApp</a>
     </div>
   </div>`;
@@ -1364,7 +1327,6 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
 
     brad(w.body.querySelector('.xm-j1'), () => {
       stoc.set(localStorage, 'xm-cadou', '1');
-      window.cbRecalcPret?.();                  // prețul din formular trece pe reducere
       actualizeazaFab();
       w.etapa(2);
     });
@@ -1379,7 +1341,7 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
     fab.className = 'xm-fab';
     document.body.appendChild(fab);
     const actualizeazaFab = () => {
-      const tip = castigat() ? 'Cadoul tău: -500 RON/noapte 🎁' : 'Împodobește bradul și câștigă 🎄';
+      const tip = castigat() ? 'Oferta de iarnă: 2.500 RON/noapte ❄️' : 'Împodobește bradul și vezi surpriza 🎄';
       fab.setAttribute('aria-label', tip);
       fab.innerHTML = `${ico('xm-gift')}<span class="xm-fab-tip">${tip}</span>`;
     };

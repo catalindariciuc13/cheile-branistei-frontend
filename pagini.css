@@ -1,0 +1,117 @@
+/* =========================
+   PAGINI DE CONȚINUT (oferte, ghiduri) — același stil ca index.html
+   ========================= */
+
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/montserrat-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/montserrat-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Prata';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/prata-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#102a21; --bg2:#0b1f19;
+  --card:rgba(255,255,255,.06);
+  --text:#f5f1e8; --muted:rgba(245,241,232,.74);
+  --line:rgba(245,241,232,.14);
+  --accent:#d6b36a;
+  --shadow:0 18px 55px rgba(0,0,0,.38);
+  --radius:18px; --max:880px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:
+    radial-gradient(1100px 600px at 15% 0%, rgba(214,179,106,.10), transparent 62%),
+    radial-gradient(900px 520px at 90% 10%, rgba(255,255,255,.05), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+  color:var(--text);
+  line-height:1.7;
+}
+a{color:var(--accent)}
+img{max-width:100%;display:block}
+.wrap{width:min(var(--max),92vw);margin:0 auto}
+h1,h2,h3{font-family:'Prata',serif;font-weight:400;letter-spacing:1px;color:var(--accent);margin:0;line-height:1.3}
+
+/* bara de sus */
+.pg-nav{position:sticky;top:0;z-index:10;background:rgba(11,31,25,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pg-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;width:min(1050px,92vw)}
+.pg-nav img{height:42px;width:auto}
+.pg-nav-links{display:flex;align-items:center;gap:22px}
+.pg-nav-links a{color:var(--text);text-decoration:none;font-size:.74rem;letter-spacing:2px;text-transform:uppercase}
+.pg-nav-links a:hover{color:var(--accent)}
+@media (max-width:640px){.pg-nav-links a:not(.btn){display:none}}
+
+/* butoane */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:.85rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--text);font-size:.76rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-family:inherit;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(214,179,106,.6)}
+.btn.primary{color:#10241c;border-color:rgba(214,179,106,.8);background:linear-gradient(180deg,#ddbc77,#c6a054);font-weight:600}
+.pg-nav .btn{padding:.6rem 1rem;font-size:.7rem}
+
+/* hero */
+.pg-hero{position:relative;min-height:min(62vh,520px);display:flex;align-items:flex-end;overflow:hidden}
+.pg-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,25,.15) 0%,rgba(11,31,25,.55) 55%,var(--bg) 100%)}
+.pg-hero .wrap{position:relative;z-index:1;padding:0 0 34px}
+.pg-kicker{display:inline-block;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.pg-hero h1{font-size:clamp(1.8rem,4.6vw,2.9rem);color:var(--text);text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.pg-hero p{margin:12px 0 0;max-width:60ch;color:var(--text);font-size:1.02rem;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+
+/* conținut */
+.crumbs{font-size:.74rem;color:var(--muted);margin:18px 0 0}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.pg-body{padding:10px 0 60px}
+.pg-body section{margin-top:46px}
+.pg-body h2{font-size:clamp(1.35rem,3vw,1.75rem);margin-bottom:14px}
+.pg-body h3{font-size:1.08rem;margin-bottom:6px}
+.pg-body p{margin:0 0 14px;color:var(--muted)}
+.pg-body p strong,.pg-body li strong{color:var(--text);font-weight:600}
+.pg-body ul{padding-left:1.2rem;color:var(--muted);margin:0 0 14px}
+.pg-body li{margin-bottom:6px}
+.divider{width:64px;height:2px;background:rgba(214,179,106,.85);margin:0 0 18px;border-radius:2px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 8px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid .card{box-shadow:none}
+.dist{display:inline-block;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(214,179,106,.35);border-radius:999px;padding:2px 10px;margin:0 0 14px}
+
+/* preț */
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:4px 0 14px}
+.price s{color:var(--muted);font-size:1rem}
+.price strong{font-family:'Prata',serif;font-weight:400;font-size:2.1rem;color:var(--accent);line-height:1}
+.price span{color:var(--muted);font-size:.86rem}
+.save{display:inline-block;background:rgba(214,179,106,.16);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:.78rem;letter-spacing:1px;margin-bottom:14px}
+.sold{display:inline-block;background:rgba(200,70,60,.18);color:#f0a497;border:1px solid rgba(240,164,151,.4);border-radius:999px;padding:2px 12px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;vertical-align:middle;margin-left:6px}
+
+/* poze în pagină */
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:6px 0 4px}
+.pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+
+/* întrebări frecvente */
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details summary{cursor:pointer;color:var(--text);font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--accent);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0}
+
+/* chemare la rezervare */
+.cta{text-align:center;padding:30px 22px}
+.cta h2{margin-bottom:8px}
+.cta p{margin:0 auto 20px;max-width:52ch}
+.cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+/* alte pagini */
+.more a{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s}
+.more a:hover{border-color:rgba(214,179,106,.55)}
+.more a span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+
+/* subsol */
+.pg-footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;font-size:.78rem;color:var(--muted)}
+.pg-footer p{margin:4px 0}
+.pg-footer a{color:var(--muted)}
+.pg-footer .legal{font-size:.68rem;color:rgba(245,241,232,.4);letter-spacing:1px}
+
+/* WhatsApp plutitor */
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.wa svg{width:28px;height:28px;fill:#fff}
