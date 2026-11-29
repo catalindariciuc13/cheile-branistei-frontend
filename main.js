@@ -285,6 +285,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       img.alt = btn.querySelector('img')?.alt || 'Imagine galerie';
       if (counter) counter.textContent = `${idx + 1} / ${btns.length}`;
+      const nou = document.getElementById('lbNou');      // eticheta „NOU” și pe poza mare
+      if (nou) nou.hidden = !btn.hasAttribute('data-nou');
       lb.classList.add('open');
       lb.setAttribute('aria-hidden', 'false');
 

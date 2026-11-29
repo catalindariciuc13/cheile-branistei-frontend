@@ -1493,6 +1493,19 @@ a:focus, button:focus{
 }
 .car-track::-webkit-scrollbar{ display:none; }
 
+/* eticheta „NOU” pe pozele din galerie cu data-nou (ex. foișoarele noi) */
+.car-card[data-nou]{ position:relative; }
+.car-card[data-nou]::before, .lb-nou{
+  content:"NOU"; position:absolute; top:10px; left:10px; z-index:2; pointer-events:none;
+  padding:4px 10px; border-radius:999px;
+  background:linear-gradient(180deg,#ddbc77,#c6a054); color:#10241c;
+  font:700 .68rem/1 'Montserrat',sans-serif; letter-spacing:1.5px;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+/* aceeași etichetă și pe poza mare (lightbox), dacă poza deschisă are data-nou */
+.lb-poza{ position:relative; display:inline-block; line-height:0; }
+.lb-nou{ top:16px; left:16px; padding:6px 14px; font-size:.78rem; line-height:1; }
+.lb-nou[hidden]{ display:none; }
 .car-card{
   scroll-snap-align: start;
   border: 1px solid rgba(245,241,232,.14);
@@ -2257,31 +2270,31 @@ html{ -webkit-tap-highlight-color: transparent; }
       <div class="carousel" data-carousel>
         <button class="car-btn prev" type="button" aria-label="Înapoi" data-prev>‹</button>
         <div class="car-track" data-track>
-          <button class="car-card" type="button" data-gallery-btn data-src="outside.webp" aria-label="Foto 1"><img src="outside-thumb.webp" alt="Exterior Cheile Braniștei" width="1200" height="900" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="interior2.webp" aria-label="Foto 2"><img src="interior2-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="interior4.webp" aria-label="Foto 3"><img src="interior4-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="interior1.webp" aria-label="Foto 4"><img src="interior1-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="camera2.webp" aria-label="Foto 5"><img src="camera2-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="camera5.webp" aria-label="Foto 6"><img src="camera5-thumb.webp" alt="Salon" width="1200" height="900" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="camera6.webp" aria-label="Foto 7"><img src="camera6-thumb.webp" alt="Salon" width="1200" height="900" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="hol.webp" aria-label="Foto 8"><img src="hol-thumb.webp" alt="Hol Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="garden.webp" aria-label="Foto 9"><img src="garden-thumb.webp" alt="Curte Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="camera-iarna.jpg" data-iarna aria-label="Foto 10"><img src="camera-iarna-thumb.jpg" alt="Cameră dublă cu priveliște spre munții înzăpeziți" width="525" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="salon-hol.jpg" aria-label="Foto 11"><img src="salon-hol-thumb.jpg" alt="Salonul și zona de zi" width="700" height="525" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="salon-mare.jpg" aria-label="Foto 12"><img src="salon-mare-thumb.jpg" alt="Salonul mare pentru mese și evenimente" width="700" height="525" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="salon-brad.jpg" data-iarna aria-label="Foto 13"><img src="salon-brad-thumb.jpg" alt="Salonul cu bradul de Crăciun" width="700" height="525" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="hero-iarna.jpg" data-iarna aria-label="Foto 14"><img src="iarna-noapte-thumb.jpg" alt="Casa Cheile Braniștei luminată, într-o seară de iarnă" width="700" height="525" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-ciubar.jpg" data-iarna aria-label="Foto 15"><img src="iarna-ciubar-thumb.jpg" alt="Casa iarna, cu ciubărul în curte" width="525" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-curte.jpg" data-iarna aria-label="Foto 16"><img src="iarna-curte-thumb.jpg" alt="Curtea acoperită de zăpadă, cu foișoarele" width="525" height="700" loading="lazy"></button>
-          <!-- poze de iarnă, noiembrie 2026 -->
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-fatada.webp" data-iarna aria-label="Foto 17"><img src="iarna-fatada-thumb.webp" alt="Fațada casei Cheile Braniștei, acoperită de zăpadă" width="700" height="526" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-poarta.webp" data-iarna aria-label="Foto 18"><img src="iarna-poarta-thumb.webp" alt="Casa văzută de la poartă, cu munții înzăpeziți în spate" width="654" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-ciubar-lumini.webp" data-iarna aria-label="Foto 19"><img src="iarna-ciubar-lumini-thumb.webp" alt="Ciubărul sub foișor, cu ghirlanda de becuri" width="526" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-alee.webp" data-iarna aria-label="Foto 20"><img src="iarna-alee-thumb.webp" alt="Casa și aleea înzăpezită" width="526" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-curte-ciubar.webp" data-iarna aria-label="Foto 21"><img src="iarna-curte-ciubar-thumb.webp" alt="Curtea cu foișorul, ciubărul și casa" width="526" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-foisoare.webp" data-iarna aria-label="Foto 22"><img src="iarna-foisoare-thumb.webp" alt="Foișoarele din curte, sub zăpadă" width="700" height="526" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-foisor-mare.webp" data-iarna aria-label="Foto 23"><img src="iarna-foisor-mare-thumb.webp" alt="Foișorul mare, cu muntele în spate" width="700" height="526" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-rau.webp" data-iarna aria-label="Foto 24"><img src="iarna-rau-thumb.webp" alt="Râul de lângă casă, iarna" width="700" height="526" loading="lazy"></button>
+          <!-- ordinea: pozele cele mai noi primele (actualizat noiembrie 2026) -->
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-fatada.webp" data-iarna aria-label="Foto 1"><img src="iarna-fatada-thumb.webp" alt="Fațada casei Cheile Braniștei, acoperită de zăpadă" width="700" height="526" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-poarta.webp" data-iarna aria-label="Foto 2"><img src="iarna-poarta-thumb.webp" alt="Casa văzută de la poartă, cu munții înzăpeziți în spate" width="654" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-ciubar-lumini.webp" data-iarna aria-label="Foto 3"><img src="iarna-ciubar-lumini-thumb.webp" alt="Ciubărul sub foișor, cu ghirlanda de becuri" width="526" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="hero-iarna.jpg" data-iarna aria-label="Foto 4"><img src="iarna-noapte-thumb.jpg" alt="Casa Cheile Braniștei luminată, într-o seară de iarnă" width="700" height="525" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-curte-ciubar.webp" data-iarna aria-label="Foto 5"><img src="iarna-curte-ciubar-thumb.webp" alt="Curtea cu foișorul, ciubărul și casa" width="526" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-foisor-mare.webp" data-iarna data-nou aria-label="Foto 6"><img src="iarna-foisor-mare-thumb.webp" alt="Foișorul mare, cu muntele în spate" width="700" height="526" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-cuptor.webp" data-iarna data-nou aria-label="Foto 7"><img src="iarna-cuptor-thumb.webp" alt="Cuptorul de cărămidă și grătarul din foișorul nou" width="525" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-foisor-mese.webp" data-iarna data-nou aria-label="Foto 8"><img src="iarna-foisor-mese-thumb.webp" alt="Foișorul nou cu masă lungă și ferestre spre râu" width="682" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-foisoare.webp" data-iarna data-nou aria-label="Foto 9"><img src="iarna-foisoare-thumb.webp" alt="Foișoarele din curte, sub zăpadă" width="700" height="526" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-rau.webp" data-iarna aria-label="Foto 10"><img src="iarna-rau-thumb.webp" alt="Râul de lângă casă, iarna" width="700" height="526" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="iarna-alee.webp" data-iarna aria-label="Foto 11"><img src="iarna-alee-thumb.webp" alt="Casa și aleea înzăpezită" width="526" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="salon-masa-lunga.webp" aria-label="Foto 12"><img src="salon-masa-lunga-thumb.webp" alt="Salonul mare cu masa lungă și grinzi de lemn" width="525" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="salon-masa-fereastra.webp" aria-label="Foto 13"><img src="salon-masa-fereastra-thumb.webp" alt="Masă în salon, lângă fereastra cu priveliște spre curte" width="525" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="salon-mese.webp" aria-label="Foto 14"><img src="salon-mese-thumb.webp" alt="Salonul de mese, cu ferestre mari" width="525" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="bucatarie.webp" aria-label="Foto 15"><img src="bucatarie-thumb.webp" alt="Bucătăria" width="525" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="salon-mare.jpg" aria-label="Foto 16"><img src="salon-mare-thumb.jpg" alt="Salonul mare pentru mese și evenimente" width="700" height="525" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="salon-brad.jpg" data-iarna aria-label="Foto 17"><img src="salon-brad-thumb.jpg" alt="Salonul cu bradul de Crăciun" width="700" height="525" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="camera-iarna.jpg" data-iarna aria-label="Foto 18"><img src="camera-iarna-thumb.jpg" alt="Cameră dublă cu priveliște spre munții înzăpeziți" width="525" height="700" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="interior2.webp" aria-label="Foto 19"><img src="interior2-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="interior4.webp" aria-label="Foto 20"><img src="interior4-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="camera2.webp" aria-label="Foto 21"><img src="camera2-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="garden.webp" aria-label="Foto 22"><img src="garden-thumb.webp" alt="Curte Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="hol.webp" aria-label="Foto 23"><img src="hol-thumb.webp" alt="Hol Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
+          <button class="car-card" type="button" data-gallery-btn data-src="outside.webp" aria-label="Foto 24"><img src="outside-thumb.webp" alt="Exterior Cheile Braniștei" width="1200" height="900" loading="lazy"></button>
         </div>
         <button class="car-btn next" type="button" aria-label="Înainte" data-next>›</button>
       </div>
@@ -2452,7 +2465,7 @@ html{ -webkit-tap-highlight-color: transparent; }
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-close close" id="lbClose" aria-label="Închide">✕</button>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="Poza anterioară">‹</button>
-    <img id="lbImg" alt="Imagine galerie">
+    <div class="lb-poza"><img id="lbImg" alt="Imagine galerie"><span class="lb-nou" id="lbNou" hidden>NOU</span></div>
     <button class="lb-nav lb-next" id="lbNext" aria-label="Poza următoare">›</button>
     <div class="lb-counter" id="lbCounter"></div>
   </div>
