@@ -108,9 +108,9 @@ details p{margin:10px 0 0}
 
 /* subsol */
 .pg-footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;font-size:.78rem;color:var(--muted)}
-.pg-footer p{margin:4px 0}
+.pg-footer p{margin:10px 0;line-height:1.7}
 .pg-footer a{color:var(--muted)}
-.pg-footer .legal{font-size:.68rem;color:rgba(245,241,232,.4);letter-spacing:1px}
+.pg-footer .legal{margin-top:16px;font-size:.68rem;color:rgba(245,241,232,.4);letter-spacing:1px}
 
 /* =========================
    TEMA DE SĂRBĂTORI (clasele vin din pagini.js, ca pe pagina principală)
