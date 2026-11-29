@@ -43,6 +43,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   // API-ul (Railway) și CDN-urile nu se cache-uiesc — doar fișierele proprii, doar GET
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // video-urile (cereri parțiale, fișiere mari) le lasă browserul să le gestioneze singur
+  if (url.pathname.startsWith('/video/')) return;
 
   e.respondWith(
     fetch(e.request)

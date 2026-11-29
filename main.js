@@ -20,6 +20,106 @@ window.cbReguli = (() => {
 document.addEventListener('DOMContentLoaded', () => {
 
   /* =========================
+     0) VIDEO DE IARNĂ ÎN HERO — doar pe ecrane late și în sezon; nu pe „economizor de date” sau „mai puțină mișcare”.
+        Cât hero-ul e pe ecran și video-ul rulează: clasa hero-video-on (fără blur, ninsoarea în pauză).
+        Când derulezi mai jos: video-ul se oprește, ninsoarea revine.
+     ========================= */
+  (() => {
+    const hero = document.querySelector('.hero');
+    const h = document.documentElement;
+    // decizia (sezon, ecran lat, fără „mai puțină mișcare”/economizor de date) e luată în <head>: clasa cu-video-hero
+    if (!hero || !h.classList.contains('cu-video-hero')) return;
+
+    // Bucla fără nicio oprire: video-ul nu e „derulat înapoi” la final (asta agăța), ci lipit de el însuși în continuare,
+    // într-un flux fără sfârșit (Media Source Extensions): tur 1, tur 2, tur 3… pe aceeași linie de timp; turele deja
+    // văzute se șterg din memorie. Fișierul iarna-lat-flux.mp4 e MP4 fragmentat, fără cadrul final dublat (se leagă exact
+    // de primul). Dacă browserul nu știe MSE: se descarcă întreg în memorie și rulează cu bucla obișnuită.
+    // Până pornește se vede fundalul hero-ului, care e chiar primul cadru din video.
+    const v = document.createElement('video');
+    v.className = 'hero-video';
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.preload = 'auto';
+    v.style.opacity = '0';
+    hero.prepend(v);
+
+    let incarcat = false, ruleaza = false;
+    const porneste = () => {
+      if (!incarcat || ruleaza) return;
+      ruleaza = true;
+      v.play().then(() => h.classList.add('hero-video-on'))
+        .catch(() => { ruleaza = false; });      // dacă browserul nu pornește video-ul, rămâne poza
+    };
+    const opreste = () => {
+      if (!ruleaza) return;
+      ruleaza = false;
+      v.pause();
+      h.classList.remove('hero-video-on');
+    };
+    v.addEventListener('playing', () => {
+      hero.classList.add('are-video');
+      h.classList.add('hero-video-on');
+      v.style.transition = 'opacity .45s ease';
+      v.style.opacity = '1';
+    }, { once: true });
+    const gata = () => { incarcat = true; actualizeaza(); };
+
+    const SRC = '/video/iarna-lat.mp4', FLUX = '/video/iarna-lat-flux.mp4';
+    const MIME = 'video/mp4; codecs="avc1.64001F"';            // H.264 High 3.1 — ca în fișier
+    const bucla = () => {                       // varianta de rezervă: întreg în memorie + bucla obișnuită
+      v.loop = true;
+      fetch(SRC).then(r => { if (!r.ok) throw 0; return r.blob(); })
+        .then(b => { v.src = URL.createObjectURL(b); })
+        .catch(() => { v.src = SRC; })
+        .finally(gata);
+    };
+
+    if (!(window.MediaSource && MediaSource.isTypeSupported(MIME))) bucla();
+    else fetch(FLUX).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(buf => {
+      const ms = new MediaSource();
+      v.src = URL.createObjectURL(ms);
+      ms.addEventListener('sourceopen', () => {
+        const sb = ms.addSourceBuffer(MIME);
+        sb.mode = 'segments';
+        let D = 0, urmator = 0;                  // durata unui tur; unde începe următorul tur pe linia de timp
+        const adaugaTur = () => { sb.timestampOffset = urmator; sb.appendBuffer(buf.slice(0)); };
+        sb.addEventListener('updateend', () => {
+          if (!D) {                              // primul tur e în memorie: aflăm durata exactă și pornim
+            // primul cadru nu începe la 0 (compresia îl decalează puțin): un tur = capăt − început,
+            // iar fiecare tur nou se așază exact după precedentul, cadru lângă cadru
+            const start = sb.buffered.start(0);
+            D = sb.buffered.end(sb.buffered.length - 1) - start;
+            urmator = D;
+            v.currentTime = start;
+            gata();
+          }
+        });
+        sb.addEventListener('error', () => {});
+        // cu ~9 s înainte de capăt, lipim încă un tur; turele trecute (mai vechi de 5 s) le ștergem
+        v.addEventListener('timeupdate', () => {
+          if (!D || sb.updating || ms.readyState !== 'open') return;
+          const capat = sb.buffered.length ? sb.buffered.end(sb.buffered.length - 1) : 0;
+          if (capat - v.currentTime < 9) { adaugaTur(); urmator += D; return; }
+          const inceput = sb.buffered.length ? sb.buffered.start(0) : 0;
+          if (v.currentTime - inceput > 20) sb.remove(inceput, v.currentTime - 5);
+        });
+        adaugaTur();
+      }, { once: true });
+    }).catch(bucla);
+
+    // rulează doar cât hero-ul e pe ecran și nu e deschisă o fereastră peste el (jocul cu bradul, galeria etc.)
+    let peEcran = true;
+    const actualizeaza = () => {
+      const acoperit = document.querySelector('.xm-overlay.open, .modal-overlay.open, .lightbox.open, .mobile-menu.open');
+      if (peEcran && !acoperit) porneste(); else opreste();
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+      peEcran = e.isIntersecting; actualizeaza();
+    }, { threshold: .15 }).observe(hero);
+    setInterval(actualizeaza, 700);
+  })();
+
+  /* =========================
      1) HERO reveal on scroll
      ========================= */
   (() => {

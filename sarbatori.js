@@ -336,6 +336,10 @@ html.xm-on body{background:radial-gradient(800px 520px at 100% 22%,rgba(168,40,5
 
 .xm-iarna{background:radial-gradient(700px 320px at 50% 0%,rgba(168,40,52,.14),transparent 70%)}
 .xm-trad-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px;text-align:left}
+/* video-ul de iarnă în secțiune — doar pe telefon (pe calculator rulează sus, în hero) */
+.xm-video{position:relative;margin:6px auto 30px;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(214,179,106,.28);box-shadow:var(--shadow);background:#0c1a2c}
+.xm-video video{width:100%;height:100%;object-fit:cover;display:block}
+.xm-video-tag{position:absolute;left:10px;bottom:9px;padding:3px 10px;border-radius:999px;background:rgba(6,14,22,.72);color:#f5f1e8;font-size:.68rem;letter-spacing:1px;pointer-events:none}
 .xm-trad .icon{box-sizing:border-box;display:block;width:40px;height:40px;padding:10px;border-radius:12px;border:1px solid rgba(214,179,106,.3);background:rgba(168,40,52,.28);color:#f3dc9d;margin-bottom:12px}
 
 .xm-on .car-card{position:relative}
@@ -694,9 +698,24 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
   ];
   // Secțiunea vine imediat după hero, cu link „Iarna” în meniu (desktop + mobil).
   // Rulează înainte de main.js, deci animațiile de apariție și meniul o preiau automat.
+  // Video-ul din secțiune pornește când e pe ecran și se oprește când derulezi mai departe.
+  // Cu „mai puțină mișcare” sau economizor de date: doar poza, cu butoane ca să-l pornești manual.
+  function videoIarna(v) {
+    if (!v) return;
+    v.src = '/video/iarna-telefon.mp4';
+    if (fataMiscare || navigator.connection?.saveData) { v.controls = true; return; }
+    if (!('IntersectionObserver' in window)) { v.autoplay = true; return; }
+    new IntersectionObserver(intrari => intrari.forEach(e => {
+      if (e.isIntersecting) v.play().catch(() => { v.controls = true; });
+      else v.pause();
+    }), { threshold: .3 }).observe(v);
+  }
+
   function traditii() {
     const hero = document.getElementById('acasa');
     if (!hero) return;
+    // pe telefon (poza de zi sus, clasa poza-zi din <head>) video-ul apare aici; pe calculator rulează sus, în hero
+    const videoInSectiune = document.documentElement.classList.contains('poza-zi');
     const s = document.createElement('section');
     s.id = 'iarna';
     s.className = 'section xm-iarna';
@@ -705,6 +724,10 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
         <h2 class="reveal">Iarna în Bucovina</h2>
         <div class="divider reveal" data-delay="80"></div>
         <p class="reveal" data-delay="140" style="margin-bottom:18px;">Sărbătorile aici au alt gust — tradiții vii, zăpadă adevărată și seri lungi la căldură.</p>
+        ${videoInSectiune ? `<div class="xm-video reveal" data-delay="160">
+          <video muted loop playsinline preload="none" poster="/video/iarna-telefon.jpg" aria-label="Casa Cheile Braniștei și curtea, iarna, sub zăpadă"></video>
+          <span class="xm-video-tag">❄️ Filmat la noi, în noiembrie</span>
+        </div>` : ''}
         <div class="xm-trad-grid">
           ${TRADITII.map(([i, t, d], k) => `<div class="zona-card xm-trad reveal" data-delay="${80 + k * 80}">${ico(i)}<h3>${t}</h3><p class="zona-tip">${d}</p></div>`).join('')}
         </div>
@@ -728,6 +751,7 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
         </div>
       </div>`;
     hero.insertAdjacentElement('afterend', s);
+    videoIarna(s.querySelector('.xm-video video'));
 
     // în meniul de sus: primul link; în meniul de pe mobil: după „Acasă”
     const link = cls => Object.assign(document.createElement('a'), { href: '#iarna', className: cls, textContent: 'Iarna' });
