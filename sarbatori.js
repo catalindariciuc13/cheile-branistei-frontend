@@ -1060,7 +1060,11 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
   /* ---------- GALERIE: POZELE DE IARNĂ PRIMELE ÎN SEZON ---------- */
   // Pozele cu data-iarna sunt permanent în galerie; în sezon le mutăm la început, în ordinea de mai jos.
   // Rulează înainte de main.js, deci și afișarea pe tot ecranul (lightbox) le ia în ordinea nouă.
-  const ORDINE_IARNA = ['hero-iarna.jpg', 'iarna-ciubar.jpg', 'iarna-curte.jpg', 'camera-iarna.jpg', 'salon-brad.jpg'];
+  const ORDINE_IARNA = [
+    'iarna-fatada.webp', 'hero-iarna.jpg', 'iarna-poarta.webp', 'iarna-ciubar-lumini.webp',
+    'iarna-ciubar.jpg', 'iarna-curte-ciubar.webp', 'iarna-foisoare.webp', 'iarna-foisor-mare.webp',
+    'iarna-rau.webp', 'iarna-alee.webp', 'iarna-curte.jpg', 'camera-iarna.jpg', 'salon-brad.jpg',
+  ];
   function galerieIarna() {
     const pista = document.querySelector('[data-track]');
     if (!pista) return;
