@@ -112,6 +112,20 @@ details p{margin:10px 0 0}
 .pg-footer a{color:var(--muted)}
 .pg-footer .legal{font-size:.68rem;color:rgba(245,241,232,.4);letter-spacing:1px}
 
+/* =========================
+   TEMA DE SĂRBĂTORI (clasele vin din pagini.js, ca pe pagina principală)
+   ========================= */
+html.xm-on body{background:radial-gradient(800px 520px at 100% 22%,rgba(168,40,52,.13),transparent 62%),radial-gradient(800px 520px at 0% 64%,rgba(168,40,52,.10),transparent 62%),radial-gradient(1100px 600px at 15% 0%,rgba(214,179,106,.10),transparent 62%),linear-gradient(180deg,var(--bg),var(--bg2))}
+html.xm-on .pg-nav{background:rgba(10,23,18,.86)}
+/* Seară de iarnă: albastru de noapte în loc de verde */
+html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,150,215,.13),transparent 60%),radial-gradient(800px 520px at 100% 30%,rgba(168,40,52,.08),transparent 62%),linear-gradient(180deg,#0b1a22,#060f13)}
+html.xm-night .pg-nav{background:rgba(6,14,22,.82)}
+html.xm-night .pg-hero::after{background:linear-gradient(180deg,rgba(6,14,40,.25) 0%,rgba(8,16,36,.55) 55%,#0b1a22 100%)}
+html.xm-night .card,html.xm-night .more a{background:rgba(160,185,235,.06);border-color:rgba(205,218,255,.16)}
+html.xm-night .card.cta{background:linear-gradient(160deg,rgba(20,36,60,.75),rgba(8,15,26,.75))}
+html.xm-night .pg-footer{border-color:rgba(205,218,255,.14)}
+.pg-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+
 /* WhatsApp plutitor */
 .wa{position:fixed;right:18px;bottom:18px;z-index:20;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.4)}
 .wa svg{width:28px;height:28px;fill:#fff}
