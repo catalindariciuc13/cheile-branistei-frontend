@@ -549,7 +549,7 @@ html.xm-night body{ background:linear-gradient(180deg,#0b1a22,#060f13); }
 /* de la prima afișare (clasa cu-video-hero vine din <head>): fundalul e primul cadru din video, fără nuanța de noapte */
 html.cu-video-hero.xm-on .hero, html.poza-zi.xm-on .hero{ background:linear-gradient(180deg,#0a1520 0%,#13222e 60%,#1a2934 100%); }
 /* poza din hero apare lin peste fundalul închis, abia după ce s-a încărcat (clasa hero-foto-gata din <head>) */
-.hero-foto{ position:absolute; inset:0; z-index:0; background:center / cover no-repeat; opacity:0; transition:opacity .8s ease; pointer-events:none; }
+.hero-foto{ position:absolute; inset:0; z-index:-1; background:center / cover no-repeat; opacity:0; transition:opacity .8s ease; pointer-events:none; }
 html.cu-video-hero.xm-on .hero-foto{ background-image:url('video/iarna-lat.jpg'); }
 html.poza-zi.xm-on .hero-foto{ background-image:url('hero-iarna-mobil.webp'); }
 html.hero-foto-gata .hero-foto{ opacity:1; }
