@@ -62,7 +62,7 @@
              && !(navigator.connection && navigator.connection.saveData);
     if (video) { h.classList.add('cu-video-hero'); preload('video/iarna-lat.jpg'); }
     // pe telefon: poza de zi cu fațada casei (se potrivește cu video-ul de pe calculator)
-    else if (matchMedia('(max-width: 600px)').matches) { h.classList.add('poza-zi'); preload('hero-iarna-mobil.jpg'); }
+    else if (matchMedia('(max-width: 600px)').matches) { h.classList.add('poza-zi'); preload('hero-iarna-mobil.webp'); }
     else preload('hero-iarna.jpg');
     var noapte = g(localStorage, 'xm-noapte') !== '0';
     if (noapte) h.classList.add('xm-night');
@@ -538,7 +538,7 @@ html.xm-night body{ background:linear-gradient(180deg,#0b1a22,#060f13); }
 .hero{ isolation:isolate; }
 .hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0; transition:opacity .3s ease; pointer-events:none; }
 /* de la prima afișare (clasa cu-video-hero vine din <head>): fundalul e primul cadru din video, fără nuanța de noapte */
-html.cu-video-hero.xm-on .hero{ background:url('video/iarna-lat.jpg') center / cover no-repeat #0c1a2c; }
+html.cu-video-hero.xm-on .hero{ background:url('video/iarna-lat.jpg') center / cover no-repeat, url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALAAtAAD//gAQTGF2YzYzLjI0LjEwMAD/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xAB2AAADAQEBAQAAAAAAAAAAAAAEBgcFAgEDAQEBAQEAAAAAAAAAAAAAAAACAAMEEAACAQMDAgMFCQEAAAAAAAABAgMRAAQhEjEiEwVRkRYycWGhwYHhlONBU1RiFBEBAAIDAQEAAAAAAAAAAAAAAAFhEiERAlH/wAARCAAWACgDASIAAhEAAxEA/9oADAMBAAIRAxEAPwBuDBzS9M4qCMux2qoLE+QGpNyxs/xrkQzqteI8dS1PIbqmyMjIzPEYyHxc7HoOevqIII6VKg/fW98vmnPHlWoskLECGj7e2u4nT1sB3OQI5o5axtqNugIrQ1qN2muhpQ83KsdjB0SRShSxJaVtqiv7kOpoPgR875M5MtYZ0iVqjbuLIpL6yINxC7gamv22O7PG1HniHnzYHa+Z9LUcfv8Ahif9ClcpWSlCe3UDghgr1bQ1861vz2ll/oj8x+lekTYY0elalmq954spbQi2koNbznx4WrWGLX/C/XSyn92+TxcizneGRZUXb9zjqQBTp8Bxav7Lxfzzev4XQ3v5WZiC6//Z') center / cover no-repeat #3a4652; }
 .hero-video.gata{ opacity:1; }
 .hero::before, .hero::after{ z-index:1; }
 .scroll-indicator{ z-index:2; }
@@ -546,7 +546,7 @@ html.cu-video-hero .hero .xm-sky, html.poza-zi .hero .xm-sky{ display:none; }
 html.cu-video-hero.xm-night .hero::before, html.poza-zi.xm-night .hero::before{ background:linear-gradient(rgba(0,0,0,.13), rgba(0,0,0,.45)) !important; opacity:0 !important; }
 html.cu-video-hero.xm-night .hero.hero-scrolled::before, html.poza-zi.xm-night .hero.hero-scrolled::before{ opacity:1 !important; }
 /* poza de zi pe telefon (clasa poza-zi din <head>) */
-html.poza-zi.xm-on .hero{ background:url('hero-iarna-mobil.jpg') center / cover no-repeat #c9d3dc; }
+html.poza-zi.xm-on .hero{ background:url('hero-iarna-mobil.webp') center / cover no-repeat, url('data:image/jpeg;base64,/9j/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGzs/aOOOIVHw220vU962hgvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApkZXNjAAAA/AAAADBjcHJ0AAABLAAAAFB3dHB0AAABfAAAABRyWFlaAAABkAAAABRnWFlaAAABpAAAABRiWFlaAAABuAAAABRyVFJDAAABzAAAACBjaGFkAAAB7AAAACxiVFJDAAABzAAAACBnVFJDAAABzAAAACBtbHVjAAAAAAAAAAEAAAAMZW5VUwAAABQAAAAcAEQAaQBzAHAAbABhAHkAIABQADNtbHVjAAAAAAAAAAEAAAAMZW5VUwAAADQAAAAcAEMAbwBwAHkAcgBpAGcAaAB0ACAAQQBwAHAAbABlACAASQBuAGMALgAsACAAMgAwADIAMlhZWiAAAAAAAAD21QABAAAAANMsWFlaIAAAAAAAAIPfAAA9v////7tYWVogAAAAAAAASr8AALE3AAAKuVhZWiAAAAAAAAAoOAAAEQsAAMi5cGFyYQAAAAAAAwAAAAJmZgAA8qcAAA1ZAAAT0AAACltzZjMyAAAAAAABDEIAAAXe///zJgAAB5MAAP2Q///7ov///aMAAAPcAADAbv/+ABBMYXZjNjMuMjQuMTAwAP/bAEMACAwMDgwOEBAQEBAQExITFBQUExMTExQUFBUVFRkZGRUVFRQUFRUYGBkZGxwbGhoZGhwcHh4eJCQiIioqKzMzPv/EAHQAAQEAAAAAAAAAAAAAAAAAAAcGAQEBAQEAAAAAAAAAAAAAAAAEAwIBEAABAwIEBQEJAQAAAAAAAAABAgMRABIFIQQiE0FxMVEUMvCT06GRNIFhQxEAAgICAgIDAQAAAAAAAAAAAAERAlESMSGxkaFxImH/wAARCAAgABIDARIAAhIAAxIA/9oADAMBAAIRAxEAPwBKLOQkgUTYxjmreLbStKptsHiZKuKlTsm3IQNwF0ExBkUzcNZ98MLBeqlcjCh5TQhP760RaTHtWtlQcsTauwLgrWqTABCVEXDtJHWkuqtyQV2HmCrqhj9U75T9KKi7iMne78EfKrelTk2/voxszsInzheIttoTwELKciQGlggezF+6RnypbrGtseBcGpWYIgwWsVYmOO35LbTiU/Zls5+80z0P9LIyC/TwQCEal8AXPuTz/I78/wDOl63+UWfv5FFoIn//2Q==') center / cover no-repeat #3a4652; }
 /* caseta din hero fără blur și mai transparentă, ca să se vadă video-ul / poza; umbra ține textul lizibil */
 html.cu-video-hero .hero-box, html.poza-zi .hero-box{ -webkit-backdrop-filter:none; backdrop-filter:none; background:linear-gradient(rgba(0,0,0,.52), rgba(0,0,0,.28)); text-shadow:0 1px 14px rgba(0,0,0,.6), 0 0 2px rgba(0,0,0,.35); }
 html.cu-video-hero .reveal-hero.show, html.poza-zi .reveal-hero.show{ filter:none; }
