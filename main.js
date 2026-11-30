@@ -489,14 +489,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // prețul întreg pe nopți, apoi reducerea pachetului de Crăciun (3 nopți: 9.000 → 7.000)
         const intreg = craciun * R.pretCasa;
         const reducere = craciun >= 3 ? 3 * R.pretCasa - R.pachetCraciun : 0;
-        randuri.push([`Toată casa de Crăciun · ${nN(craciun)} × ${lei(R.pretCasa)}`, intreg]);
+        randuri.push([`Pachet Crăciun · 7 camere · ${nN(craciun)} × ${lei(R.pretCasa)}`, intreg]);
         if (reducere > 0) randuri.push(['🎄 Oferta de Crăciun', -reducere]);
         total += intreg - reducere;
       }
       if (iarna.length) {
         const intreg = iarna.length * R.pretCasa;
         const reducere = iarna.length * (R.reducereIarna || 0);
-        randuri.push([`Toată casa · ${nN(iarna.length)} × ${lei(R.pretCasa)}`, intreg]);
+        randuri.push([`7 camere · ${nN(iarna.length)} × ${lei(R.pretCasa)}`, intreg]);
         if (reducere > 0) randuri.push([`❄️ Oferta de iarnă · −${lei(R.reducereIarna)} / noapte`, -reducere]);
         total += intreg - reducere;
       }
@@ -513,7 +513,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span>${detaliat ? 'Total' : randuri[0][0]}</span>
           <strong>${lei(total)}</strong>
         </div>
-        <div class="price-note">* Estimare orientativă${craciun || iarna.length ? ' · iarna se închiriază toată casa' : ''}</div>
+        <div class="price-note">* Estimare orientativă${craciun || iarna.length ? ' · iarna se închiriază toate cele 7 camere' : ''}</div>
       `;
     };
     window.cbRecalcPret = calcPret;
@@ -583,8 +583,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (data.casaIntreaga) {
           dispEl.className = `disponibilitate ${data.camereLibere > 0 ? 'disponibil' : 'indisponibil'}`;
           dispEl.innerHTML = data.camereLibere > 0
-            ? `✅ <strong>Toată casa</strong> este liberă în perioada selectată`
-            : `❌ Casa nu este liberă integral în perioada selectată`;
+            ? `✅ Toate cele <strong>7 camere</strong> sunt libere în perioada selectată`
+            : `❌ Cele 7 camere nu sunt toate libere în perioada selectată`;
         } else if (data.camereLibere === 0) {
           dispEl.className = 'disponibilitate indisponibil';
           dispEl.innerHTML = `❌ Nu mai sunt camere disponibile în perioada selectată`;
@@ -966,7 +966,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const minim = selIn ? R.minNopti([selIn]) : 1;
       hint.textContent = !selIn
-        ? 'Alege data de check-in · iarna se închiriază toată casa'
+        ? 'Alege data de check-in · iarna se închiriază toate cele 7 camere'
         : (!selOut ? `Acum alege data de check-out${minim > 1 ? ` · minim ${minim} nopți${R.esteCraciun(selIn) ? ' de Crăciun' : ''}` : ''}`
                    : `${Math.round((new Date(selOut) - new Date(selIn)) / 86400000)} nopți selectate`);
       if (!selIn && !Object.keys(libere).some(R.esteIarna)) hint.textContent = 'Alege data de check-in';

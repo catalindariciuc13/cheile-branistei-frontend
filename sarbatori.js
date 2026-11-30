@@ -19,10 +19,10 @@
     activPanaLa: '2027-01-08',                  // ultima zi în care jocul apare (minim 2 nopți până pe 10 ian)
     reducere:  '-500 RON',
     perioada:  'Noiembrie – martie · în afară de Crăciun',
-    pret:      { vechi: '3.000', nou: '2.500', unitate: 'pe noapte · închiriere integrală', economie: 'Economisești 1.000 RON la 2 nopți' },
-    conditii:  'Oferta de iarnă: toată casa la 2.500 RON pe noapte în loc de 3.000 RON, minim 2 nopți, din noiembrie până în martie. Pentru Crăciun (23 – 27 decembrie) avem pachetul de Crăciun: 7.000 RON pentru 3 nopți. Revelionul este deja rezervat integral.',
-    mesajRezervare: 'Oferta de iarnă ❄️ — toată casa la 2.500 RON/noapte, minim 2 nopți',
-    whatsapp: 'Bună! Am văzut Oferta de iarnă ❄️ (toată casa la 2.500 RON/noapte, minim 2 nopți) și aș dori detalii.',
+    pret:      { vechi: '3.000', nou: '2.500', unitate: 'pe noapte · 7 camere · 14 locuri', economie: 'Economisești 1.000 RON la 2 nopți' },
+    conditii:  'Oferta de iarnă: 7 camere (14 locuri) la 2.500 RON pe noapte în loc de 3.000 RON, minim 2 nopți, din noiembrie până în martie. Pentru Crăciun (23 – 27 decembrie) avem pachetul de Crăciun: 7.000 RON pentru 3 nopți. Revelionul este deja rezervat integral.',
+    mesajRezervare: 'Oferta de iarnă ❄️ — 7 camere la 2.500 RON/noapte, minim 2 nopți',
+    whatsapp: 'Bună! Am văzut Oferta de iarnă ❄️ (7 camere la 2.500 RON/noapte, minim 2 nopți) și aș dori detalii.',
   };
 
   // Oferta de Crăciun (butonul din hero): pachet toată casa, 3 nopți, în jurul Crăciunului
@@ -31,21 +31,21 @@
     nume:     'Oferta de Crăciun',
     kicker:   'Ofertă de Crăciun',
     titlu:    'Crăciun ca-n povești, la munte',
-    teaser:   'Toată casa doar pentru voi, trei nopți de sărbătoare în inima Bucovinei. Deschide cadoul și vezi ce te așteaptă.',
-    hook:     'Toată casa · 3 nopți de Crăciun',
+    teaser:   '7 camere doar pentru voi, trei nopți de sărbătoare în inima Bucovinei. Deschide cadoul și vezi ce te așteaptă.',
+    hook:     '7 camere · 3 nopți de Crăciun',
     perioada: 'De Crăciun · minim 3 nopți (ex. 24 – 27 decembrie)',
     reducere: '-1.000 RON',
     include: [
-      ['xm-house',      'Toată casa doar pentru voi',  'Închiriere integrală — perfectă pentru familie sau prieteni.'],
+      ['xm-house',      '7 camere doar pentru voi',  '14 locuri, fără alți oaspeți — perfect pentru familie sau prieteni.'],
       ['moon',          '3 nopți de Crăciun',          'Alegi tu zilele din jurul Crăciunului, de exemplu 24 – 27 decembrie.'],
-      ['xm-tree',       'Casă de sărbătoare',          'Brad împodobit și atmosferă de poveste în toată casa.'],
+      ['xm-tree',       'Casă de sărbătoare',          'Brad împodobit și atmosferă de poveste peste tot.'],
       ['fire',          'Seri la foc în foișor',       'Grătar, povești și cer înstelat.'],
       ['xm-snowflake',  'Pârtia Rarău la 35 de minute','Schi ziua, liniște seara.'],
     ],
-    pret:     { vechi: '8.000', nou: '7.000', unitate: 'pachet 3 nopți · toată casa', economie: 'Economisești 1.000 RON' },
-    conditii: 'Pachet pentru închirierea integrală a casei, 3 nopți în perioada Crăciunului (în limita disponibilității).',
-    mesajRezervare: 'Doresc Oferta de Crăciun 🎄 — toată casa, pachet 3 nopți (7.000 RON)',
-    whatsapp: 'Bună! Aș dori detalii despre Oferta de Crăciun 🎄 (toată casa, pachet 3 nopți, 7.000 RON)',
+    pret:     { vechi: '8.000', nou: '7.000', unitate: 'pachet 3 nopți · 7 camere', economie: 'Economisești 1.000 RON' },
+    conditii: 'Pachet pentru toate cele 7 camere, 3 nopți în perioada Crăciunului (în limita disponibilității).',
+    mesajRezervare: 'Doresc Oferta de Crăciun 🎄 — 7 camere, pachet 3 nopți (7.000 RON)',
+    whatsapp: 'Bună! Aș dori detalii despre Oferta de Crăciun 🎄 (7 camere, pachet 3 nopți, 7.000 RON)',
   };
 
   const TELEFON_WA = '40733623000';
@@ -1329,10 +1329,10 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
   <div class="xm-stage xm-j3" data-wide hidden>
     <div class="xm-kicker">🎁 Ai deblocat Oferta de iarnă!</div>
     <div class="xm-big">${insigna(CADOU.reducere)}</div>
-    <h3>Toată casa la 2.500 RON pe noapte</h3>
+    <h3>7 camere la 2.500 RON pe noapte</h3>
     <div class="xm-period">${ico('calendar-check')} ${CADOU.perioada}</div>
     <ul class="xm-list">
-      <li style="animation-delay:120ms">${ico('xm-house')}<div><strong>Toată casa doar pentru voi</strong><span>Închiriere integrală — perfectă pentru familie sau prieteni.</span></div></li>
+      <li style="animation-delay:120ms">${ico('xm-house')}<div><strong>7 camere doar pentru voi</strong><span>14 locuri, fără alți oaspeți — perfect pentru familie sau prieteni.</span></div></li>
       <li style="animation-delay:210ms">${ico('moon')}<div><strong>Minim 2 nopți</strong><span>Alegi tu zilele, din noiembrie până în martie. De Crăciun avem pachetul de 7.000 RON / 3 nopți.</span></div></li>
       <li style="animation-delay:300ms">${ico('xm-tree')}<div><strong>Casă de sărbătoare</strong><span>Brad împodobit, seri la foc în foișor și liniște la munte.</span></div></li>
     </ul>

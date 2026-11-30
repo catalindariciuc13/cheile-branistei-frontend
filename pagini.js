@@ -55,3 +55,19 @@
     porneste();
   });
 })();
+
+/* Reel vertical: pornește singur (fără sunet) doar când e pe ecran; cu „mai puțină mișcare”, doar la cerere */
+(function () {
+  addEventListener('DOMContentLoaded', function () {
+    var vs = document.querySelectorAll('video[data-reel]');
+    if (!vs.length) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    vs.forEach(function (v) {
+      if (calm || !('IntersectionObserver' in window)) { v.controls = true; return; }
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+        else v.pause();
+      }, { threshold: 0.35 }).observe(v);
+    });
+  });
+})();
