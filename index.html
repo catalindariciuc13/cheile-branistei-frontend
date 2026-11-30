@@ -2010,8 +2010,28 @@ html.xm-on .hero-tur{display:inline-flex}
 .sunet{position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55) center/22px no-repeat;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
 .sunet[aria-pressed="false"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='m23 9-6 6M17 9l6 6'/%3E%3C/svg%3E")}
 .tm-sunet{top:10px;left:10px}
+
+/* Nota de pe Google, deasupra recenziilor */
+.rv-nota{ display:inline-flex; align-items:center; gap:10px; margin:0 auto 2rem; padding:.6rem 1.1rem; border-radius:999px; border:1px solid rgba(214,179,106,.4); background:rgba(0,0,0,.2); color:var(--text); font-size:.85rem; transition:.18s ease; }
+.rv-nota:hover{ border-color:rgba(214,179,106,.8); transform:translateY(-1px); }
+.rv-nota strong{ font-size:1.05rem; }
+.rv-nota span:last-child{ color:var(--muted); }
+.rv-stele{ color:#f3c34d; letter-spacing:2px; }
+.rv-toate{ margin:0; padding-top:2.6rem; text-align:center; }
+/* Întrebări frecvente */
+.faq{ max-width:820px; margin:0 auto; text-align:left; }
+.faq details{ border:1px solid var(--line); border-radius:16px; background:rgba(0,0,0,.15); margin:0 0 12px; transition:border-color .18s ease; }
+.faq details[open]{ border-color:rgba(214,179,106,.45); }
+.faq summary{ cursor:pointer; list-style:none; position:relative; padding:1rem 3.2rem 1rem 1.25rem; font-weight:600; font-size:.95rem; color:var(--text); }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{ content:"+"; position:absolute; right:1.25rem; top:50%; transform:translateY(-50%); color:var(--accent); font-size:1.5rem; font-weight:400; transition:transform .2s ease; }
+.faq details[open] summary::after{ transform:translateY(-50%) rotate(45deg); }
+.faq details p{ margin:0; padding:0 1.25rem 1.15rem; color:var(--muted); font-size:.9rem; line-height:1.65; }
 </style>
 
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Unde se află Cheile Braniștei?","acceptedAnswer":{"@type":"Answer","text":"Pe Calea Cernăuțiului 5, în satul Braniștea, comuna Fundu Moldovei, județul Suceava, la aproximativ 20 de minute de Câmpulung Moldovenesc și 35 de minute de pârtia Rarău."}},{"@type":"Question","name":"Câte persoane puteți caza?","acceptedAnswer":{"@type":"Answer","text":"Avem 7 camere disponibile, cu 14 locuri."}},{"@type":"Question","name":"Se pot închiria camere separate?","acceptedAnswer":{"@type":"Answer","text":"Vara, da: 250 lei pe cameră pe noapte, minim 2 nopți în weekend și minim o noapte în timpul săptămânii. Iarna (noiembrie – martie) se închiriază doar toate cele 7 camere împreună, doar pentru grupul vostru, minim 2 nopți, la 2.500 lei pe noapte."}},{"@type":"Question","name":"Oferiți mic dejun sau masă?","acceptedAnswer":{"@type":"Answer","text":"Oferim doar cazare. Aveți la dispoziție o bucătărie complet utilată, salonul, curtea și foișoarele cu grătar și cuptor, ca să gătiți ca acasă."}},{"@type":"Question","name":"Ciubărul este inclus în preț?","acceptedAnswer":{"@type":"Answer","text":"Ciubărul cu hidromasaj se plătește separat. Spuneți-ne la rezervare dacă îl doriți și vi-l pregătim."}},{"@type":"Question","name":"Se pot organiza evenimente?","acceptedAnswer":{"@type":"Answer","text":"Da. Salonul are aproximativ 80 de locuri, potrivit pentru botezuri, aniversări, mese festive sau teambuilding. Evenimentele se plătesc separat, iar prețul îl stabilim la cerere, în funcție de numărul de invitați."}},{"@type":"Question","name":"Acceptați animale de companie?","acceptedAnswer":{"@type":"Answer","text":"De regulă nu, dar putem discuta la cerere. Scrieți-ne înainte de rezervare."}},{"@type":"Question","name":"Se poate face foc de tabără?","acceptedAnswer":{"@type":"Answer","text":"Da, la cerere. Grătarul și cuptorul din foișor sunt la dispoziția voastră."}},{"@type":"Question","name":"La ce oră este check-in-ul?","acceptedAnswer":{"@type":"Answer","text":"Check-in de la ora 14:00, check-out până la ora 12:00. Wi-Fi-ul și parcarea în curte sunt gratuite."}},{"@type":"Question","name":"Cum pot rezerva?","acceptedAnswer":{"@type":"Answer","text":"Alegeți datele în calendarul de rezervare de pe site și vă sunăm pentru confirmare, fără să plătiți nimic acum. Ne puteți scrie și pe WhatsApp sau ne puteți suna la 0733 623 000."}}]}
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -2041,7 +2061,7 @@ html.xm-on .hero-tur{display:inline-flex}
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "4.9",
-      "reviewCount": "22"
+      "reviewCount": "24"
     }
   }
   </script>
@@ -2390,9 +2410,14 @@ html.xm-on .hero-tur{display:inline-flex}
     <div class="wrap">
       <h2 class="reveal">Recenzii de la oaspeți</h2>
       <div class="divider reveal" data-delay="80"></div>
-      <p class="reveal" data-delay="140" style="margin-bottom:2rem;">
+      <p class="reveal" data-delay="140" style="margin-bottom:1.2rem;">
         Experiențe reale de la turiști care ne-au vizitat.
       </p>
+      <a class="rv-nota reveal" data-delay="180" href="https://maps.app.goo.gl/fGCbCsRtcbRnctTH8" target="_blank" rel="noopener" aria-label="Nota 4,9 din 24 de recenzii pe Google — deschide profilul">
+        <svg class="icon" aria-hidden="true"><use href="#google"></use></svg>
+        <span class="rv-stele" aria-hidden="true">★★★★★</span>
+        <strong>4,9</strong><span>· 24 de recenzii pe Google</span>
+      </a>
       <div class="reviews-grid">
         <div class="review-card reveal" data-delay="80">
           <div class="review-stars">★★★★★</div>
@@ -2427,6 +2452,27 @@ html.xm-on .hero-tur{display:inline-flex}
             </div>
           </div>
         </div>
+      </div>
+      <p class="rv-toate reveal"><a class="btn" href="https://maps.app.goo.gl/fGCbCsRtcbRnctTH8" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#google"></use></svg> Vezi toate recenziile pe Google</a></p>
+    </div>
+  </section>
+
+  <!-- ÎNTREBĂRI FRECVENTE -->
+  <section id="intrebari" class="section">
+    <div class="wrap">
+      <h2 class="reveal">Întrebări frecvente</h2>
+      <div class="divider reveal" data-delay="80"></div>
+      <div class="faq reveal" data-delay="140">
+        <details><summary>Unde se află Cheile Braniștei?</summary><p>Pe Calea Cernăuțiului 5, în satul Braniștea, comuna Fundu Moldovei, județul Suceava, la aproximativ 20 de minute de Câmpulung Moldovenesc și 35 de minute de pârtia Rarău.</p></details>
+        <details><summary>Câte persoane puteți caza?</summary><p>Avem 7 camere disponibile, cu 14 locuri.</p></details>
+        <details><summary>Se pot închiria camere separate?</summary><p>Vara, da: 250 lei pe cameră pe noapte, minim 2 nopți în weekend și minim o noapte în timpul săptămânii. Iarna (noiembrie – martie) se închiriază doar toate cele 7 camere împreună, doar pentru grupul vostru, minim 2 nopți, la 2.500 lei pe noapte.</p></details>
+        <details><summary>Oferiți mic dejun sau masă?</summary><p>Oferim doar cazare. Aveți la dispoziție o bucătărie complet utilată, salonul, curtea și foișoarele cu grătar și cuptor, ca să gătiți ca acasă.</p></details>
+        <details><summary>Ciubărul este inclus în preț?</summary><p>Ciubărul cu hidromasaj se plătește separat. Spuneți-ne la rezervare dacă îl doriți și vi-l pregătim.</p></details>
+        <details><summary>Se pot organiza evenimente?</summary><p>Da. Salonul are aproximativ 80 de locuri, potrivit pentru botezuri, aniversări, mese festive sau teambuilding. Evenimentele se plătesc separat, iar prețul îl stabilim la cerere, în funcție de numărul de invitați.</p></details>
+        <details><summary>Acceptați animale de companie?</summary><p>De regulă nu, dar putem discuta la cerere. Scrieți-ne înainte de rezervare.</p></details>
+        <details><summary>Se poate face foc de tabără?</summary><p>Da, la cerere. Grătarul și cuptorul din foișor sunt la dispoziția voastră.</p></details>
+        <details><summary>La ce oră este check-in-ul?</summary><p>Check-in de la ora 14:00, check-out până la ora 12:00. Wi-Fi-ul și parcarea în curte sunt gratuite.</p></details>
+        <details><summary>Cum pot rezerva?</summary><p>Alegeți datele în calendarul de rezervare de pe site și vă sunăm pentru confirmare, fără să plătiți nimic acum. Ne puteți scrie și pe WhatsApp sau ne puteți suna la 0733 623 000.</p></details>
       </div>
     </div>
   </section>
