@@ -1064,15 +1064,19 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', function () {
   const btn = document.getElementById('heroTur'), mod = document.getElementById('turModal');
   if (!btn || !mod) return;
-  const v = mod.querySelector('video');
-  let ascunde;
+  const v = mod.querySelector('video'), bs = mod.querySelector('.tm-sunet');
+  let ascunde, sunetPornit = true;   // deschis la apăsare = pornește cu muzică; vizitatorul o poate opri
+  function seteazaSunet() { bs.setAttribute('aria-pressed', String(!v.muted)); bs.setAttribute('aria-label', v.muted ? 'Pornește sunetul' : 'Oprește sunetul'); }
+  bs.addEventListener('click', () => { v.muted = !v.muted; sunetPornit = !v.muted; seteazaSunet(); });
   function deschide() {
     clearTimeout(ascunde);
     mod.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(() => mod.classList.add('open'));
     try { v.currentTime = 0; } catch (e) {}
-    const p = v.play(); if (p && p.catch) p.catch(() => { v.controls = true; });
+    v.muted = !sunetPornit; seteazaSunet();
+    const p = v.play();
+    if (p && p.catch) p.catch(() => { v.muted = true; seteazaSunet(); v.play().catch(() => { v.controls = true; }); });
     mod.querySelector('.tm-x').focus();
   }
   function inchide() {

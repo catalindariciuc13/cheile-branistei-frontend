@@ -60,9 +60,18 @@
     // video-ul, fundalul e de la început primul cadru din video (video/iarna-lat.jpg) — aceleași condiții ca în main.js.
     var video = matchMedia('(min-width: 601px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
              && !(navigator.connection && navigator.connection.saveData);
-    if (video) { h.classList.add('cu-video-hero'); preload('video/iarna-lat.jpg'); }
+    // poza din hero apare lin când e gata (dacă e deja în cache, apare imediat, fără estompare)
+    var foto = function (src) {
+      var t0 = Date.now(), im = new Image(), gata = function () {
+        if (Date.now() - t0 < 150) h.classList.add('hero-foto-rapid');
+        h.classList.add('hero-foto-gata');
+      };
+      im.onload = gata; im.onerror = gata; im.src = src;
+      setTimeout(gata, 5000);
+    };
+    if (video) { h.classList.add('cu-video-hero'); preload('video/iarna-lat.jpg'); foto('video/iarna-lat.jpg'); }
     // pe telefon: poza de zi cu fațada casei (se potrivește cu video-ul de pe calculator)
-    else if (matchMedia('(max-width: 600px)').matches) { h.classList.add('poza-zi'); preload('hero-iarna-mobil.webp'); }
+    else if (matchMedia('(max-width: 600px)').matches) { h.classList.add('poza-zi'); preload('hero-iarna-mobil.webp'); foto('hero-iarna-mobil.webp'); }
     else preload('hero-iarna.jpg');
     var noapte = g(localStorage, 'xm-noapte') !== '0';
     if (noapte) h.classList.add('xm-night');
@@ -538,7 +547,13 @@ html.xm-night body{ background:linear-gradient(180deg,#0b1a22,#060f13); }
 .hero{ isolation:isolate; }
 .hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0; transition:opacity .3s ease; pointer-events:none; }
 /* de la prima afișare (clasa cu-video-hero vine din <head>): fundalul e primul cadru din video, fără nuanța de noapte */
-html.cu-video-hero.xm-on .hero{ background:url('video/iarna-lat.jpg') center / cover no-repeat, url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAALAAtAAD//gAQTGF2YzYzLjI0LjEwMAD/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xAB2AAADAQEBAQAAAAAAAAAAAAAEBgcFAgEDAQEBAQEAAAAAAAAAAAAAAAACAAMEEAACAQMDAgMFCQEAAAAAAAABAgMRAAQhEjEiEwVRkRYycWGhwYHhlONBU1RiFBEBAAIDAQEAAAAAAAAAAAAAAAFhEiERAlH/wAARCAAWACgDASIAAhEAAxEA/9oADAMBAAIRAxEAPwBuDBzS9M4qCMux2qoLE+QGpNyxs/xrkQzqteI8dS1PIbqmyMjIzPEYyHxc7HoOevqIII6VKg/fW98vmnPHlWoskLECGj7e2u4nT1sB3OQI5o5axtqNugIrQ1qN2muhpQ83KsdjB0SRShSxJaVtqiv7kOpoPgR875M5MtYZ0iVqjbuLIpL6yINxC7gamv22O7PG1HniHnzYHa+Z9LUcfv8Ahif9ClcpWSlCe3UDghgr1bQ1861vz2ll/oj8x+lekTYY0elalmq954spbQi2koNbznx4WrWGLX/C/XSyn92+TxcizneGRZUXb9zjqQBTp8Bxav7Lxfzzev4XQ3v5WZiC6//Z') center / cover no-repeat #3a4652; }
+html.cu-video-hero.xm-on .hero, html.poza-zi.xm-on .hero{ background:linear-gradient(180deg,#0a1520 0%,#13222e 60%,#1a2934 100%); }
+/* poza din hero apare lin peste fundalul închis, abia după ce s-a încărcat (clasa hero-foto-gata din <head>) */
+.hero-foto{ position:absolute; inset:0; z-index:0; background:center / cover no-repeat; opacity:0; transition:opacity .8s ease; pointer-events:none; }
+html.cu-video-hero.xm-on .hero-foto{ background-image:url('video/iarna-lat.jpg'); }
+html.poza-zi.xm-on .hero-foto{ background-image:url('hero-iarna-mobil.webp'); }
+html.hero-foto-gata .hero-foto{ opacity:1; }
+html.hero-foto-rapid .hero-foto{ transition:none; }
 .hero-video.gata{ opacity:1; }
 .hero::before, .hero::after{ z-index:1; }
 .scroll-indicator{ z-index:2; }
@@ -546,7 +561,6 @@ html.cu-video-hero .hero .xm-sky, html.poza-zi .hero .xm-sky{ display:none; }
 html.cu-video-hero.xm-night .hero::before, html.poza-zi.xm-night .hero::before{ background:linear-gradient(rgba(0,0,0,.13), rgba(0,0,0,.45)) !important; opacity:0 !important; }
 html.cu-video-hero.xm-night .hero.hero-scrolled::before, html.poza-zi.xm-night .hero.hero-scrolled::before{ opacity:1 !important; }
 /* poza de zi pe telefon (clasa poza-zi din <head>) */
-html.poza-zi.xm-on .hero{ background:url('hero-iarna-mobil.webp') center / cover no-repeat, url('data:image/jpeg;base64,/9j/4gIoSUNDX1BST0ZJTEUAAQEAAAIYYXBwbAQAAABtbnRyUkdCIFhZWiAH5gABAAEAAAAAAABhY3NwQVBQTAAAAABBUFBMAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGzs/aOOOIVHw220vU962hgvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApkZXNjAAAA/AAAADBjcHJ0AAABLAAAAFB3dHB0AAABfAAAABRyWFlaAAABkAAAABRnWFlaAAABpAAAABRiWFlaAAABuAAAABRyVFJDAAABzAAAACBjaGFkAAAB7AAAACxiVFJDAAABzAAAACBnVFJDAAABzAAAACBtbHVjAAAAAAAAAAEAAAAMZW5VUwAAABQAAAAcAEQAaQBzAHAAbABhAHkAIABQADNtbHVjAAAAAAAAAAEAAAAMZW5VUwAAADQAAAAcAEMAbwBwAHkAcgBpAGcAaAB0ACAAQQBwAHAAbABlACAASQBuAGMALgAsACAAMgAwADIAMlhZWiAAAAAAAAD21QABAAAAANMsWFlaIAAAAAAAAIPfAAA9v////7tYWVogAAAAAAAASr8AALE3AAAKuVhZWiAAAAAAAAAoOAAAEQsAAMi5cGFyYQAAAAAAAwAAAAJmZgAA8qcAAA1ZAAAT0AAACltzZjMyAAAAAAABDEIAAAXe///zJgAAB5MAAP2Q///7ov///aMAAAPcAADAbv/+ABBMYXZjNjMuMjQuMTAwAP/bAEMACAwMDgwOEBAQEBAQExITFBQUExMTExQUFBUVFRkZGRUVFRQUFRUYGBkZGxwbGhoZGhwcHh4eJCQiIioqKzMzPv/EAHQAAQEAAAAAAAAAAAAAAAAAAAcGAQEBAQEAAAAAAAAAAAAAAAAEAwIBEAABAwIEBQEJAQAAAAAAAAABAgMRABIFIQQiE0FxMVEUMvCT06GRNIFhQxEAAgICAgIDAQAAAAAAAAAAAAERAlESMSGxkaFxImH/wAARCAAgABIDARIAAhIAAxIA/9oADAMBAAIRAxEAPwBKLOQkgUTYxjmreLbStKptsHiZKuKlTsm3IQNwF0ExBkUzcNZ98MLBeqlcjCh5TQhP760RaTHtWtlQcsTauwLgrWqTABCVEXDtJHWkuqtyQV2HmCrqhj9U75T9KKi7iMne78EfKrelTk2/voxszsInzheIttoTwELKciQGlggezF+6RnypbrGtseBcGpWYIgwWsVYmOO35LbTiU/Zls5+80z0P9LIyC/TwQCEal8AXPuTz/I78/wDOl63+UWfv5FFoIn//2Q==') center / cover no-repeat #3a4652; }
 /* caseta din hero fără blur și mai transparentă, ca să se vadă video-ul / poza; umbra ține textul lizibil */
 html.cu-video-hero .hero-box, html.poza-zi .hero-box{ -webkit-backdrop-filter:none; backdrop-filter:none; background:linear-gradient(rgba(0,0,0,.52), rgba(0,0,0,.28)); text-shadow:0 1px 14px rgba(0,0,0,.6), 0 0 2px rgba(0,0,0,.35); }
 html.cu-video-hero .reveal-hero.show, html.poza-zi .reveal-hero.show{ filter:none; }
@@ -1989,6 +2003,10 @@ html.xm-on .hero-tur{display:inline-flex}
 .tm-box video{display:block;height:min(80vh,calc(92vw * 16 / 9));width:auto;aspect-ratio:9/16;border-radius:20px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .tm-x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .tm-cta{min-width:240px}
+.tm-credit{margin:0;font-size:.62rem;letter-spacing:.3px;color:rgba(245,241,232,.45);text-align:center;max-width:300px}
+.sunet{position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55) center/22px no-repeat;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
+.sunet[aria-pressed="false"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='m23 9-6 6M17 9l6 6'/%3E%3C/svg%3E")}
+.tm-sunet{top:10px;left:10px}
 </style>
 
   <script type="application/ld+json">
@@ -2104,6 +2122,7 @@ html.xm-on .hero-tur{display:inline-flex}
 
   <!-- HERO -->
   <section id="acasa" class="hero" aria-label="Hero">
+    <div class="hero-foto" aria-hidden="true"></div>
     <div class="hero-box reveal-hero">
       <img src="logo.webp" class="hero-logo" alt="Logo Cheile Braniștei" width="260" height="90" fetchpriority="high">
       <h1>
@@ -2510,11 +2529,13 @@ html.xm-on .hero-tur{display:inline-flex}
 
   <div class="tur-modal" id="turModal" role="dialog" aria-modal="true" aria-label="Turul de Crăciun" hidden>
     <div class="tm-box">
-      <video id="turVideo" muted playsinline preload="none" poster="/video/reel-craciun.jpg" width="720" height="1280">
-        <source src="/video/reel-craciun.mp4" type="video/mp4">
+      <video id="turVideo" playsinline preload="none" poster="/video/reel-craciun.jpg" width="720" height="1280">
+        <source src="/video/reel-craciun-muzica.mp4" type="video/mp4">
       </video>
       <button type="button" class="tm-x" aria-label="Închide">×</button>
+      <button type="button" class="sunet tm-sunet" aria-label="Oprește sunetul" aria-pressed="true"></button>
       <a class="btn primary tm-cta" href="#rezerva">Rezervă Crăciunul</a>
+      <p class="tm-credit">Muzică: „Dance of the Sugar Plum Fairies”, Kevin MacLeod (incompetech.com), CC BY 3.0</p>
     </div>
   </div>
 </body>

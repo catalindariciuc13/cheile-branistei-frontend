@@ -63,6 +63,13 @@
     if (!vs.length) return;
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     vs.forEach(function (v) {
+      var b = v.parentNode.querySelector('.sunet');
+      if (b) b.addEventListener('click', function () {
+        v.muted = !v.muted;
+        b.setAttribute('aria-pressed', String(!v.muted));
+        b.setAttribute('aria-label', v.muted ? 'Pornește sunetul' : 'Oprește sunetul');
+        if (!v.muted && v.paused) v.play();
+      });
       if (calm || !('IntersectionObserver' in window)) { v.controls = true; return; }
       new IntersectionObserver(function (e) {
         if (e[0].isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }

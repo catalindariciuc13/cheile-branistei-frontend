@@ -132,5 +132,9 @@ html.xm-night .pg-footer{border-color:rgba(205,218,255,.14)}
 
 /* reel vertical pe pagina de Crăciun */
 .reel{display:flex;flex-wrap:wrap;align-items:center;gap:26px}
-.reel video{flex:none;width:min(300px,78vw);aspect-ratio:9/16;height:auto;margin:0 auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000;object-fit:cover}
+.reel-v{position:relative;flex:none;width:min(300px,78vw);margin:0 auto}
+.reel-v .sunet{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55) center/22px no-repeat;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
+.reel-v .sunet[aria-pressed="false"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='m23 9-6 6M17 9l6 6'/%3E%3C/svg%3E")}
+.reel .credit{font-size:.7rem;color:var(--muted);opacity:.75}
+.reel video{display:block;width:100%;aspect-ratio:9/16;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000;object-fit:cover}
 .reel .txt{flex:1;min-width:250px}
