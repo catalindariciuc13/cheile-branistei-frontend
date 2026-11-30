@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // rulează doar cât hero-ul e pe ecran și nu e deschisă o fereastră peste el (jocul cu bradul, galeria etc.)
     let peEcran = true;
     const actualizeaza = () => {
-      const acoperit = document.querySelector('.xm-overlay.open, .modal-overlay.open, .lightbox.open, .mobile-menu.open');
+      const acoperit = document.querySelector('.xm-overlay.open, .modal-overlay.open, .lightbox.open, .mobile-menu.open, .tur-modal.open');
       if (peEcran && !acoperit) porneste(); else opreste();
     };
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
@@ -1057,4 +1057,34 @@ document.addEventListener('DOMContentLoaded', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
 
+});
+
+// Turul de Crăciun: reel-ul vertical se deschide pe tot ecranul doar la cerere (nu încarcă nimic până atunci)
+// (fereastra e la sfârșitul paginii, după acest script — de aceea așteptăm DOMContentLoaded)
+document.addEventListener('DOMContentLoaded', function () {
+  const btn = document.getElementById('heroTur'), mod = document.getElementById('turModal');
+  if (!btn || !mod) return;
+  const v = mod.querySelector('video');
+  let ascunde;
+  function deschide() {
+    clearTimeout(ascunde);
+    mod.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => mod.classList.add('open'));
+    try { v.currentTime = 0; } catch (e) {}
+    const p = v.play(); if (p && p.catch) p.catch(() => { v.controls = true; });
+    mod.querySelector('.tm-x').focus();
+  }
+  function inchide() {
+    v.pause();
+    mod.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    ascunde = setTimeout(() => { mod.hidden = true; }, 260);
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', deschide);
+  mod.querySelector('.tm-x').addEventListener('click', inchide);
+  mod.querySelector('.tm-cta').addEventListener('click', inchide);
+  mod.addEventListener('click', e => { if (e.target === mod) inchide(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !mod.hidden) inchide(); });
 });
