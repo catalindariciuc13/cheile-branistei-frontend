@@ -1073,6 +1073,7 @@ document.addEventListener('DOMContentLoaded', function () {
     mod.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(() => mod.classList.add('open'));
+    if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster;   // poza se încarcă doar când se deschide turul
     try { v.currentTime = 0; } catch (e) {}
     v.muted = !sunetPornit; seteazaSunet();
     const p = v.play();

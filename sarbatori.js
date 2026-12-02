@@ -702,7 +702,12 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
   // Cu „mai puțină mișcare” sau economizor de date: doar poza, cu butoane ca să-l pornești manual.
   function videoIarna(v) {
     if (!v) return;
-    v.src = '/video/iarna-telefon.mp4';
+    // poza și video-ul se încarcă abia când secțiunea se apropie de ecran (pagina pornește mai repede)
+    const pune = () => { if (!v.poster) v.poster = v.dataset.poster; if (!v.src) v.src = '/video/iarna-telefon.mp4'; };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { pune(); io.disconnect(); } }, { rootMargin: '600px 0px' });
+      io.observe(v);
+    } else pune();
     if (fataMiscare || navigator.connection?.saveData) { v.controls = true; return; }
     if (!('IntersectionObserver' in window)) { v.autoplay = true; return; }
     new IntersectionObserver(intrari => intrari.forEach(e => {
@@ -725,7 +730,7 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
         <div class="divider reveal" data-delay="80"></div>
         <p class="reveal" data-delay="140" style="margin-bottom:18px;">Sărbătorile aici au alt gust — tradiții vii, zăpadă adevărată și seri lungi la căldură.</p>
         ${videoInSectiune ? `<div class="xm-video reveal" data-delay="160">
-          <video muted loop playsinline preload="none" poster="/video/iarna-telefon.jpg" aria-label="Casa Cheile Braniștei și curtea, iarna, sub zăpadă"></video>
+          <video muted loop playsinline preload="none" data-poster="/video/iarna-telefon.webp" aria-label="Casa Cheile Braniștei și curtea, iarna, sub zăpadă"></video>
           <span class="xm-video-tag">❄️ Filmat la noi, în noiembrie</span>
         </div>` : ''}
         <div class="xm-trad-grid">
@@ -1011,7 +1016,8 @@ html.xm-night body{background:radial-gradient(1000px 600px at 50% -5%,rgba(120,1
   /* ---------- MODUL „SEARĂ DE IARNĂ” ---------- */
   function seara() {
     const hero = document.querySelector('.hero');
-    if (hero) {
+    // cerul cu stele nu se vede peste poza/video-ul din hero, deci nu-l mai construim acolo
+    if (hero && !document.documentElement.matches('.cu-video-hero, .poza-zi')) {
       const cer = document.createElement('div');
       cer.className = 'xm-sky';
       cer.setAttribute('aria-hidden', 'true');
