@@ -6,28 +6,20 @@
   <title>Cheile Braniștei — Cazare în Bucovina, cabană la munte</title>
   <meta name="description" content="Cazare în Bucovina, la Braniștea (Fundu Moldovei), lângă Câmpulung Moldovenesc: 7 camere · 14 locuri, doar grupul vostru. Salon de ~80 locuri, foișoare cu grătar, ciubăr." />
   <link rel="canonical" href="https://cheilebranistei.ro/" />
-
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Cheile Braniștei Mountain Retreat" />
   <meta property="og:locale" content="ro_RO" />
   <meta property="og:url" content="https://cheilebranistei.ro/" />
   <meta property="og:title" content="Cheile Braniștei — Cazare în Bucovina, cabană la munte" />
   <meta property="og:description" content="Pensiune de munte în Bucovina, lângă râu, cu foișor, grătar și priveliște spre munți. Rezervă rapid pe WhatsApp sau telefon." />
-  <!-- SEZON: poza de iarnă la previzualizare (WhatsApp/Facebook). După sărbători: înapoi la hero.webp, 1920x1081 -->
   <meta property="og:image" content="https://cheilebranistei.ro/og-iarna.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Casa Cheile Braniștei luminată, într-o seară de iarnă" />
-
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Cheile Braniștei — Cazare în Bucovina, cabană la munte" />
   <meta name="twitter:description" content="Pensiune de munte în Bucovina, lângă râu, cu foișor, grătar și priveliște spre munți." />
   <meta name="twitter:image" content="https://cheilebranistei.ro/og-iarna.jpg" />
-
-  <link rel="preload" as="font" type="font/woff2" href="fonts/prata-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-ext.woff2" crossorigin>
-
   <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png" />
@@ -37,1998 +29,7 @@
   <link rel="manifest" href="/manifest.json" />
   <meta name="msapplication-TileColor" content="#ffffff" />
   <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
-  <meta name="theme-color" content="#102a21"/>
-
- 
-  <!-- Sezonul de sărbători se stabilește ÎNAINTE de prima afișare, ca să nu apară o clipă poza de vară
-       (sau caseta din hero înainte de intro). Datele trebuie să fie în acord cu SEZON din sarbatori.js. -->
-  <script>
-  (function () {
-    var h = document.documentElement, q = new URLSearchParams(location.search).get('sarbatori');
-    var d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
-    var sezon = q !== 'off' && (q === 'on' || q === 'test' || md >= 1115 || md <= 110);   // 15 nov – 10 ian
-    var g = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
-    var preload = function (href, media) {
-      var l = document.createElement('link');
-      l.rel = 'preload'; l.as = 'image'; l.href = href; l.setAttribute('fetchpriority', 'high');
-      if (media) l.media = media;
-      document.head.appendChild(l);
-    };
-    if (!sezon) { preload('hero.webp', '(min-width: 601px)'); preload('hero-mobile.webp', '(max-width: 600px)'); return; }
-    h.classList.add('xm-on');
-    // Pe ecrane late rulează video-ul de iarnă în hero (main.js). Ca să nu apară întâi poza de seară și apoi
-    // video-ul, fundalul e de la început primul cadru din video (video/iarna-lat.jpg) — aceleași condiții ca în main.js.
-    var video = matchMedia('(min-width: 601px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
-             && !(navigator.connection && navigator.connection.saveData);
-    // poza din hero apare lin când e gata (dacă e deja în cache, apare imediat, fără estompare)
-    var foto = function (src) {
-      var t0 = Date.now(), im = new Image(), gata = function () {
-        if (Date.now() - t0 < 150) h.classList.add('hero-foto-rapid');
-        h.classList.add('hero-foto-gata');
-      };
-      im.onload = gata; im.onerror = gata; im.src = src;
-      setTimeout(gata, 5000);
-    };
-    if (video) { h.classList.add('cu-video-hero'); preload('video/iarna-lat.jpg'); foto('video/iarna-lat.jpg'); }
-    // pe telefon: poza de zi cu fațada casei (se potrivește cu video-ul de pe calculator)
-    else if (matchMedia('(max-width: 600px)').matches) { h.classList.add('poza-zi'); preload('hero-iarna-mobil.webp'); foto('hero-iarna-mobil.webp'); }
-    else preload('hero-iarna.jpg');
-    var noapte = g(localStorage, 'xm-noapte') !== '0';
-    if (noapte) h.classList.add('xm-night');
-    // culoarea barei de stare (iPhone/Android) potrivită cu bara site-ului, nu verdele de vară
-    var tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', noapte ? '#070f17' : '#0a1712');
-    var recent = Date.now() - (+g(localStorage, 'xm-inchis') || 0) < 864e5;
-    if (q === 'test' || (g(localStorage, 'xm-cadou') !== '1' && !g(sessionStorage, 'xm-vazut') && !recent && !location.hash))
-      h.classList.add('xm-intro-on');   // sarbatori.js scoate clasa dacă intro-ul nu pornește
-  })();
-  </script>
-
-  <style>
-/* =========================
-   CHEILE BRANISTEI — FINAL CSS
-   ========================= */
-
-@font-face{
-  font-family:'Montserrat';
-  font-style:normal;
-  font-weight:300 700;
-  font-display:swap;
-  src:url('fonts/montserrat-latin.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face{
-  font-family:'Montserrat';
-  font-style:normal;
-  font-weight:300 700;
-  font-display:swap;
-  src:url('fonts/montserrat-latin-ext.woff2') format('woff2');
-  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face{
-  font-family:'Prata';
-  font-style:normal;
-  font-weight:400;
-  font-display:swap;
-  src:url('fonts/prata-latin.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-
-:root{
-  --bg:#102a21;
-  --bg2:#0b1f19;
-  --card:rgba(255,255,255,.06);
-  --text:#f5f1e8;
-  --muted:rgba(245,241,232,.74);
-  --line:rgba(245,241,232,.14);
-  --accent:#d6b36a;
-  --shadow: 0 18px 55px rgba(0,0,0,.38);
-  --radius:18px;
-  --max:1050px;
-}
-
-*{box-sizing:border-box; scroll-behavior:smooth}
-html,body{margin:0;padding:0}
-/* Nicio derulare laterală, chiar dacă un element iese câțiva pixeli din ecran (pe iPhone pagina „aluneca” în lateral).
-   'clip' nu creează container de scroll, deci nu strică bara fixă de sus. */
-html,body{overflow-x:clip}
-
-body{
-  font-family:'Montserrat', sans-serif;
-  background:
-    radial-gradient(1100px 600px at 15% 0%, rgba(214,179,106,.10), transparent 62%),
-    radial-gradient(900px 520px at 90% 10%, rgba(255,255,255,.05), transparent 60%),
-    linear-gradient(180deg, var(--bg), var(--bg2));
-  color:var(--text);
-  line-height:1.6;
-  overflow-x:hidden;
-}
-
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-
-.wrap{
-  width:min(var(--max), 92vw);
-  margin:0 auto;
-}
-
-h1,h2,h3{
-  font-family:'Prata', serif;
-  font-weight:400;
-  letter-spacing:1.2px;
-  color:var(--accent);
-  margin:0;
-}
-
-/* =========================
-   NAV
-   ========================= */
-
-/* Bara plutește deasupra paginii (fixed), iar body păstrează un spațiu egal cu înălțimea
-   ei mare (logo 74px + 2×10px padding + 1px bordură). Așa, când bara se micșorează la scroll,
-   conținutul de dedesubt nu mai sare. Pe mobil: logo 48px + 2×8px + 1px. */
-body{ padding-top:95px; }
-@media (max-width: 600px){ body{ padding-top:65px; } }
-
-nav.nav{
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  z-index:1000;
-  background:rgba(8,18,14,.55);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-
-.nav-inner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:4px;
-  padding:6px 0;
-}
-
-.nav-logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex:0 0 auto;
-  min-width:0;
-}
-
-.nav-logo img{
-  height:64px;
-  width:auto;
-  filter:brightness(0) invert(1);
-}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:10px;
-  flex:1 1 auto;
-  min-width:0;
-  flex-wrap:nowrap;
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-}
-.nav-links::-webkit-scrollbar{display:none;}
-
-.nav-links a{
-  position:relative;
-  padding:10px 12px;
-  border-radius:999px;
-  border:1px solid transparent;
-  color:var(--muted);
-  font-size:.78rem;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  font-weight:700;
-  transition: color .18s ease, border-color .18s ease, background .18s ease;
-  white-space:nowrap;
-  flex:0 0 auto;
-}
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%) scaleX(0);
-  width: 60%;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 2px;
-  transition: transform .25s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color:var(--text);
-  border-color:var(--line);
-  background:rgba(0,0,0,.10);
-}
-
-.nav-links a.active::after {
-  transform: translateX(-50%) scaleX(1);
-}
-
-/* Rezervă — acțiunea principală, evidențiată în meniu */
-.nav-links a.nav-cta{
-  color:#10241c;
-  border-color:rgba(214,179,106,.7);
-  background:linear-gradient(180deg, #ddbc77, #c6a054);
-  margin-left:4px;
-}
-.nav-links a.nav-cta:hover,
-.nav-links a.nav-cta.active{
-  color:#10241c;
-  border-color:rgba(214,179,106,.9);
-  background:linear-gradient(180deg, #e6c886, #cfa95c);
-  box-shadow:0 6px 18px rgba(0,0,0,.3);
-}
-.nav-links a.nav-cta::after{ display:none; }
-
-/* =========================
-   HAMBURGER
-   ========================= */
-
-.hamburger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgba(0,0,0,.2);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.hamburger span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: .3s ease;
-}
-
-.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* =========================
-   MOBILE MENU
-   ========================= */
-
-.mobile-menu {
-  position: fixed;
-  inset: 0;
-  height: 100dvh;
-  z-index: 2100;   /* peste butonul de WhatsApp și cadoul plutitor */
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(520px 300px at 50% 0%, rgba(214,179,106,.13), transparent 70%),
-    radial-gradient(500px 360px at 100% 100%, rgba(214,179,106,.07), transparent 70%),
-    linear-gradient(180deg, #11291f, #08150f);
-  transform: translateX(100%);
-  transition: transform .35s cubic-bezier(.2,.8,.3,1);
-  overscroll-behavior: contain;
-}
-.mobile-menu.open { transform: translateX(0); }
-
-.mm-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding: calc(12px + env(safe-area-inset-top)) 18px 12px;
-  border-bottom:1px solid var(--line);
-  position:relative;
-}
-.mm-logo img{ height:44px; width:auto; filter:brightness(0) invert(1); }
-
-.mobile-menu-close {
-  width: 42px; height: 42px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: rgba(0,0,0,.25);
-  color: var(--text);
-  font-size: 18px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
-
-.mobile-nav {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: min(100%, 440px);
-  margin: 0 auto;
-  padding: 14px 22px;
-}
-
-.mobile-link {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 13px 4px;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
-  font-size: .9rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-weight: 700;
-  transition: color .18s ease, padding-left .18s ease;
-}
-.mobile-link:last-child{ border-bottom:0; }
-.mobile-link .icon{
-  box-sizing:border-box;
-  flex:0 0 38px;
-  width:38px; height:38px;
-  padding:10px;
-  border-radius:12px;
-  border:1px solid rgba(214,179,106,.28);
-  background:rgba(214,179,106,.08);
-  color:var(--accent);
-}
-.mobile-link::after{
-  content:"›";
-  margin-left:auto;
-  color:var(--muted);
-  font-size:1.4rem;
-  font-weight:400;
-  line-height:1;
-}
-.mobile-link:hover,
-.mobile-link.active { color: var(--accent); padding-left:8px; }
-
-/* intrare pe rând a linkurilor la deschidere */
-.mobile-menu.open .mobile-link,
-.mobile-menu.open .mm-bottom{ animation: mmIn .45s cubic-bezier(.2,.8,.3,1) both; }
-.mobile-menu.open .mobile-link:nth-child(2){ animation-delay:.04s }
-.mobile-menu.open .mobile-link:nth-child(3){ animation-delay:.08s }
-.mobile-menu.open .mobile-link:nth-child(4){ animation-delay:.12s }
-.mobile-menu.open .mobile-link:nth-child(5){ animation-delay:.16s }
-.mobile-menu.open .mobile-link:nth-child(6){ animation-delay:.20s }
-.mobile-menu.open .mobile-link:nth-child(7){ animation-delay:.24s }
-.mobile-menu.open .mm-bottom{ animation-delay:.26s }
-@keyframes mmIn{ from{ opacity:0; transform:translateX(24px); } to{ opacity:1; transform:none; } }
-
-.mm-bottom{
-  width:min(100%, 440px);
-  margin:0 auto;
-  padding: 14px 22px calc(18px + env(safe-area-inset-bottom));
-  text-align:center;
-}
-.btn.primary.mm-cta{
-  color:#10241c;
-  border-color:rgba(214,179,106,.8);
-  background:linear-gradient(180deg, #ddbc77, #c6a054);
-  box-shadow:0 10px 28px rgba(0,0,0,.35);
-}
-.mm-contact{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  margin-top:14px;
-}
-.mm-contact a{
-  width:46px; height:46px;
-  border-radius:14px;
-  border:1px solid var(--line);
-  background:rgba(0,0,0,.18);
-  display:grid;
-  place-items:center;
-  color:var(--muted);
-  font-size:18px;
-}
-.mm-contact a:active{ color:var(--accent); border-color:rgba(214,179,106,.45); }
-.mm-adr{
-  margin:12px 0 0;
-  font-size:.7rem;
-  letter-spacing:1px;
-  color:rgba(245,241,232,.45);
-}
-@media (prefers-reduced-motion: reduce){
-  .mobile-menu.open .mobile-link, .mobile-menu.open .mm-bottom{ animation:none; }
-}
-
-/* =========================
-   BUTTONS
-   ========================= */
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  padding:.9rem 1.15rem;
-  border-radius:999px;
-  border:1px solid var(--line);
-  background: rgba(0,0,0,.18);
-  color: var(--text);
-  font-size:.78rem;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  font-weight:700;
-  transition:.18s ease;
-  cursor:pointer;
-}
-.btn:hover{
-  transform: translateY(-1px);
-  border-color: rgba(214,179,106,.45);
-  box-shadow: var(--shadow);
-}
-.btn.primary{
-  border-color: rgba(214,179,106,.55);
-  background: linear-gradient(180deg, rgba(214,179,106,.22), rgba(214,179,106,.10));
-}
-.btn.full{ width:100%; }
-
-/* =========================
-   STICKY CTA (doar mobil)
-   ========================= */
-.sticky-cta{
-  position:fixed;
-  left:50%;
-  bottom:calc(14px + env(safe-area-inset-bottom));
-  transform:translate(-50%, 90px);
-  z-index:90;
-  display:none;
-  align-items:center;
-  gap:10px;
-  padding:.85rem 1.7rem;
-  border-radius:999px;
-  border:1px solid rgba(214,179,106,.7);
-  background:linear-gradient(180deg, #ddbc77, #c6a054);
-  color:#10241c;
-  font-size:.78rem;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  font-weight:700;
-  box-shadow:0 10px 30px rgba(0,0,0,.45);
-  opacity:0;
-  pointer-events:none;
-  transition:transform .3s ease, opacity .3s ease;
-}
-.sticky-cta.show{
-  transform:translate(-50%, 0);
-  opacity:1;
-  pointer-events:auto;
-}
-@media (max-width: 600px){
-  .sticky-cta{ display:inline-flex; }
-}
-@media (prefers-reduced-motion: reduce){
-  .sticky-cta{ transition:opacity .3s ease; transform:translate(-50%, 0); }
-}
-
-/* =========================
-   HERO
-   ========================= */
-
-.hero{
-  min-height: calc(100vh - 74px);
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  flex-direction:column;
-  padding: 0 0 14vh;
-  text-align:center;
-  position:relative;
-  background:
-    linear-gradient(rgba(0,0,0,.06), rgba(0,0,0,.28)),
-    url('hero.webp') top center / cover no-repeat;
-}
-
-/* Sezonul de sărbători (clasele vin din scriptul din <head>): poza de iarnă și caseta ascunsă
-   până la finalul intro-ului — aici, nu în sarbatori.js, ca să se aplice de la prima afișare */
-/* fundalul paginii în sezon, de la prima afișare (altfel se vedea verdele de vară câteva secunde) */
-html.xm-on body{ background:linear-gradient(180deg,#0d1f19,#08140f); }
-html.xm-night body{ background:linear-gradient(180deg,#0b1a22,#060f13); }
-.xm-on .hero{
-  background:
-    linear-gradient(rgba(0,0,0,.04), rgba(0,0,0,.22)),
-    url('hero-iarna.jpg') center 58% / cover no-repeat #0c1a2c;   /* cer de noapte cât se încarcă poza */
-}
-/* Video de iarnă în hero — doar pe ecrane late, în sezon (main.js). Poza rămâne dedesubt până pornește.
-   Cât rulează (clasa hero-video-on): fără blur peste el — altfel sacada. */
-.hero{ isolation:isolate; }
-.hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0; transition:opacity .3s ease; pointer-events:none; }
-/* de la prima afișare (clasa cu-video-hero vine din <head>): fundalul e primul cadru din video, fără nuanța de noapte */
-html.cu-video-hero.xm-on .hero, html.poza-zi.xm-on .hero{ background:linear-gradient(180deg,#0a1520 0%,#13222e 60%,#1a2934 100%); }
-/* poza din hero apare lin peste fundalul închis, abia după ce s-a încărcat (clasa hero-foto-gata din <head>) */
-.hero-foto{ position:absolute; inset:0; z-index:-1; background:center / cover no-repeat; opacity:0; transition:opacity .4s ease; pointer-events:none; }
-html.cu-video-hero.xm-on .hero-foto{ background-image:url('video/iarna-lat.jpg'); }
-html.poza-zi.xm-on .hero-foto{ background-image:url('hero-iarna-mobil.webp'); }
-html.hero-foto-gata .hero-foto{ opacity:1; }
-html.hero-foto-rapid .hero-foto{ transition:none; }
-.hero-video.gata{ opacity:1; }
-.hero::before, .hero::after{ z-index:1; }
-.scroll-indicator{ z-index:2; }
-html.cu-video-hero .hero .xm-sky, html.poza-zi .hero .xm-sky{ display:none; }
-html.cu-video-hero.xm-night .hero::before, html.poza-zi.xm-night .hero::before{ background:linear-gradient(rgba(0,0,0,.13), rgba(0,0,0,.45)) !important; opacity:0 !important; }
-html.cu-video-hero.xm-night .hero.hero-scrolled::before, html.poza-zi.xm-night .hero.hero-scrolled::before{ opacity:1 !important; }
-/* poza de zi pe telefon (clasa poza-zi din <head>) */
-/* caseta din hero fără blur și mai transparentă, ca să se vadă video-ul / poza; umbra ține textul lizibil */
-html.cu-video-hero .hero-box, html.poza-zi .hero-box{ -webkit-backdrop-filter:none; backdrop-filter:none; background:linear-gradient(rgba(0,0,0,.52), rgba(0,0,0,.28)); text-shadow:0 1px 14px rgba(0,0,0,.6), 0 0 2px rgba(0,0,0,.35); }
-html.cu-video-hero .reveal-hero.show, html.poza-zi .reveal-hero.show{ filter:none; }
-html.hero-video-on nav.nav{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(8,18,14,.86); }
-html.hero-video-on.xm-night nav.nav{ background:rgba(6,14,22,.88); }
-.xm-intro-on .reveal-hero{ opacity:0 !important; transform:translateY(26px) !important; filter:blur(2px) !important; }
-
-/* Întunecarea la scroll e un strat separat — imaginea de fundal nu se
-   schimbă niciodată, deci nu mai există refetch/redecode (flash pe mobil) */
-.hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background: linear-gradient(rgba(0,0,0,.13), rgba(0,0,0,.45));
-  opacity:0;
-  transition: opacity .45s ease;
-}
-.hero.hero-scrolled::before{
-  opacity:1;
-}
-
-.hero::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background: radial-gradient(900px 520px at 20% 0%, rgba(214,179,106,.10), transparent 65%);
-  opacity:.9;
-}
-
-.hero-box{
-  position:relative;
-  z-index:2;
-  background: linear-gradient(rgba(0,0,0,.48), rgba(0,0,0,.20));
-  padding:28px 22px;
-  border-radius: var(--radius);
-  max-width: 560px;
-  width: min(92vw, 560px);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(245,241,232,.10);
-  box-shadow: var(--shadow);
-}
-
-.reveal-hero{
-  opacity:0;
-  transform: translateY(26px);
-  filter: blur(2px);
-  pointer-events:none;
-  transition: opacity .6s ease, transform .6s ease, filter .6s ease;
-}
-.reveal-hero.show{
-  opacity:1;
-  transform: translateY(0);
-  filter: blur(0);
-  pointer-events:auto;
-}
-
-.hero-logo{
-  max-width:180px;
-  height: 90px;
-  margin:0 auto 22px;
-  filter:brightness(0) invert(1);
-}
-
-.hero h1{
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
-  line-height:1.15;
-  color:#fff;
-  letter-spacing:.5px;
-}
-.hero h1 .small{
-  display:block;
-  font-size:.68em;
-  opacity:.86;
-  margin-bottom:4px;
-}
-
-.hero-tagline{
-  margin: 14px 0 0;
-  font-size: .72rem;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  color: rgba(214,179,106,.92);
-  font-weight: 700;
-}
-
-.hero-rating{
-  margin:12px 0 0;
-  color:rgba(245,241,232,.85);
-  font-size:0.72rem;
-  letter-spacing:1px;
-  font-weight:500;
-  font-style:italic;
-}
-
-.hero-actions{
-  display:flex;
-  gap:12px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-top:18px;
-}
-
-/* =========================
-   SCROLL INDICATOR
-   ========================= */
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 32px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10;
-  pointer-events: none;
-  opacity: 1;
-}
-
-.scroll-indicator span {
-  display: block;
-  width: 24px;
-  height: 24px;
-  border-right: 2px solid rgba(214,179,106,.9);
-  border-bottom: 2px solid rgba(214,179,106,.9);
-  transform: rotate(45deg);
-  animation: scrollBounce 1.4s ease infinite;
-}
-
-@keyframes scrollBounce {
-  0%   { opacity: 0; transform: rotate(45deg) translate(-4px, -4px); }
-  50%  { opacity: 1; }
-  100% { opacity: 0; transform: rotate(45deg) translate(4px, 4px); }
-}
-
-/* =========================
-   SECTIONS
-   ========================= */
-
-.section{
-  padding: 64px 0;
-  text-align:center;
-  position:relative;
-}
-.section::before{
-  content:"";
-  position:absolute;
-  top:0; left:50%;
-  transform: translateX(-50%);
-  width:min(920px, 86vw);
-  height:1px;
-  background: linear-gradient(90deg, transparent, rgba(214,179,106,.22), transparent);
-}
-
-.section h2{
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  margin-bottom: 10px;
-}
-
-.divider{
-  width:72px;
-  height:2px;
-  background: rgba(214,179,106,.85);
-  margin:16px auto 20px;
-  border-radius:2px;
-}
-
-.section p{
-  max-width: 62ch;
-  margin: 0 auto;
-  color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.8;
-  font-weight: 300;
-}
-
-.section.alt{
-  background: rgba(255,255,255,.03);
-}
-
-/* =========================
-   FEATURES
-   ========================= */
-
-.features{
-  display:grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap:14px;
-  margin-top:26px;
-}
-
-.feature{
-  text-align:left;
-  padding:18px 16px;
-  border-radius: 16px;
-  border:1px solid var(--line);
-  background: rgba(0,0,0,.12);
-  box-shadow: 0 10px 28px rgba(0,0,0,.22);
-  position:relative;
-  overflow:hidden;
-  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
-}
-
-.feature::after{
-  content:"";
-  position:absolute;
-  inset:-40%;
-  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.10), transparent 55%);
-  opacity:0;
-  transition:.25s ease;
-}
-.feature:hover{
-  transform: translateY(-2px);
-  border-color: rgba(214,179,106,.40);
-  box-shadow: var(--shadow);
-}
-.feature:hover::after{opacity:1}
-
-.feature-top{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:8px;
-}
-.icon{
-  width:1em;height:1em;
-  display:inline-block;
-  vertical-align:-0.125em;
-  fill:currentColor;
-}
-.icon-spin{
-  animation: icon-spin 1s linear infinite;
-}
-@keyframes icon-spin{
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce){
-  .icon-spin{ animation-duration: 2.5s; }
-}
-.feature .icon{
-  box-sizing:border-box;
-  width:40px;height:40px;
-  padding:11px;
-  border-radius: 14px;
-  border:1px solid rgba(214,179,106,.28);
-  background: rgba(214,179,106,.10);
-  color: var(--accent);
-  flex: 0 0 40px;
-}
-.feature h3{
-  font-family:'Montserrat', sans-serif;
-  font-weight:700;
-  letter-spacing:.6px;
-  color: var(--text);
-  font-size:.95rem;
-  margin:0;
-  text-transform:uppercase;
-}
-.feature p{
-  margin:0;
-  max-width:none;
-  font-size:.96rem;
-  line-height:1.6;
-  color: var(--muted);
-  font-weight:300;
-}
-
-/* =========================
-   RESERVE CARD
-   ========================= */
-
-.reserve-card{
-  margin: 26px auto 0;
-  max-width: 860px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: rgba(0,0,0,.14);
-  box-shadow: var(--shadow);
-  overflow:hidden;
-}
-
-.reserve-grid{
-  display:grid;
-  grid-template-columns: 1.05fr .95fr;
-  gap:0;
-}
-
-.reserve-left{
-  padding:22px 20px;
-  text-align:left;
-}
-.reserve-left .kicker{
-  color: rgba(214,179,106,.92);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  font-size:.78rem;
-  margin-bottom:8px;
-  font-weight:700;
-}
-.reserve-left h3{
-  color: var(--text);
-  font-family:'Prata', serif;
-  letter-spacing: .6px;
-  margin-bottom:10px;
-  font-size: 1.35rem;
-}
-.reserve-right{
-  padding:22px 20px;
-  border-left:1px solid var(--line);
-  background: rgba(255,255,255,.03);
-  text-align:left;
-}
-
-/* =========================
-   RESERVE LEFT — INFO
-   ========================= */
-
-.reserve-quote {
-  font-style: italic;
-  color: var(--accent);
-  font-size: .95rem;
-  line-height: 1.6;
-  margin: 14px 0 40px !important;
-  padding-left: 12px;
-  border-left: 2px solid rgba(214,179,106,.45);
-  max-width: none !important;
-}
-
-.reserve-info {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 4px;
-}
-
-.reserve-info-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: .9rem;
-  color: var(--muted);
-}
-
-.reserve-info-item .icon {
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 9px;
-  border-radius: 10px;
-  border: 1px solid rgba(214,179,106,.25);
-  background: rgba(214,179,106,.08);
-  color: var(--accent);
-  flex: 0 0 32px;
-}
-
-.reserve-info-item strong {
-  color: var(--text);
-}
-
-/* =========================
-   FORM FIELDS
-   ========================= */
-
-.field{
-  display:grid;
-  gap:6px;
-  margin-bottom:12px;
-}
-.field label{
-  font-size:.82rem;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color: rgba(245,241,232,.72);
-  font-weight:700;
-}
-.field input,
-.field select,
-.field textarea{
-  width:100%;
-  padding:12px 12px;
-  border-radius: 14px;
-  border:1px solid rgba(245,241,232,.16);
-  background: rgba(0,0,0,.18);
-  color: var(--text);
-  outline:none;
-  font-family:'Montserrat', sans-serif;
-}
-.field input:focus,
-.field select:focus,
-.field textarea:focus{
-  border-color: rgba(214,179,106,.55);
-}
-.field textarea{min-height:92px; resize:vertical}
-
-/* =========================
-   FORMULAR REZERVARE — design nou
-   ========================= */
-.reserve-card{ max-width:960px; }
-.reserve-grid{ grid-template-columns: .9fr 1.1fr; }
-.reserve-left{ padding:34px 32px; display:flex; flex-direction:column; gap:0; }
-.reserve-right{ padding:28px 26px; }
-.reserve-left h3{ font-size:1.5rem; margin-bottom:22px; }
-
-.rv-price{
-  margin-bottom:4px;
-  padding:16px 18px;
-  border-radius:16px;
-  border:1px solid rgba(214,179,106,.35);
-  background:linear-gradient(160deg, rgba(214,179,106,.14), rgba(214,179,106,.03));
-}
-.rv-price-main{ display:flex; align-items:baseline; gap:8px; }
-.rv-price-main strong{ font-family:'Prata',serif; font-weight:400; font-size:2rem; color:var(--accent); line-height:1; }
-.rv-price-main span{ color:var(--muted); font-size:.85rem; }
-.rv-price-main s{ color:var(--muted); font-size:1.05rem; text-decoration-thickness:1.5px; }
-.rv-price-badge{ display:inline-block; margin-bottom:10px; padding:3px 12px; border-radius:999px; background:rgba(214,179,106,.16); color:var(--accent); font-size:.74rem; letter-spacing:1px; }
-.rv-price-sub{ margin-top:10px; color:var(--text); font-size:.86rem; font-weight:600; }
-.rv-price-note{ margin-top:6px; color:var(--muted); font-size:.78rem; line-height:1.5; }
-.rv-facts{ margin-top:28px; }
-
-.rv-facts{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.rv-facts > div{
-  display:flex; align-items:center; gap:10px;
-  padding:13px 14px; border-radius:12px;
-  border:1px solid var(--line); background:rgba(0,0,0,.14);
-}
-.rv-facts .icon{ flex:0 0 18px; width:18px; height:18px; color:var(--accent); }
-.rv-facts span{ display:flex; flex-direction:column; font-size:.7rem; letter-spacing:1px; text-transform:uppercase; color:var(--muted); line-height:1.3; }
-.rv-facts strong{ font-size:.82rem; letter-spacing:0; text-transform:none; color:var(--text); font-weight:600; }
-
-.rv-trust{ list-style:none; margin:30px 0 0; padding:24px 0 0; border-top:1px solid var(--line); display:grid; gap:14px; }
-.rv-trust li{ display:flex; align-items:center; gap:10px; font-size:.85rem; color:var(--muted); }
-.rv-trust .icon{ width:15px; height:15px; color:#8fe0a8; flex:0 0 15px; }
-
-.rv-step{
-  display:flex; align-items:center; gap:10px;
-  margin:4px 0 14px;
-  font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--text);
-}
-.rv-step span{
-  display:grid; place-items:center; width:24px; height:24px; border-radius:50%;
-  background:linear-gradient(180deg, #ddbc77, #c6a054); color:#10241c; font-size:.75rem; letter-spacing:0;
-}
-.rv-step:not(:first-child){ margin-top:22px; padding-top:20px; border-top:1px solid var(--line); }
-
-#reserveForm .field label{ font-size:.68rem; letter-spacing:.12em; color:rgba(245,241,232,.6); }
-#reserveForm .field label em{ font-style:normal; text-transform:none; letter-spacing:0; opacity:.7; }
-.rv-input{ position:relative; }
-.rv-input .icon{
-  position:absolute; left:14px; top:50%; transform:translateY(-50%);
-  width:15px; height:15px; color:rgba(214,179,106,.75); pointer-events:none;
-}
-#reserveForm .rv-input input,
-#reserveForm .rv-input select{
-  height:48px; padding:0 14px 0 40px; border-radius:12px;
-  background:rgba(0,0,0,.22); font-size:.92rem;
-  transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
-}
-#reserveForm textarea{ border-radius:12px; background:rgba(0,0,0,.22); font-size:.92rem; }
-#reserveForm input:focus, #reserveForm select:focus, #reserveForm textarea:focus{
-  border-color:rgba(214,179,106,.7); box-shadow:0 0 0 3px rgba(214,179,106,.14); background:rgba(0,0,0,.3);
-}
-#reserveForm input[readonly]{ cursor:pointer; }
-.rv-select select{ appearance:none; -webkit-appearance:none; cursor:pointer; }
-.rv-select::after{
-  content:""; position:absolute; right:16px; top:50%; width:8px; height:8px; margin-top:-6px;
-  border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); pointer-events:none;
-}
-.rv-select select{ color-scheme:dark; }
-.rv-select select option{ background:#11181f; color:var(--text); }
-
-/* check-in + check-out într-o singură casetă */
-.field-dates{
-  display:grid; grid-template-columns:1fr 1fr; gap:0; margin-bottom:12px;
-  border:1px solid rgba(245,241,232,.16); border-radius:14px; background:rgba(0,0,0,.22); overflow:hidden;
-}
-.field-dates .field{ margin:0; padding:10px 12px 8px; }
-.field-dates .field + .field{ border-left:1px solid rgba(245,241,232,.12); }
-.field-dates .rv-input input{ height:34px; padding-left:28px; border:0 !important; background:transparent !important; box-shadow:none !important; font-weight:600; }
-.field-dates .rv-input .icon{ left:2px; }
-.rv-date{ position:absolute; left:28px; right:4px; top:50%; transform:translateY(-50%); pointer-events:none;
-  font-weight:600; font-size:.9rem; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.are-data input{ color:transparent !important; }
-.field-dates:focus-within{ border-color:rgba(214,179,106,.7); box-shadow:0 0 0 3px rgba(214,179,106,.14); }
-
-.field-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-
-#reserveForm .privacy-consent{ margin:14px 0 16px; }
-.btn.primary.rv-submit{ height:54px; font-size:.82rem; color:#10241c; border-color:rgba(214,179,106,.8);
-  background:linear-gradient(180deg, #ddbc77, #c6a054); box-shadow:0 12px 30px rgba(0,0,0,.3); }
-.btn.primary.rv-submit:hover{ background:linear-gradient(180deg, #e6c886, #cfa95c); }
-.rv-after{ margin:10px 0 0 !important; text-align:center; font-size:.76rem !important; color:var(--muted); }
-
-/* rezumatul prețului ca un bon */
-#reserveForm .price-estimate{
-  margin:4px 0 14px; padding:14px 16px; border-radius:14px;
-  border:1px dashed rgba(214,179,106,.45); background:rgba(214,179,106,.06);
-}
-#reserveForm .price-row{ font-size:.86rem; }
-#reserveForm .price-row.price-sub{ color:var(--muted); font-size:.8rem; margin-bottom:6px; }
-#reserveForm .price-row:not(.price-sub){ padding-top:8px; border-top:1px solid rgba(214,179,106,.2); }
-#reserveForm .price-row:only-of-type,
-#reserveForm .price-row:first-child:not(.price-sub){ border-top:0; padding-top:0; }
-
-@media (max-width: 980px){
-  .reserve-grid{ grid-template-columns:1fr; }
-}
-@media (max-width: 600px){
-  .reserve-left, .reserve-right{ padding:22px 18px; }
-  .field-row{ grid-template-columns:1fr; gap:0; }
-  .rv-price-main strong{ font-size:1.7rem; }
-}
-
-/* =========================
-   PRICE ESTIMATE
-   ========================= */
-
-.price-estimate {
-  background: rgba(214,179,106,.08);
-  border: 1px solid rgba(214,179,106,.25);
-  border-radius: 12px;
-  padding: 12px 16px;
-  margin-bottom: 12px;
-}
-
-.price-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--text);
-  font-size: .9rem;
-  margin-bottom: 4px;
-}
-
-.price-row strong {
-  color: var(--accent);
-  font-size: 1.1rem;
-}
-
-.price-note {
-  color: var(--muted);
-  font-size: .68rem;
-  margin-top: 4px;
-}
-
-/* =========================
-   DISPONIBILITATE — scos din mobile query
-   ========================= */
-
-.disponibilitate {
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: .85rem;
-  margin-bottom: 12px;
-  font-weight: 600;
-}
-
-.disponibilitate.disponibil {
-  background: rgba(76,175,80,.12);
-  border: 1px solid rgba(76,175,80,.3);
-  color: #4caf50;
-}
-
-.disponibilitate.atentie {
-  background: rgba(249,168,37,.12);
-  border: 1px solid rgba(249,168,37,.3);
-  color: #f9a825;
-}
-
-.disponibilitate.indisponibil {
-  background: rgba(198,40,40,.12);
-  border: 1px solid rgba(198,40,40,.3);
-  color: #f5a0a0;
-}
-
-/* =========================
-   CONTACT
-   ========================= */
-
-.contact-grid{
-  display:grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap:14px;
-  margin-top:26px;
-}
-
-.contact-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  padding:16px 14px;
-  border:1px solid var(--line);
-  border-radius: 14px;
-  color:var(--text);
-  letter-spacing:2px;
-  font-size:.78rem;
-  text-transform:uppercase;
-  font-weight:700;
-  background: rgba(0,0,0,.12);
-  transition:.18s ease;
-}
-.contact-btn:hover{
-  border-color: rgba(214,179,106,.45);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
-}
-
-/* WhatsApp floating */
-.whatsapp{
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  width:56px;
-  height:56px;
-  background:#25d366;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:28px;
-  color:#fff;
-  z-index:2000;
-  box-shadow: 0 10px 28px rgba(0,0,0,.35);
-}
-
-.whatsapp-tooltip{
-  position:absolute;
-  right:70px;
-  top:50%;
-  transform:translateY(-50%);
-  background:#162e22;
-  color:#fff;
-  padding:8px 12px;
-  border-radius:10px;
-  border:1px solid rgba(245,241,232,.12);
-  white-space:nowrap;
-  font-size:.75rem;
-  opacity:0;
-  pointer-events:none;
-  transition:.2s ease;
-}
-
-@media (max-width: 600px){
-  .whatsapp-tooltip{
-    display:none;
-  }
-}
-
-.whatsapp:hover .whatsapp-tooltip{
-  opacity:1;
-}
-
-/* Footer */
-footer{
-  padding:42px 0;
-  text-align:center;
-  font-size:.75rem;
-  letter-spacing:2px;
-  color: var(--muted);
-  border-top:1px solid var(--line);
-  background: rgba(0,0,0,.10);
-}
-
-/* Lightbox */
-.lightbox{
-  position:fixed;
-  inset:0;
-  display:none;
-  place-items:center;
-  background: rgba(0,0,0,.78);
-  backdrop-filter: blur(6px);
-  z-index:3000;
-  padding: 4vh 4vw;
-}
-.lightbox.open{display:grid}
-.lightbox img{
-  max-width: min(1100px, 92vw);
-  max-height: 86vh;
-  border-radius: 18px;
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow: var(--shadow);
-}
-.lb-close{
-  position:fixed;
-  top:16px;
-  right:16px;
-  width:44px;
-  height:44px;
-  border-radius: 14px;
-  border:1px solid rgba(255,255,255,.18);
-  background: rgba(0,0,0,.35);
-  color: #fff;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-  font-size: 18px;
-}
-.lb-nav{
-  position:fixed;
-  top:50%;
-  transform:translateY(-50%);
-  width:44px;
-  height:44px;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,.18);
-  background:rgba(0,0,0,.35);
-  color:#fff;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-  font-size:26px;
-  line-height:1;
-}
-.lb-prev{ left:14px; }
-.lb-next{ right:14px; }
-.lb-counter{
-  position:fixed;
-  bottom:18px;
-  left:50%;
-  transform:translateX(-50%);
-  padding:.35rem .95rem;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,.18);
-  background:rgba(0,0,0,.35);
-  color:#fff;
-  font-size:.78rem;
-  letter-spacing:2px;
-}
-@media (max-width: 600px){
-  .lb-nav{ width:40px; height:40px; }
-  .lb-prev{ left:8px; }
-  .lb-next{ right:8px; }
-}
-
-/* Focus */
-a:focus, button:focus{
-  outline: 2px solid rgba(214,179,106,.35);
-  outline-offset: 3px;
-  border-radius: 12px;
-}
-
-/* =========================
-   REVEAL (GLOBAL)
-   ========================= */
-
-.reveal{
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity .65s ease, transform .65s ease;
-  will-change: opacity, transform;
-}
-.reveal.show{
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal[data-delay]{
-  transition-delay: var(--d, 0ms);
-}
-
-@media (prefers-reduced-motion: reduce){
-  .reveal-hero, .reveal-hero.show{
-    transition:none; transform:none; filter:none;
-  }
-  .reveal{
-    transition:none; transform:none; opacity:1;
-  }
-}
-
-/* =========================
-   MODAL
-   ========================= */
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.72);
-  backdrop-filter: blur(6px);
-  z-index: 4000;
-  display: none;
-  place-items: center;
-  padding: 2rem;
-}
-.modal-overlay.open { display: grid; }
-
-.modal-box {
-  background: linear-gradient(160deg, #162e22, #0e2019);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 2.5rem 2rem;
-  max-width: 440px;
-  width: 100%;
-  text-align: center;
-  box-shadow: var(--shadow);
-  position: relative;
-  animation: modalIn .3s ease;
-}
-
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(20px) scale(.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: rgba(0,0,0,.25);
-  color: var(--muted);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-  transition: .18s ease;
-}
-.modal-close:hover {
-  border-color: rgba(214,179,106,.45);
-  color: var(--text);
-}
-
-.modal-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
-  margin: 0 auto 1rem;
-}
-.modal-icon.success {
-  border: 2px solid var(--accent);
-  color: var(--accent);
-}
-.modal-icon.error {
-  border: 2px solid rgba(200,80,80,.6);
-  color: #f5a0a0;
-}
-
-.modal-box h3 {
-  color: var(--text);
-  font-size: 1.4rem;
-  margin-bottom: .5rem;
-}
-.modal-box p {
-  color: var(--muted);
-  font-size: .95rem;
-  line-height: 1.7;
-  margin-bottom: 1.2rem;
-}
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-}
-
-/* =========================
-   RESERVE SUCCESS & ERROR
-   ========================= */
-
-.reserve-success {
-  text-align: center;
-  padding: 2rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.reserve-success .success-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-.reserve-success h3 { color: var(--text); font-size: 1.4rem; margin-bottom: 4px; }
-.reserve-success p  { color: var(--muted); margin-bottom: 8px; }
-
-.reserve-error {
-  background: rgba(200, 50, 50, .15);
-  border: 1px solid rgba(200, 50, 50, .35);
-  border-radius: 12px;
-  padding: 12px 16px;
-  color: #f5a0a0;
-  font-size: .9rem;
-  margin-bottom: 12px;
-  text-align: center;
-}
-
-/* =========================
-   RESPONSIVE (<= 980px)
-   ========================= */
-
-@media (max-width: 980px){
-  .features{ grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .reserve-grid{ grid-template-columns: 1fr }
-  .reserve-right{ border-left:none; border-top:1px solid var(--line) }
-  .contact-grid{ grid-template-columns: 1fr }
-}
-
-/* =========================
-   DESKTOP NAV shrink on scroll
-   ========================= */
-
-@media (min-width: 601px){
-  .nav-inner{ padding: 10px 0; gap: 10px; }
-  .nav-logo img{ height: 74px; }
-  nav.nav{ transition: background .25s ease; }
-  .nav-inner{ transition: padding .25s ease, gap .25s ease; }
-  .nav-logo img{ transition: height .25s ease; }
-  nav.nav-scrolled{ background: rgba(8,18,14,.72); }
-  nav.nav-scrolled .nav-inner{ padding: 6px 0; gap: 6px; }
-  nav.nav-scrolled .nav-logo img{ height: 58px; }
-}
-
-/* =========================
-   CAROUSEL – DESKTOP
-   ========================= */
-
-.carousel{ position: relative; margin-top: 22px; }
-
-.car-track{
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(260px, 1fr);
-  gap: 14px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  padding: 8px 54px;
-  scrollbar-width: none;
-}
-.car-track::-webkit-scrollbar{ display:none; }
-
-/* eticheta „NOU” pe pozele din galerie cu data-nou (ex. foișoarele noi) */
-.car-card[data-nou]{ position:relative; }
-.car-card[data-nou]::before, .lb-nou{
-  content:"NOU"; position:absolute; top:10px; left:10px; z-index:2; pointer-events:none;
-  padding:4px 10px; border-radius:999px;
-  background:linear-gradient(180deg,#ddbc77,#c6a054); color:#10241c;
-  font:700 .68rem/1 'Montserrat',sans-serif; letter-spacing:1.5px;
-  box-shadow:0 4px 12px rgba(0,0,0,.35);
-}
-/* aceeași etichetă și pe poza mare (lightbox), dacă poza deschisă are data-nou */
-.lb-poza{ position:relative; display:inline-block; line-height:0; }
-.lb-nou{ top:16px; left:16px; padding:6px 14px; font-size:.78rem; line-height:1; }
-.lb-nou[hidden]{ display:none; }
-.car-card{
-  scroll-snap-align: start;
-  border: 1px solid rgba(245,241,232,.14);
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgba(0,0,0,.10);
-  box-shadow: 0 10px 28px rgba(0,0,0,.22);
-  cursor: pointer;
-  padding: 0;
-  transition: .18s ease;
-}
-.car-card:hover{
-  transform: translateY(-2px);
-  border-color: rgba(214,179,106,.40);
-}
-.car-card img{
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-}
-
-.car-btn{
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  border: 1px solid rgba(245,241,232,.18);
-  background: rgba(0,0,0,.35);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  z-index: 5;
-}
-.car-btn.prev{ left: 8px; }
-.car-btn.next{ right: 8px; }
-
-/* =========================
-   MOBILE (<= 600px)
-   ========================= */
-
-@media (max-width: 600px){
-  .section{ padding: 56px 0; }
-  .section p{ font-size: 1rem; }
-  .features{ grid-template-columns: 1fr; }
-
-  .nav-inner{ padding: 8px 0; gap: 8px; }
-  .nav-logo img{ height: 48px; }
-  .nav-links{ display: none; }
-  .hamburger{ display: flex; }
-
-  .hero-logo{ height: 82px; width: auto; margin: 0 auto 34px; }
-  .hero h1{ margin-top: 6px; line-height: 1.1; }
-  .hero-box{ padding: 28px 18px; }
-  .hero{
-    background-image:
-      linear-gradient(rgba(0,0,0,.06), rgba(0,0,0,.28)),
-      url('hero-mobile.webp');
-    background-position: center top;
-    background-size: cover;
-  }
-  .xm-on .hero{
-    background-image:
-      linear-gradient(rgba(0,0,0,.04), rgba(0,0,0,.22)),
-      url('hero-iarna.jpg');
-    background-position: 33% center;
-  }
-
-  .car-track{
-    display:flex;
-    flex-wrap: nowrap;
-    gap:12px;
-    overflow-x:auto;
-    overflow-y:hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding: 8px 0 14px;
-  }
-  .car-card{
-    flex: 0 0 auto;
-    width: 78vw;
-    max-width: 340px;
-    height: 230px;
-    scroll-snap-align: start;
-  }
-  .car-card img{ width:100%; height:100%; object-fit:cover; }
-  .car-btn{ display:none; }
-
-  .map-pin{ width:100%; justify-content:center; }
-  .modal-box{ padding: 2rem 1.2rem; }
-}
-
-/* =========================
-   RECENZII
-   ========================= */
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 10px;
-}
-
-.review-card {
-  background: rgba(0,0,0,.15);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 24px 20px;
-  text-align: left;
-  transition: border-color .18s ease, transform .18s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.review-card:hover {
-  border-color: rgba(214,179,106,.35);
-  transform: translateY(-2px);
-}
-
-.review-stars {
-  color: var(--accent);
-  font-size: 1.1rem;
-  letter-spacing: 2px;
-}
-
-.review-text {
-  color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.7;
-  font-style: italic;
-  margin: 0 !important;
-  max-width: none !important;
-  flex: 1;
-}
-
-.review-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.review-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(214,179,106,.3), rgba(214,179,106,.1));
-  border: 1px solid rgba(214,179,106,.4);
-  display: grid;
-  place-items: center;
-  font-family: 'Prata', serif;
-  color: var(--accent);
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
-.review-name {
-  color: var(--text);
-  font-weight: 700;
-  font-size: .85rem;
-}
-
-.review-source {
-  color: var(--muted);
-  font-size: .72rem;
-  margin-top: 2px;
-}
-
-.review-source .icon { color: #4285f4; }
-
-@media (max-width: 980px) {
-  .reviews-grid { grid-template-columns: 1fr; }
-}
-
-.privacy-consent{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin:18px 0;
-}
-
-.privacy-consent input[type="checkbox"]{
-    width:18px;
-    height:18px;
-    flex-shrink:0;
-    cursor:pointer;
-}
-
-.privacy-consent label{
-    margin:0;
-    font-size:.82rem;
-    font-weight:500;
-    color:var(--muted);
-    text-transform:none;
-    letter-spacing:normal;
-    line-height:1.4;
-    cursor:pointer;
-}
-
-.privacy-consent a{
-    color:var(--accent);
-    text-decoration:none;
-}
-
-.privacy-consent a:hover{
-    text-decoration:underline;
-}
-
-.footer-logo{
-  display:inline-block;
-  margin-bottom:16px;
-}
-
-.footer-logo img{
-  height:52px;
-  width:auto;
-  filter:brightness(0) invert(1);
-  opacity:.7;
-}
-
-/* =========================
-   IMPREJURIMI
-   ========================= */
-.zona-grid{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0,1fr));
-  gap:18px;
-  margin-top:10px;
-  text-align:left;
-}
-.zona-card{
-  background:rgba(0,0,0,.15);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:1.2rem 1.3rem;
-  transition:.18s ease;
-}
-.zona-card:hover{
-  transform:translateY(-2px);
-  border-color:rgba(214,179,106,.45);
-}
-.zona-card h3{
-  font-family:'Prata',serif;
-  font-weight:400;
-  font-size:1.02rem;
-  margin-bottom:6px;
-}
-.zona-tip{
-  color:var(--muted);
-  font-size:.84rem;
-  line-height:1.55;
-}
-.zona-dist{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-top:12px;
-  color:var(--accent);
-  font-size:.75rem;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  font-weight:700;
-}
-@media (max-width: 980px){
-  .zona-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-}
-@media (max-width: 600px){
-  .zona-grid{ grid-template-columns:1fr; }
-}
-.zona-more{ text-align:center; margin-top:22px !important; }
-
-/* Linkuri spre paginile de oferte și ghiduri (subsol) */
-.footer-pages{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px 26px; margin:30px auto 0; padding-top:26px; max-width:780px; border-top:1px solid var(--line); font-size:.76rem; letter-spacing:1px; line-height:1.6; }
-.footer-pages a{ color:var(--muted); }
-.footer-pages a:hover{ color:var(--accent); }
-.footer-local{ margin:12px 0 0; font-size:.66rem; letter-spacing:.8px; color:rgba(245,241,232,.38); }
-.footer-local a{ color:rgba(245,241,232,.5); }
-.footer-local a:hover{ color:var(--accent); }
-
-/* Footer social */
-.footer-social{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  margin-top:28px;
-}
-.footer-social a{
-  width:42px;
-  height:42px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  display:grid;
-  place-items:center;
-  color:var(--muted);
-  font-size:18px;
-  transition:.18s ease;
-}
-.footer-social a:hover{
-  color:var(--accent);
-  border-color:rgba(214,179,106,.45);
-  transform:translateY(-1px);
-}
-
-/* =========================
-   FINISAJE TOUCH & SCROLL
-   ========================= */
-
-/* Pagina din spate stă pe loc cât timp e ceva deschis peste ea */
-body:has(.lightbox.open),
-body:has(.modal-overlay.open),
-body:has(.mobile-menu.open),
-body:has(.cal-pop.open){
-  overflow:hidden;
-}
-.lightbox,
-.modal-overlay,
-.mobile-menu{
-  overscroll-behavior: contain;
-}
-
-/* =========================
-   CALENDAR DISPONIBILITATE
-   ========================= */
-.cal-pop{
-  position:fixed;
-  top:50%; left:50%;
-  transform:translate(-50%,-50%);
-  width:min(92vw, 380px);
-  z-index:4500;
-  display:none;
-  background: linear-gradient(160deg, #16301f, #0e2019);
-  border:1px solid rgba(214,179,106,.35);
-  border-radius:16px;
-  padding:14px;
-  box-shadow: var(--shadow);
-}
-.cal-pop.open{ display:block; }
-.cal-backdrop{
-  position:fixed; inset:0;
-  background:rgba(0,0,0,.55);
-  backdrop-filter: blur(3px);
-  z-index:4400;
-  display:none;
-}
-.cal-backdrop.open{ display:block; }
-.cal-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:10px;
-}
-.cal-luna{
-  font-family:'Prata',serif;
-  color:var(--accent);
-  font-size:.95rem;
-  letter-spacing:1px;
-}
-.cal-nav{
-  width:34px; height:34px;
-  border-radius:10px;
-  border:1px solid var(--line);
-  background:rgba(0,0,0,.25);
-  color:var(--text);
-  font-size:18px;
-  cursor:pointer;
-  display:grid; place-items:center;
-}
-.cal-nav:disabled{ opacity:.25; cursor:default; }
-.cal-grid{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:4px;
-}
-.cal-zh{
-  text-align:center;
-  font-size:.6rem;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  color:var(--muted);
-  padding:4px 0 6px;
-  font-weight:700;
-}
-.cal-zi{
-  border:1px solid transparent;
-  border-radius:10px;
-  background:rgba(0,0,0,.18);
-  color:var(--text);
-  padding:5px 0 3px;
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:1px;
-  min-height:40px;
-  font-family:'Montserrat',sans-serif;
-}
-.cal-zi .zi-nr{ font-size:.82rem; font-weight:600; line-height:1.2; }
-.cal-zi .zi-pret{ font-size:.56rem; color:var(--accent); letter-spacing:.5px; line-height:1; }
-.cal-zi.putine .zi-pret{ color:#f9a825; }
-.cal-zi.plin, .cal-zi.trecut, .cal-zi:disabled{
-  cursor:default;
-  color:rgba(245,241,232,.35);
-  background:rgba(0,0,0,.08);
-}
-.cal-zi.plin .zi-pret{ color:rgba(245,241,232,.35); }
-.cal-zi.gol{ visibility:hidden; }
-.cal-zi.scurt{ cursor:default; opacity:.4; }
-.cal-zi.scurt .zi-pret{ color:rgba(245,241,232,.4); }
-.cal-zi.casa .zi-pret{ letter-spacing:0; }
-.cal-zi.selectat{
-  background:linear-gradient(180deg, rgba(214,179,106,.85), rgba(198,160,84,.85));
-  color:#10241c;
-  border-color:rgba(214,179,106,.9);
-}
-.cal-zi.selectat .zi-pret{ color:#10241c; }
-.cal-zi.interval{
-  background:rgba(214,179,106,.18);
-  border-color:rgba(214,179,106,.25);
-}
-.cal-hint{
-  margin-top:10px;
-  text-align:center;
-  font-size:.68rem;
-  color:var(--muted);
-  letter-spacing:.5px;
-}
-.cal-inchide{
-  position:absolute;
-  top:-12px; right:-12px;
-  display:grid;
-  width:30px; height:30px;
-  border-radius:50%;
-  border:1px solid rgba(214,179,106,.4);
-  background:#16301f;
-  color:var(--muted);
-  place-items:center;
-  cursor:pointer;
-  font-size:13px;
-}
-
-/* Contur vizibil doar la navigarea cu tastatura (Tab) */
-:focus{ outline: none; }
-:focus-visible{
-  outline: 2px solid rgba(214,179,106,.85);
-  outline-offset: 2px;
-}
-
-/* Feedback la atingere pe touch (hover nu există pe mobil) */
-html{ -webkit-tap-highlight-color: transparent; }
-@media (hover: none){
-  .btn:active,
-  .contact-btn:active,
-  .whatsapp:active,
-  .map-pin:active,
-  .lb-close:active,
-  .footer-social a:active{
-    transform: scale(.96);
-  }
-  .sticky-cta.show:active{
-    transform: translate(-50%, 0) scale(.96);
-  }
-  .car-btn:active,
-  .lb-nav:active{
-    transform: translateY(-50%) scale(.92);
-  }
-}
-  
-/* Turul de Crăciun (reel vertical) — buton în hero + fereastră pe tot ecranul */
-.hero-tur{display:none;margin:16px auto 0;align-items:center;gap:10px;padding:.5rem 1.05rem .5rem .5rem;border-radius:999px;border:1px solid rgba(214,179,106,.5);background:rgba(0,0,0,.3);color:var(--text);font:600 .8rem 'Montserrat',sans-serif;letter-spacing:.4px;cursor:pointer;transition:.18s ease}
-html.xm-on .hero-tur{display:inline-flex}
-.hero-tur:hover{border-color:rgba(214,179,106,.85);transform:translateY(-1px)}
-.ht-play{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#ecd08e,#d6b36a);animation:htp 2.4s ease-out infinite}
-.ht-play::after{content:"";position:absolute;left:12px;top:9px;border-left:10px solid #1d1a16;border-top:6px solid transparent;border-bottom:6px solid transparent}
-@keyframes htp{0%{box-shadow:0 0 0 0 rgba(214,179,106,.55)}70%{box-shadow:0 0 0 12px rgba(214,179,106,0)}100%{box-shadow:0 0 0 0 rgba(214,179,106,0)}}
-@media (prefers-reduced-motion:reduce){.ht-play{animation:none}}
-.ht-dur{color:var(--muted);font-weight:500}
-.tur-modal{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;padding:2vh 4vw;background:rgba(4,8,12,.92);opacity:0;transition:opacity .25s ease}
-.tur-modal[hidden]{display:none}
-.tur-modal.open{opacity:1}
-.tm-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
-.tm-box video{display:block;height:min(80vh,calc(92vw * 16 / 9));width:auto;aspect-ratio:9/16;border-radius:20px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.tm-x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer}
-.tm-cta{min-width:240px}
-.tm-credit{margin:0;font-size:.62rem;letter-spacing:.3px;color:rgba(245,241,232,.45);text-align:center;max-width:300px}
-.sunet{position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55) center/22px no-repeat;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E")}
-.sunet[aria-pressed="false"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4V5z'/%3E%3Cpath d='m23 9-6 6M17 9l6 6'/%3E%3C/svg%3E")}
-.tm-sunet{top:10px;left:10px}
-
-/* Nota de pe Google, deasupra recenziilor */
-.rv-nota{ display:inline-flex; align-items:center; gap:10px; margin:0 auto 2rem; padding:.6rem 1.1rem; border-radius:999px; border:1px solid rgba(214,179,106,.4); background:rgba(0,0,0,.2); color:var(--text); font-size:.85rem; transition:.18s ease; }
-.rv-nota:hover{ border-color:rgba(214,179,106,.8); transform:translateY(-1px); }
-.rv-nota strong{ font-size:1.05rem; }
-.rv-nota span:last-child{ color:var(--muted); }
-.rv-stele{ color:#f3c34d; letter-spacing:2px; }
-.rv-toate{ margin:0; padding-top:2.6rem; text-align:center; }
-/* Întrebări frecvente */
-.faq{ max-width:820px; margin:0 auto; text-align:left; }
-.faq details{ border:1px solid var(--line); border-radius:16px; background:rgba(0,0,0,.15); margin:0 0 12px; transition:border-color .18s ease; }
-.faq details[open]{ border-color:rgba(214,179,106,.45); }
-.faq summary{ cursor:pointer; list-style:none; position:relative; padding:1rem 3.2rem 1rem 1.25rem; font-weight:600; font-size:.95rem; color:var(--text); }
-.faq summary::-webkit-details-marker{ display:none; }
-.faq summary::after{ content:"+"; position:absolute; right:1.25rem; top:50%; transform:translateY(-50%); color:var(--accent); font-size:1.5rem; font-weight:400; transition:transform .2s ease; }
-.faq details[open] summary::after{ transform:translateY(-50%) rotate(45deg); }
-.faq details p{ margin:0; padding:0 1.25rem 1.15rem; color:var(--muted); font-size:.9rem; line-height:1.65; }
-</style>
-
+  <meta name="theme-color" content="#0b1f19"/>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Unde se află Cheile Braniștei?","acceptedAnswer":{"@type":"Answer","text":"Pe Calea Cernăuțiului 5, în satul Braniștea, comuna Fundu Moldovei, județul Suceava, la aproximativ 20 de minute de Câmpulung Moldovenesc și 35 de minute de pârtia Rarău."}},{"@type":"Question","name":"Câte persoane puteți caza?","acceptedAnswer":{"@type":"Answer","text":"Avem 7 camere disponibile, cu 14 locuri."}},{"@type":"Question","name":"Se pot închiria camere separate?","acceptedAnswer":{"@type":"Answer","text":"Vara, da: 250 lei pe cameră pe noapte, minim 2 nopți în weekend și minim o noapte în timpul săptămânii. Iarna (noiembrie – martie) se închiriază doar toate cele 7 camere împreună, doar pentru grupul vostru, minim 2 nopți, la 2.500 lei pe noapte."}},{"@type":"Question","name":"Oferiți mic dejun sau masă?","acceptedAnswer":{"@type":"Answer","text":"Oferim doar cazare. Aveți la dispoziție o bucătărie complet utilată, salonul, curtea și foișoarele cu grătar și cuptor, ca să gătiți ca acasă."}},{"@type":"Question","name":"Ciubărul este inclus în preț?","acceptedAnswer":{"@type":"Answer","text":"Ciubărul cu hidromasaj se plătește separat. Spuneți-ne la rezervare dacă îl doriți și vi-l pregătim."}},{"@type":"Question","name":"Se pot organiza evenimente?","acceptedAnswer":{"@type":"Answer","text":"Da. Salonul are aproximativ 80 de locuri, potrivit pentru botezuri, aniversări, mese festive sau teambuilding. Evenimentele se plătesc separat, iar prețul îl stabilim la cerere, în funcție de numărul de invitați."}},{"@type":"Question","name":"Acceptați animale de companie?","acceptedAnswer":{"@type":"Answer","text":"De regulă nu, dar putem discuta la cerere. Scrieți-ne înainte de rezervare."}},{"@type":"Question","name":"Se poate face foc de tabără?","acceptedAnswer":{"@type":"Answer","text":"Da, la cerere. Grătarul și cuptorul din foișor sunt la dispoziția voastră."}},{"@type":"Question","name":"La ce oră este check-in-ul?","acceptedAnswer":{"@type":"Answer","text":"Check-in de la ora 14:00, check-out până la ora 12:00. Wi-Fi-ul și parcarea în curte sunt gratuite."}},{"@type":"Question","name":"Cum pot rezerva?","acceptedAnswer":{"@type":"Answer","text":"Alegeți datele în calendarul de rezervare de pe site și vă sunăm pentru confirmare, fără să plătiți nimic acum. Ne puteți scrie și pe WhatsApp sau ne puteți suna la 0733 623 000."}}]}
   </script>
@@ -2065,528 +66,406 @@ html.xm-on .hero-tur{display:inline-flex}
     }
   }
   </script>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-grotesk.woff2" crossorigin>
+  <style>
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/cormorant-garamond-500.woff2') format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 600;font-display:swap;src:url('/fonts/hanken-grotesk.woff2') format('woff2')}
+:root{--noapte:#0b1f19;--alama:#c9a157;--aur:#e2c48a;--lana:#f5f1e8;--serif:'Cormorant Garamond','Palatino Linotype',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--lin:cubic-bezier(.22,.75,.2,1);--gol:clamp(18.75rem,min(32vw,51vh),47.5rem);--plus:3.4vw;--lw:12.25rem;--sus-logo:clamp(1.625rem,4.6vh,2.875rem);--zi:2.5;--h:100vh}
+@supports (height:100svh){:root{--h:100svh}}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--noapte);-webkit-text-size-adjust:100%}
+@media (min-width:2000px){html{font-size:clamp(100%,calc(100% + (100vw - 125rem)*.005),160%)}}
+body{margin:0;background:var(--noapte);color:var(--lana);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.rv{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:var(--h);overflow:hidden;padding:calc(var(--sus-logo) + var(--lw)*.4708 + 2.5rem) 1.375rem clamp(1.875rem,6vh,4rem);text-align:center}
+.rv-afara{position:absolute;top:0;height:78%;left:50%;width:calc(var(--gol) + 2*var(--plus) + .5rem);transform:translateX(-50%);overflow:hidden;background:#141a33}
+.rv-afara img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 60%;animation:rv-aproape 7s .9s cubic-bezier(.16,.6,.2,1) both}
+.rv-afara::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--noapte) 1%,rgba(11,31,25,.9) 14%,rgba(11,31,25,.6) 28%,rgba(11,31,25,.2) 44%,rgba(11,31,25,0) 58%),linear-gradient(180deg,rgba(11,31,25,.42),rgba(11,31,25,0) 30%)}
+.fulgi{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fulgi i{position:absolute;inset:-26.25rem 0 0;background-repeat:repeat;will-change:transform;animation:ninge linear infinite}
+.fulgi i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='%23fff'%3E%3Ccircle cx='38' cy='54' r='1.1' opacity='.7'/%3E%3Ccircle cx='142' cy='18' r='.9' opacity='.55'/%3E%3Ccircle cx='231' cy='92' r='1.2' opacity='.6'/%3E%3Ccircle cx='352' cy='61' r='.9' opacity='.7'/%3E%3Ccircle cx='76' cy='168' r='1' opacity='.5'/%3E%3Ccircle cx='187' cy='206' r='1.2' opacity='.65'/%3E%3Ccircle cx='301' cy='179' r='1' opacity='.55'/%3E%3Ccircle cx='398' cy='242' r='1.1' opacity='.6'/%3E%3Ccircle cx='22' cy='291' r='1.2' opacity='.6'/%3E%3Ccircle cx='121' cy='338' r='.9' opacity='.7'/%3E%3Ccircle cx='249' cy='312' r='1' opacity='.5'/%3E%3Ccircle cx='338' cy='387' r='1.2' opacity='.6'/%3E%3C/svg%3E");background-size:26.25rem 26.25rem;animation-duration:26s}
+.fulgi i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='%23fff'%3E%3Ccircle cx='64' cy='31' r='1.7' opacity='.75'/%3E%3Ccircle cx='211' cy='77' r='1.5' opacity='.6'/%3E%3Ccircle cx='371' cy='128' r='1.8' opacity='.7'/%3E%3Ccircle cx='118' cy='214' r='1.6' opacity='.65'/%3E%3Ccircle cx='283' cy='261' r='1.8' opacity='.7'/%3E%3Ccircle cx='37' cy='356' r='1.5' opacity='.6'/%3E%3Ccircle cx='224' cy='392' r='1.7' opacity='.65'/%3E%3C/svg%3E");background-size:26.25rem 26.25rem;animation-duration:17s;animation-name:ninge-st}
+.fulgi i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='%23fff'%3E%3Ccircle cx='97' cy='66' r='2.5' opacity='.6'/%3E%3Ccircle cx='318' cy='203' r='2.8' opacity='.55'/%3E%3Ccircle cx='172' cy='341' r='2.4' opacity='.6'/%3E%3C/svg%3E");background-size:26.25rem 26.25rem;animation-duration:11s}
+@keyframes ninge{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,26.25rem,0)}}
+@keyframes ninge-st{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-1rem,13.125rem,0)}100%{transform:translate3d(0,26.25rem,0)}}
+.rv-usa{position:absolute;top:0;bottom:0;width:50.2%;background:var(--noapte);transform:translateX(calc(var(--gol)/-2));transition:translate 1.3s var(--lin);animation:rv-st 1.7s 1.5s cubic-bezier(.62,0,.16,1) both}
+.rv-usa.st{left:0}
+.rv-usa.dr{right:0;transform:translateX(calc(var(--gol)/2));animation-name:rv-dr}
+.rv-usa::before{content:"";position:absolute;top:0;bottom:0;right:0;width:min(19vw,23.75rem);background:linear-gradient(270deg,rgba(226,196,138,.085),rgba(226,196,138,.03) 34%,rgba(226,196,138,.008) 68%,transparent);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.25),#000 36%,rgba(0,0,0,.5) 58%,transparent 80%);mask-image:linear-gradient(180deg,rgba(0,0,0,.25),#000 36%,rgba(0,0,0,.5) 58%,transparent 80%);animation:rv-apare 2.4s 2s ease both}
+.rv-usa::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:linear-gradient(180deg,rgba(226,196,138,.12),rgba(226,196,138,.9) 34%,rgba(226,196,138,.5) 52%,rgba(226,196,138,0) 76%)}
+.rv-usa.dr::before{right:auto;left:0;transform:scaleX(-1)}
+.rv-usa.dr::after{right:auto;left:0}
+.rv.larg .st{translate:calc(var(--plus)*-1) 0}
+.rv.larg .dr{translate:var(--plus) 0}
+.rv-raza{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--aur) 20%,var(--aur) 80%,transparent);opacity:0;animation:rv-raza .85s 1.05s var(--lin) both}
+.rv-logo{position:absolute;z-index:3;left:50%;top:var(--sus-logo);width:var(--lw);height:calc(var(--lw)*.4708);margin-left:calc(var(--lw)*-.4896)}
+.ln{position:absolute;top:0;height:100%;overflow:hidden}
+.ln svg,.l-cheie svg{display:block;width:100%;height:100%;fill:currentColor}
+.ln.st{left:0;width:47.656%}
+.ln.dr{left:51.823%;width:48.177%}
+.ln.st svg{animation:rv-nume-st .95s 2.35s var(--lin) both}
+.ln.dr svg{animation:rv-nume-dr .95s 2.35s var(--lin) both}
+.l-cheie{position:absolute;left:37.24%;top:.7744%;width:23.4375%;aspect-ratio:900/1780;transform-origin:0 0;perspective:26.25rem;animation:rv-zbor 1.15s 1.6s cubic-bezier(.65,0,.15,1) both}
+.l-cheie svg{stroke:var(--aur);stroke-width:.875rem;stroke-dasharray:1;animation:rv-linie 1s .1s cubic-bezier(.5,0,.3,1) both,rv-plin .5s .8s ease both,rv-tur 1s 1s cubic-bezier(.45,0,.2,1) both}
+.rv-text{position:relative;z-index:3;width:100%;max-width:75rem}
+.rv-text>*{margin:0;animation:rv-ridica 1.1s 2.5s var(--lin) both}
+.rv-urare{position:absolute;z-index:3;left:0;right:0;top:calc(var(--sus-logo) + var(--lw)*.4708 + clamp(.625rem,1.8vh,1.125rem));margin:0;font:500 clamp(1.4rem,1.7vw,1.75rem)/1.2 var(--serif);color:var(--aur);font-feature-settings:"lnum";animation:rv-ridica 1.1s 2.7s var(--lin) both}
+.rv-titlu{font:500 clamp(3.3rem,min(7vw,13vh),7.4rem)/.98 var(--serif);letter-spacing:-.022em;text-wrap:balance;animation-delay:2.62s!important}
+.rv-cand{margin-top:.75em!important;text-wrap:balance;font:500 clamp(1.5rem,1.95vw,2.05rem)/1.25 var(--serif);font-feature-settings:"lnum";animation-delay:2.76s!important}
+.rv-rez{margin-top:.55em!important;text-wrap:balance;color:rgba(245,241,232,.82);animation-delay:2.84s!important}
+.rv-act{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem .875rem;margin-top:clamp(1.25rem,3.2vh,2rem)!important;animation-delay:2.94s!important}
+.buton{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-width:11.625rem;min-height:3.375rem;padding:.8em 1.7em;overflow:hidden;background:var(--alama);color:var(--noapte);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;border-radius:2px;transition:background-color .25s}
+.buton.linie{background:rgba(11,31,25,.35);color:inherit;box-shadow:inset 0 0 0 1px var(--aur)}
+.buton svg{width:1.15em;height:1.15em;fill:currentColor}
+@media (hover:hover){.buton:hover{background:#d8b471}.buton.linie:hover{background:rgba(226,196,138,.14)}.cercuri a:hover{background:rgba(201,161,87,.14);box-shadow:inset 0 0 0 1px var(--alama)}}
+.cercuri{display:flex;justify-content:center;gap:.75rem;margin-top:clamp(1.125rem,2.8vh,1.75rem)!important;animation-delay:3.04s!important}
+.cercuri a{display:grid;place-items:center;width:2.875rem;height:2.875rem;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(226,196,138,.3);color:var(--aur);transition:background-color .25s,box-shadow .25s}
+.cercuri svg{width:1.3rem;height:1.3rem;fill:currentColor}
+:focus-visible{outline:2px solid var(--aur);outline-offset:.25rem}
+.asteapta *,.asteapta *::before,.asteapta *::after{animation-play-state:paused!important}
+@keyframes rv-st{from{transform:none}}
+@keyframes rv-dr{from{transform:none}}
+@keyframes rv-raza{0%{transform:scaleY(0);opacity:0}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes rv-aproape{from{transform:scale(1.14)}to{transform:none}}
+@keyframes rv-apare{from{opacity:0}}
+@keyframes rv-ridica{from{opacity:0;transform:translateY(1.5rem)}}
+@keyframes rv-nume-st{from{transform:translateX(104%)}}
+@keyframes rv-nume-dr{from{transform:translateX(-104%)}}
+@keyframes rv-linie{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rv-plin{from{fill:rgba(226,196,138,0)}60%{fill:var(--aur);stroke:var(--aur)}to{fill:currentColor;stroke:transparent}}
+@keyframes rv-tur{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes rv-zbor{from{transform:translate(calc(var(--lw)*(.1172 - .1171875*var(--zi))),calc(var(--h)/2 - var(--sus-logo) - var(--lw)*.23177*var(--zi))) scale(var(--zi))}}
+@media (max-width:700px){
+  :root{--gol:64vw;--plus:7vw;--lw:9.875rem;--zi:2.75}
+  .rv-titlu{font-size:clamp(3rem,15.4vw,4.6rem);line-height:.94}
+  .rv-afara{height:70%}
+  .rv-afara img{object-position:86% 50%}
+  .rv-act{flex-wrap:nowrap;gap:.625rem;max-width:25rem;margin-inline:auto!important}
+  .buton{flex:1 1 0;min-width:0;padding-inline:.6em;white-space:nowrap}
+}
+@media (max-height:640px){.cercuri{display:none}.rv{padding-bottom:1.75rem}}
+@media (max-height:480px){:root{--lw:8.25rem;--sus-logo:.875rem}.rv-urare,.rv-cand{display:none}.rv-titlu{font-size:clamp(2.4rem,12.5vh,3.4rem)}.rv-act{margin-top:.875rem!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.l-cheie svg{stroke:none}.fulgi,.rv-raza{display:none}}
+  </style>
+  <script>
+  (function () {
+    var h = document.documentElement, d = new Date(), z = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    if (document.hidden) { h.classList.add('asteapta'); requestAnimationFrame(function () { h.classList.remove('asteapta'); }); }
+    addEventListener('DOMContentLoaded', function () {
+      var rv = document.getElementById('rv'), md = z % 10000, t;
+      if (md <= 110) document.getElementById('rv-urare').textContent = 'La mulți ani, ' + d.getFullYear() + '!';
+      if (z > 20270101) document.getElementById('rv-cand').textContent = 'În curând deschidem ușa unui site nou.';
+      rv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') rv.classList.toggle('larg', Math.abs(e.clientX - innerWidth / 2) < innerWidth * .19); });
+      rv.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') rv.classList.remove('larg'); });
+      rv.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || e.target.closest('a')) return; rv.classList.add('larg'); clearTimeout(t); t = setTimeout(function () { rv.classList.remove('larg'); }, 1800); });
+    });
+  })();
+  </script>
 </head>
-
 <body>
-
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="arrow-right-from-bracket" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 192 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l210.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128zM160 96c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 32C43 32 0 75 0 128L0 384c0 53 43 96 96 96l64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l64 0z"/></symbol>
-    <symbol id="arrow-right-to-bracket" viewBox="0 0 512 512"><path d="M352 96l64 0c17.7 0 32 14.3 32 32l0 256c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l64 0c53 0 96-43 96-96l0-256c0-53-43-96-96-96l-64 0c-17.7 0-32 14.3-32 32s14.3 32 32 32zm-9.4 182.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L242.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l210.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></symbol>
-    <symbol id="bed" viewBox="0 0 640 512"><path d="M32 32c17.7 0 32 14.3 32 32V320H288V160c0-17.7 14.3-32 32-32H544c53 0 96 43 96 96V448c0 17.7-14.3 32-32 32s-32-14.3-32-32V416H352 320 64v32c0 17.7-14.3 32-32 32s-32-14.3-32-32V64C0 46.3 14.3 32 32 32zm144 96a80 80 0 1 1 0 160 80 80 0 1 1 0-160z"/></symbol>
-    <symbol id="calendar-check" viewBox="0 0 448 512"><path d="M128 0c17.7 0 32 14.3 32 32V64H288V32c0-17.7 14.3-32 32-32s32 14.3 32 32V64h48c26.5 0 48 21.5 48 48v48H0V112C0 85.5 21.5 64 48 64H96V32c0-17.7 14.3-32 32-32zM0 192H448V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V192zM329 305c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-95 95-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L329 305z"/></symbol>
-    <symbol id="calendar-week" viewBox="0 0 448 512"><path d="M128 0c17.7 0 32 14.3 32 32V64H288V32c0-17.7 14.3-32 32-32s32 14.3 32 32V64h48c26.5 0 48 21.5 48 48v48H0V112C0 85.5 21.5 64 48 64H96V32c0-17.7 14.3-32 32-32zM0 192H448V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V192zm80 64c-8.8 0-16 7.2-16 16v64c0 8.8 7.2 16 16 16H368c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H80z"/></symbol>
-    <symbol id="car" viewBox="0 0 512 512"><path d="M135.2 117.4L109.1 192H402.9l-26.1-74.6C372.3 104.6 360.2 96 346.6 96H165.4c-13.6 0-25.7 8.6-30.2 21.4zM39.6 196.8L74.8 96.3C88.3 57.8 124.6 32 165.4 32H346.6c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2V400v48c0 17.7-14.3 32-32 32H448c-17.7 0-32-14.3-32-32V400H96v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V400 256c0-26.7 16.4-49.6 39.6-59.2zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></symbol>
-    <symbol id="fire" viewBox="0 0 448 512"><path d="M159.3 5.4c7.8-7.3 19.9-7.2 27.7 .1c27.6 25.9 53.5 53.8 77.7 84c11-14.4 23.5-30.1 37-42.9c7.9-7.4 20.1-7.4 28 .1c34.6 33 63.9 76.6 84.5 118c20.3 40.8 33.8 82.5 33.8 111.9C448 404.2 348.2 512 224 512C98.4 512 0 404.1 0 276.5c0-38.4 17.8-85.3 45.4-131.7C73.3 97.7 112.7 48.6 159.3 5.4zM225.7 416c25.3 0 47.7-7 68.8-21c42.1-29.4 53.4-88.2 28.1-134.4c-4.5-9-16-9.6-22.5-2l-25.2 29.3c-6.6 7.6-18.5 7.4-24.7-.5c-16.5-21-46-58.5-62.8-79.8c-6.3-8-18.3-8.1-24.7-.1c-33.8 42.5-50.8 69.3-50.8 99.4C112 375.4 162.6 416 225.7 416z"/></symbol>
-    <symbol id="images" viewBox="0 0 576 512"><path d="M160 32c-35.3 0-64 28.7-64 64V320c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H160zM396 138.7l96 144c4.9 7.4 5.4 16.8 1.2 24.6S480.9 320 472 320H328 280 200c-9.2 0-17.6-5.3-21.6-13.6s-2.9-18.2 2.9-25.4l64-80c4.6-5.7 11.4-9 18.7-9s14.2 3.3 18.7 9l17.3 21.6 56-84C360.5 132 368 128 376 128s15.5 4 20 10.7zM192 128a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM48 120c0-13.3-10.7-24-24-24S0 106.7 0 120V344c0 75.1 60.9 136 136 136H456c13.3 0 24-10.7 24-24s-10.7-24-24-24H136c-48.6 0-88-39.4-88-88V120z"/></symbol>
-    <symbol id="location-dot" viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol>
-    <symbol id="moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol>
-    <symbol id="mountain" viewBox="0 0 512 512"><path d="M256 32c12.5 0 24.1 6.4 30.8 17L503.4 394.4c5.6 8.9 8.6 19.2 8.6 29.7c0 30.9-25 55.9-55.9 55.9H55.9C25 480 0 455 0 424.1c0-10.5 3-20.8 8.6-29.7L225.2 49c6.6-10.6 18.3-17 30.8-17zm65 192L256 120.4 176.9 246.5l18.3 24.4c6.4 8.5 19.2 8.5 25.6 0l25.6-34.1c6-8.1 15.5-12.8 25.6-12.8h49z"/></symbol>
-    <symbol id="paw" viewBox="0 0 512 512"><path d="M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3S-2.7 179.3 21.8 165.3s59.7 .9 78.5 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54-47.3 78.5-33.3s29.1 51.7 10.2 84.1s-54 47.3-78.5 33.3zM310.1 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z"/></symbol>
-    <symbol id="spinner" viewBox="0 0 512 512"><path d="M304 48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zm0 416a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM48 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm464-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM142.9 437A48 48 0 1 0 75 369.1 48 48 0 1 0 142.9 437zm0-294.2A48 48 0 1 0 75 75a48 48 0 1 0 67.9 67.9zM369.1 437A48 48 0 1 0 437 369.1 48 48 0 1 0 369.1 437z"/></symbol>
-    <symbol id="square-parking" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM192 256h48c17.7 0 32-14.3 32-32s-14.3-32-32-32H192v64zm48 64H192v32c0 17.7-14.3 32-32 32s-32-14.3-32-32V288 168c0-22.1 17.9-40 40-40h72c53 0 96 43 96 96s-43 96-96 96z"/></symbol>
-    <symbol id="water" viewBox="0 0 576 512"><path d="M269.5 69.9c11.1-7.9 25.9-7.9 37 0C329 85.4 356.5 96 384 96c26.9 0 55.4-10.8 77.4-26.1l0 0c11.9-8.5 28.1-7.8 39.2 1.7c14.4 11.9 32.5 21 50.6 25.2c17.2 4 27.9 21.2 23.9 38.4s-21.2 27.9-38.4 23.9c-24.5-5.7-44.9-16.5-58.2-25C449.5 149.7 417 160 384 160c-31.9 0-60.6-9.9-80.4-18.9c-5.8-2.7-11.1-5.3-15.6-7.7c-4.5 2.4-9.7 5.1-15.6 7.7c-19.8 9-48.5 18.9-80.4 18.9c-33 0-65.5-10.3-94.5-25.8c-13.4 8.4-33.7 19.3-58.2 25c-17.2 4-34.4-6.7-38.4-23.9s6.7-34.4 23.9-38.4C42.8 92.6 61 83.5 75.3 71.6c11.1-9.5 27.3-10.1 39.2-1.7l0 0C136.7 85.2 165.1 96 192 96c27.5 0 55-10.6 77.5-26.1zm37 288C329 373.4 356.5 384 384 384c26.9 0 55.4-10.8 77.4-26.1l0 0c11.9-8.5 28.1-7.8 39.2 1.7c14.4 11.9 32.5 21 50.6 25.2c17.2 4 27.9 21.2 23.9 38.4s-21.2 27.9-38.4 23.9c-24.5-5.7-44.9-16.5-58.2-25C449.5 437.7 417 448 384 448c-31.9 0-60.6-9.9-80.4-18.9c-5.8-2.7-11.1-5.3-15.6-7.7c-4.5 2.4-9.7 5.1-15.6 7.7c-19.8 9-48.5 18.9-80.4 18.9c-33 0-65.5-10.3-94.5-25.8c-13.4 8.4-33.7 19.3-58.2 25c-17.2 4-34.4-6.7-38.4-23.9s6.7-34.4 23.9-38.4c18.1-4.2 36.2-13.3 50.6-25.2c11.1-9.4 27.3-10.1 39.2-1.7l0 0C136.7 373.2 165.1 384 192 384c27.5 0 55-10.6 77.5-26.1c11.1-7.9 25.9-7.9 37 0zm0-144C329 229.4 356.5 240 384 240c26.9 0 55.4-10.8 77.4-26.1l0 0c11.9-8.5 28.1-7.8 39.2 1.7c14.4 11.9 32.5 21 50.6 25.2c17.2 4 27.9 21.2 23.9 38.4s-21.2 27.9-38.4 23.9c-24.5-5.7-44.9-16.5-58.2-25C449.5 293.7 417 304 384 304c-31.9 0-60.6-9.9-80.4-18.9c-5.8-2.7-11.1-5.3-15.6-7.7c-4.5 2.4-9.7 5.1-15.6 7.7c-19.8 9-48.5 18.9-80.4 18.9c-33 0-65.5-10.3-94.5-25.8c-13.4 8.4-33.7 19.3-58.2 25c-17.2 4-34.4-6.7-38.4-23.9s6.7-34.4 23.9-38.4c18.1-4.2 36.2-13.3 50.6-25.2c11.1-9.5 27.3-10.1 39.2-1.7l0 0C136.7 229.2 165.1 240 192 240c27.5 0 55-10.6 77.5-26.1c11.1-7.9 25.9-7.9 37 0z"/></symbol>
-    <symbol id="wifi" viewBox="0 0 640 512"><path d="M54.2 202.9C123.2 136.7 216.8 96 320 96s196.8 40.7 265.8 106.9c12.8 12.2 33 11.8 45.2-.9s11.8-33-.9-45.2C549.7 79.5 440.4 32 320 32S90.3 79.5 9.8 156.7C-2.9 169-3.3 189.2 8.9 202s32.5 13.2 45.2 .9zM320 256c56.8 0 108.6 21.1 148.2 56c13.3 11.7 33.5 10.4 45.2-2.8s10.4-33.5-2.8-45.2C459.8 219.2 393 192 320 192s-139.8 27.2-190.5 72c-13.3 11.7-14.5 31.9-2.8 45.2s31.9 14.5 45.2 2.8c39.5-34.9 91.3-56 148.2-56zm64 160a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z"/></symbol>
-    <symbol id="whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
-    <symbol id="user" viewBox="0 0 448 512"><path d="M224 256a128 128 0 1 0 0-256 128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3 0 498.7 13.3 512 29.7 512h388.6c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></symbol>
-    <symbol id="phone" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></symbol>
-    <symbol id="envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
-    <symbol id="facebook" viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></symbol>
-    <symbol id="instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
-    <symbol id="google" viewBox="0 0 488 512"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></symbol>
-  </svg>
-
-  <!-- NAV -->
-  <nav class="nav">
-    <div class="wrap nav-inner navbar">
-      <a href="#acasa" class="nav-logo brand" aria-label="Cheile Braniștei — Acasă">
-        <img src="logo.webp" alt="Cheile Braniștei" width="200" height="70">
-      </a>
-      <div class="nav-links menu" id="navLinks">
-        <a href="#cazare">Cazare</a>
-        <a href="#zona">Împrejurimi</a>
-        <a href="#contact">Contact</a>
-        <a href="#rezerva" class="nav-cta">Rezervă</a>
-      </div>
-      <button class="hamburger" id="hamburger" aria-label="Meniu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- MOBILE MENU OVERLAY -->
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="mm-top">
-      <a href="#acasa" class="mm-logo" aria-label="Cheile Braniștei — Acasă"><img src="logo.webp" alt="Cheile Braniștei" width="200" height="70"></a>
-      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Închide">✕</button>
-    </div>
-    <nav class="mobile-nav" aria-label="Meniu">
-      <a href="#acasa" class="mobile-link"><svg class="icon" aria-hidden="true"><use href="#mountain"></use></svg><span>Acasă</span></a>
-      <a href="#concept" class="mobile-link"><svg class="icon" aria-hidden="true"><use href="#water"></use></svg><span>Concept</span></a>
-      <a href="#facilitati" class="mobile-link"><svg class="icon" aria-hidden="true"><use href="#wifi"></use></svg><span>Facilități</span></a>
-      <a href="#cazare" class="mobile-link"><svg class="icon" aria-hidden="true"><use href="#bed"></use></svg><span>Cazare</span></a>
-      <a href="#zona" class="mobile-link"><svg class="icon" aria-hidden="true"><use href="#location-dot"></use></svg><span>Împrejurimi</span></a>
-      <a href="#contact" class="mobile-link"><svg class="icon" aria-hidden="true"><use href="#envelope"></use></svg><span>Contact</span></a>
-    </nav>
-    <div class="mm-bottom">
-      <a href="#rezerva" class="btn primary full mm-cta"><svg class="icon" aria-hidden="true"><use href="#calendar-check"></use></svg> Rezervă acum</a>
-      <div class="mm-contact">
-        <a href="tel:0733623000" aria-label="Sună-ne"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg></a>
-        <a href="https://wa.me/40733623000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#whatsapp"></use></svg></a>
-        <a href="https://www.instagram.com/cheile.branistei/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#instagram"></use></svg></a>
-        <a href="https://www.facebook.com/cheilebranistei/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#facebook"></use></svg></a>
-      </div>
-      <p class="mm-adr">Calea Cernăuțiului 5, Braniștea · jud. Suceava</p>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="cheie" viewBox="0 0 900 1780"><path pathLength="1" d="M428 42C415 49 390 64 376 74C357 87 352 90 348 90C342 90 332 87 308 81C279 72 281 72 265 82C242 96 231 102 213 111C202 117 191 122 190 123C189 123 182 126 174 130C156 138 152 142 125 178C121 184 113 194 108 201C82 236 71 252 63 269C58 277 50 303 48 313C47 317 45 323 45 326C44 329 42 338 41 347C33 429 70 504 149 565C167 578 170 581 182 588C201 600 213 606 225 611C229 612 237 616 244 619C250 621 259 625 265 627C271 629 276 631 277 631C278 632 307 640 319 642C335 646 354 649 370 650C386 652 389 653 391 657C393 661 392 668 390 671C388 673 382 675 374 675C360 675 345 689 340 708C338 716 340 722 345 731C352 743 361 749 377 750C386 751 388 752 390 758C391 760 391 915 391 1222L391 1682 393 1689C396 1697 403 1706 412 1715C431 1734 457 1737 483 1724C499 1716 509 1706 517 1690L521 1682 521 1220C521 787 522 758 523 755C525 752 527 751 532 751C551 751 564 744 572 730C575 723 575 722 575 713C576 704 575 703 572 696C565 681 555 676 537 674C527 674 525 673 523 672C520 669 520 661 523 658C525 656 527 655 539 655C576 652 640 636 678 620C689 615 718 600 729 594C772 568 813 527 835 488C856 453 866 414 866 374C866 358 865 349 860 329C854 301 846 280 828 252C817 234 811 224 807 217C804 213 801 208 798 204C796 200 792 194 789 190C787 185 781 175 776 168C754 131 747 123 722 115C717 114 706 108 697 103C676 92 625 67 620 65C617 64 613 63 611 61C602 57 603 57 579 75C570 82 560 88 558 89C552 92 538 107 539 110C539 112 589 163 600 173C613 185 619 188 624 185C628 181 631 182 653 199C675 215 689 225 694 226C696 226 697 226 697 226C697 224 693 219 687 213C678 204 660 183 659 180C657 176 659 174 662 171C665 169 666 167 666 166C666 164 655 149 642 132C633 120 632 119 632 116C632 112 636 111 642 114C645 116 654 121 663 127C688 145 702 153 713 157C723 161 726 163 732 175C736 180 742 190 747 198C751 205 756 213 758 217C775 244 776 246 787 263C799 280 806 297 812 321C818 344 819 351 819 370C819 404 809 438 789 468C778 485 771 494 752 513C723 541 713 548 673 569C651 581 633 588 608 594C600 596 594 598 593 598C591 599 565 605 551 606C522 611 500 610 478 605C464 601 462 601 420 602C404 602 385 602 378 602C353 600 322 594 299 586C290 583 279 579 274 578C249 569 224 557 198 540C161 516 121 472 103 434C92 409 87 387 87 359C87 322 95 295 116 262C135 231 170 183 178 176C180 174 184 171 189 170C192 169 197 167 199 166C201 165 206 163 210 161C224 156 230 153 250 136C263 125 267 122 270 122C274 123 274 127 269 139C263 150 262 153 261 163C259 173 257 175 249 181C219 203 217 205 212 218C208 226 207 229 199 240C197 243 195 247 195 248C195 250 195 250 198 250C203 249 214 242 228 231C262 204 262 204 273 203L282 202 296 194C314 182 321 177 330 169C334 165 339 162 340 161C343 160 367 160 386 162C397 163 398 163 400 162C402 160 400 157 393 151C383 143 379 136 382 134C383 134 387 135 392 135C396 136 406 138 414 139C422 140 431 142 434 142C436 143 442 145 447 145C451 146 458 148 462 150C469 152 470 152 471 151C474 149 473 148 470 141C464 128 460 118 460 115C461 111 465 113 479 122C486 127 495 132 499 135C506 139 506 139 527 153C541 162 545 164 545 160C545 157 542 153 527 138C518 128 513 122 509 115C500 100 493 91 479 78C472 72 461 61 454 54C438 38 437 38 428 42M387 260C381 263 375 268 373 272C371 276 370 290 371 295C373 301 375 301 397 300C423 300 424 299 424 287C424 278 422 271 417 266C409 258 398 256 387 260M503 293C497 297 494 299 486 306L480 311 434 312C377 312 365 313 361 316C358 318 357 322 359 324C360 326 367 326 400 325C422 325 445 325 450 324C455 324 460 323 461 324C465 325 463 329 459 330C457 331 452 331 448 331C443 332 433 332 427 333C420 333 407 334 399 334C375 334 349 336 344 339C337 342 328 348 328 349C328 350 329 351 330 352C331 352 352 353 381 353C407 353 430 354 431 354C433 355 434 359 432 360C430 361 425 361 368 361C342 362 326 362 323 363C315 365 303 370 301 372C300 374 300 374 302 376C304 379 303 379 361 378C384 378 404 378 406 378C408 378 411 380 411 382C411 384 406 389 402 390C399 391 398 391 395 389C392 388 388 388 353 388C332 388 310 389 305 389C287 391 272 396 271 401C270 406 274 406 337 406C389 406 387 406 385 411C383 416 382 416 324 416C263 417 256 418 249 422C243 425 241 428 243 430C245 432 279 433 353 433L393 433 397 430C408 423 433 399 482 351C509 324 510 324 516 328C518 329 539 349 564 374C598 407 610 420 612 424C615 428 616 429 619 430C622 431 626 434 629 437C638 444 641 444 650 436C657 430 659 427 659 423C659 418 650 407 637 396C625 386 594 357 594 356C594 356 586 347 575 338C552 316 547 311 544 305C541 299 538 298 525 293C514 289 510 289 503 293M471 425C467 427 467 428 467 466C467 506 467 505 474 507C480 509 484 508 490 505L495 503 500 505C503 507 506 507 511 507C523 506 527 507 533 508C541 509 548 508 550 505C552 503 552 500 552 466L552 429 549 426C547 424 547 424 536 424C523 425 521 425 512 424C506 424 505 424 500 426L495 429 491 426C486 424 476 423 471 425M329 459C327 461 325 464 324 467C323 469 321 472 319 473C312 477 311 478 311 483C312 485 312 489 312 491C313 494 313 494 298 492C286 491 284 494 292 502C301 511 299 513 282 515C269 516 262 520 269 522C276 524 378 522 381 520C384 518 380 517 370 516C359 515 356 514 356 510C356 508 357 507 362 502C366 499 366 499 362 495C360 492 358 491 355 490C353 490 350 489 349 488C347 486 347 486 348 482C351 475 350 473 345 469C342 467 339 463 337 461C334 455 332 455 329 459M589 1373C566 1373 566 1374 564 1376C562 1378 562 1382 562 1496L562 1614 564 1617L567 1619 602 1619C639 1619 643 1619 645 1615C646 1613 647 1608 647 1602C647 1594 648 1592 650 1590C654 1586 669 1586 671 1591C671 1592 672 1597 673 1603C673 1613 674 1614 676 1616L679 1619 699 1619L719 1619 722 1616L724 1613 724 1572C724 1548 724 1529 723 1528C721 1523 719 1523 690 1522C654 1522 650 1522 646 1519L644 1516 644 1492C644 1467 644 1466 649 1462C651 1461 655 1460 685 1460L719 1460 722 1457L724 1454 723 1417C723 1377 723 1376 717 1374C714 1373 622 1372 589 1373" fill-rule="evenodd"/></symbol><symbol id="logo-st" viewBox="0 0 1830 1808"><path fill-rule="evenodd" d="M197 718C190 718 179 720 173 720C147 724 112 740 95 755C89 761 74 780 69 789C52 820 48 870 60 904C70 932 89 955 114 970C126 977 153 987 169 990C186 993 235 994 255 991C266 989 298 982 301 980C304 979 305 975 307 968C308 965 309 961 309 958C310 956 312 950 312 945C313 940 315 934 316 931C317 926 317 926 316 923C312 919 308 921 303 928C295 941 281 954 267 962C256 968 236 973 223 973C205 973 186 969 173 962C146 948 127 923 119 889C106 841 118 790 147 763C158 752 169 746 186 741C211 735 236 735 258 742C279 749 288 757 297 776C301 785 304 788 307 788C310 787 311 783 311 764C312 754 313 743 313 739C316 729 314 728 300 725C272 719 228 716 197 718M738 746C693 746 655 747 654 747C652 748 653 751 655 753C656 754 660 756 663 757C667 758 672 760 674 762C680 768 680 770 681 797C681 837 679 955 678 959C676 966 670 971 662 975C652 978 651 982 659 984C661 984 703 985 752 985L842 985 844 983C847 981 847 980 849 964C849 955 850 945 851 941C852 938 852 934 852 932C850 928 844 929 841 934C840 935 838 939 836 942C831 950 824 958 818 961C807 965 803 966 773 966C730 966 733 969 732 915L732 876 734 873L737 871 761 871C787 871 790 871 796 876C798 878 801 882 802 886C804 889 806 893 807 893C809 896 813 895 814 893C816 890 816 836 815 833C812 828 807 830 803 839C801 845 797 850 792 851C787 852 739 852 737 851C732 848 732 847 732 807L732 770 735 767L738 764 761 764C787 764 802 765 808 768C813 770 819 776 823 785C825 789 828 792 829 792C831 793 834 793 835 792C837 790 839 770 839 758C839 750 839 749 836 747C834 745 833 745 827 745C823 745 783 746 738 746M395 747C354 747 351 748 350 749C348 752 350 754 359 757C367 759 371 764 374 770C375 774 376 781 376 865L376 956 373 961C370 967 365 972 357 975C347 979 346 982 355 984C358 985 380 985 405 985C454 985 455 985 454 980C453 977 452 976 444 973C437 971 432 966 429 960C428 956 428 952 428 915L428 874 431 871L434 868 466 868C505 867 539 868 543 870C545 870 547 872 547 874C548 875 548 893 548 915C548 949 548 955 546 960C544 967 539 972 531 975C524 978 522 980 524 983C526 984 528 985 572 985C597 985 619 985 621 985C628 983 626 977 617 974C611 971 605 966 602 961C601 957 601 951 600 897C599 806 599 773 601 769C603 764 608 760 616 757C623 754 626 751 623 749C622 747 617 747 573 747L525 748 524 750C524 753 525 754 532 757C539 759 543 762 546 766C547 769 548 774 548 804C548 827 548 840 547 842C545 850 547 849 490 849C461 849 437 849 435 848C427 846 428 847 427 808C427 764 427 764 444 757C450 754 452 753 452 751C452 748 450 746 444 746C441 746 419 747 395 747M881 748C877 752 881 756 889 757C894 758 900 762 902 766C903 769 904 776 904 864C904 928 904 959 903 961C902 966 895 971 887 974C884 975 880 977 879 978C878 980 878 980 880 982C882 984 883 984 929 985C980 985 982 985 982 981C982 978 980 976 974 974C966 972 961 968 958 961L956 956 956 864L956 773 958 768C961 762 965 759 973 756C980 754 983 751 981 748C980 746 979 746 931 746C884 746 882 746 881 748M1012 747C1010 749 1011 753 1013 754C1015 755 1018 756 1021 757C1031 759 1036 763 1038 772C1039 777 1038 951 1037 957C1035 964 1031 969 1023 972C1020 974 1015 976 1014 976C1010 978 1010 982 1013 984C1017 985 1192 986 1195 984C1199 982 1200 979 1200 968C1201 963 1202 954 1203 948C1206 932 1206 930 1203 928C1198 926 1195 928 1190 938C1184 950 1175 959 1167 962C1157 966 1151 966 1125 966C1101 966 1099 965 1096 963C1090 960 1090 963 1090 863L1091 773 1093 768C1096 762 1100 759 1109 756C1117 752 1118 751 1116 748C1114 746 1014 745 1012 747M1247 747C1236 747 1227 748 1226 748C1223 750 1226 754 1233 756C1239 759 1246 765 1247 770C1248 773 1248 800 1248 865L1248 956 1245 960C1242 966 1235 972 1229 974C1222 977 1219 982 1224 984C1227 985 1407 985 1409 984C1413 983 1415 979 1417 968C1417 962 1419 954 1420 949C1423 930 1423 928 1417 928C1413 928 1410 931 1404 941C1398 952 1391 958 1382 961C1371 966 1366 966 1337 966C1306 965 1306 965 1302 958C1300 954 1299 953 1299 915C1299 882 1299 877 1300 874C1303 869 1307 869 1333 869C1363 870 1365 870 1371 884C1375 892 1377 894 1379 894C1383 894 1383 892 1383 863C1384 840 1384 835 1382 833C1380 829 1377 831 1372 839C1369 845 1367 847 1364 849C1360 851 1359 852 1333 852L1306 852 1303 849L1300 846 1300 809C1300 784 1300 771 1301 770C1303 764 1306 764 1335 764C1380 764 1383 765 1392 785C1395 793 1398 796 1401 794C1404 792 1405 787 1406 769C1406 753 1406 751 1405 749L1403 746 1335 746C1297 746 1258 747 1247 747M1610 1125C1603 1129 1602 1130 1600 1134C1592 1149 1611 1167 1627 1159C1629 1158 1632 1155 1634 1152C1641 1144 1640 1137 1631 1128C1627 1125 1621 1122 1618 1122C1617 1122 1613 1123 1610 1125M1668 1125C1658 1128 1650 1142 1654 1149C1656 1153 1661 1158 1664 1160C1668 1162 1676 1161 1681 1159C1685 1157 1689 1151 1690 1145C1691 1141 1689 1134 1686 1131C1682 1126 1673 1123 1668 1125M1720 1127C1714 1130 1709 1136 1709 1142C1709 1153 1720 1163 1731 1162C1748 1159 1752 1136 1737 1127C1730 1123 1727 1123 1720 1127M1388 1131C1386 1131 1332 1131 1267 1132C1057 1134 1042 1134 893 1136C812 1136 703 1137 650 1138C596 1139 544 1139 534 1139C523 1140 499 1140 481 1141C419 1142 366 1143 357 1145C334 1148 425 1150 676 1152C789 1152 932 1154 1028 1155C1064 1156 1127 1156 1168 1156C1208 1157 1261 1157 1287 1157C1313 1158 1390 1158 1460 1159L1586 1159 1588 1157C1591 1154 1591 1153 1591 1146C1591 1138 1591 1137 1588 1134L1585 1131 1487 1130C1434 1130 1389 1131 1388 1131M799 1275C779 1280 764 1297 763 1316C762 1330 770 1346 781 1355C792 1364 808 1368 823 1365C847 1359 863 1343 864 1322C864 1311 863 1303 858 1296C852 1287 845 1281 836 1277C828 1274 826 1274 816 1273C808 1273 803 1273 799 1275M624 1275C620 1277 619 1281 620 1321C621 1362 621 1363 628 1363C634 1363 634 1361 635 1335C635 1322 636 1311 636 1310C638 1307 641 1308 644 1311C646 1312 650 1318 654 1324C666 1340 667 1341 677 1328C681 1323 686 1316 688 1314C690 1311 692 1309 694 1308C698 1307 699 1309 699 1327C699 1357 700 1358 702 1361C704 1364 708 1365 711 1362L714 1360 714 1320L714 1280 711 1278C709 1276 708 1275 705 1275C700 1275 697 1278 683 1296C677 1305 671 1312 670 1312C666 1315 663 1312 652 1298C646 1290 640 1282 639 1280C635 1275 629 1273 624 1275M1051 1275C1047 1277 1047 1281 1047 1320C1047 1360 1047 1362 1053 1364C1055 1364 1056 1364 1058 1362L1061 1359 1061 1334C1061 1321 1062 1309 1062 1308C1063 1307 1066 1307 1069 1308C1070 1308 1073 1311 1075 1315C1077 1318 1085 1327 1091 1334C1098 1342 1106 1351 1109 1355C1117 1364 1123 1366 1127 1360C1128 1358 1128 1353 1128 1319L1129 1280 1126 1277C1122 1274 1121 1274 1117 1277L1115 1280 1114 1303C1113 1337 1113 1337 1094 1314C1060 1274 1058 1272 1051 1275M1179 1276C1176 1277 1176 1281 1179 1284C1181 1286 1182 1287 1192 1287C1198 1287 1203 1288 1204 1288C1208 1290 1208 1294 1208 1327C1208 1357 1209 1359 1210 1361C1213 1364 1218 1363 1220 1360C1222 1357 1222 1355 1223 1325C1224 1285 1222 1288 1239 1287C1248 1287 1250 1286 1252 1285C1255 1282 1255 1279 1252 1276C1250 1274 1249 1274 1216 1274C1186 1274 1181 1274 1179 1276M1326 1276C1323 1278 1319 1285 1300 1326C1285 1357 1284 1358 1286 1362C1290 1367 1295 1364 1302 1353C1304 1349 1307 1346 1308 1345C1310 1344 1316 1344 1330 1344C1353 1344 1353 1344 1359 1354C1364 1363 1370 1366 1375 1363C1379 1361 1377 1356 1370 1340C1366 1332 1361 1322 1359 1317C1354 1305 1342 1280 1339 1277C1335 1274 1329 1273 1326 1276M914 1278C913 1280 913 1283 913 1309C913 1338 913 1339 915 1344C920 1355 929 1362 941 1365C963 1369 983 1361 991 1344C993 1340 993 1337 993 1309C993 1278 993 1277 988 1276C985 1275 981 1278 981 1282C980 1284 980 1297 980 1310C979 1334 979 1335 977 1340C972 1349 965 1353 954 1353C941 1353 932 1347 928 1336C927 1333 927 1325 927 1306C927 1276 927 1275 920 1275C917 1275 916 1276 914 1278M1430 1277C1426 1281 1426 1284 1426 1323C1426 1354 1427 1358 1428 1360C1432 1366 1438 1364 1440 1357C1441 1352 1441 1284 1440 1280C1438 1275 1433 1273 1430 1277M1500 1276C1496 1277 1496 1281 1496 1317C1496 1336 1496 1353 1497 1356C1499 1363 1504 1365 1508 1360C1510 1358 1510 1355 1510 1334C1511 1310 1511 1308 1516 1308C1517 1308 1519 1310 1523 1315C1526 1318 1533 1326 1537 1331C1542 1336 1550 1345 1554 1350C1564 1362 1565 1363 1571 1363C1578 1362 1578 1361 1578 1318C1578 1284 1578 1281 1577 1279C1574 1275 1569 1275 1566 1279C1564 1282 1563 1283 1563 1301C1563 1325 1563 1327 1562 1329C1559 1333 1556 1331 1536 1307C1512 1278 1509 1275 1505 1275C1503 1275 1501 1275 1500 1276M804 1287C794 1290 786 1296 781 1306C777 1314 777 1325 781 1333C785 1341 790 1346 797 1350C802 1352 803 1353 813 1353C822 1353 824 1352 829 1350C836 1347 840 1342 845 1334C847 1329 847 1328 847 1320C847 1312 847 1310 845 1305C839 1295 833 1290 822 1287C815 1286 811 1286 804 1287M1329 1301C1326 1303 1317 1321 1317 1323C1317 1328 1320 1329 1331 1329C1341 1329 1345 1328 1345 1324C1345 1321 1336 1303 1334 1301C1333 1301 1332 1300 1332 1300C1331 1300 1330 1301 1329 1301"/></symbol><symbol id="logo-dr" viewBox="1990 0 1850 1808"><path fill-rule="evenodd" d="M2278 719C2277 719 2275 720 2274 722C2272 725 2274 728 2281 731C2290 735 2293 738 2296 744C2297 748 2297 754 2297 847C2297 926 2297 946 2296 950C2294 957 2289 963 2281 967C2273 971 2271 976 2276 979C2279 981 2400 981 2410 979C2451 972 2475 954 2486 923C2487 919 2487 915 2487 902L2487 886 2483 877C2480 872 2476 865 2474 863C2465 854 2451 846 2434 841C2422 837 2422 835 2436 828C2447 823 2457 816 2461 810C2471 798 2474 785 2472 770C2469 744 2448 726 2414 720C2403 718 2398 718 2342 718C2308 718 2279 719 2278 719M2356 737C2352 738 2349 741 2347 745C2346 749 2345 818 2347 824C2349 830 2352 831 2370 830L2385 830 2394 825C2403 821 2405 820 2410 813C2419 802 2422 775 2415 761C2411 753 2403 746 2393 741L2385 737 2372 736C2365 736 2358 736 2356 737M3277 754C3269 755 3253 760 3248 763C3243 767 3233 776 3229 782C3227 785 3224 791 3222 796C3219 804 3219 805 3219 817C3219 827 3219 830 3222 838C3228 857 3238 867 3268 884C3289 895 3295 899 3302 906C3313 916 3316 926 3314 939C3312 952 3306 959 3295 964C3289 967 3288 968 3277 968L3266 968 3256 963C3244 956 3237 950 3231 938C3227 929 3225 927 3222 929C3219 930 3219 932 3219 954L3218 974 3220 976C3228 983 3273 988 3291 983C3337 973 3359 935 3345 891C3339 872 3322 857 3280 835C3254 822 3247 807 3255 788C3259 781 3263 777 3271 773C3276 771 3278 771 3288 771C3298 771 3299 771 3305 774C3313 778 3317 783 3323 794C3333 811 3334 810 3336 784C3337 765 3337 762 3332 760C3328 758 3311 755 3300 754C3286 753 3287 753 3277 754M2792 756C2790 757 2786 758 2783 759C2772 762 2769 766 2767 777C2767 782 2746 845 2743 853C2742 855 2739 863 2736 870C2728 893 2724 903 2720 914C2718 920 2714 929 2713 935C2703 963 2692 972 2681 962C2675 957 2666 942 2651 915C2641 896 2635 887 2628 880C2625 876 2624 874 2624 872C2624 869 2625 868 2633 864C2654 853 2666 832 2664 809C2663 788 2653 774 2635 765C2619 758 2614 757 2560 758C2531 758 2512 758 2511 759C2508 760 2508 761 2508 763C2508 765 2510 766 2514 768C2518 771 2520 773 2522 777L2525 782 2525 865C2525 918 2525 950 2524 953C2522 960 2519 964 2513 968C2509 970 2507 971 2507 973C2507 978 2508 979 2545 979C2577 980 2579 980 2581 978C2584 975 2583 972 2578 968C2572 965 2568 960 2566 955C2565 953 2565 942 2565 919L2565 886 2567 884C2570 880 2573 880 2578 881C2588 884 2597 897 2613 931C2625 957 2639 976 2648 978C2659 981 2733 981 2738 978C2742 976 2741 972 2734 968C2728 964 2726 961 2726 954C2726 949 2739 910 2742 905C2745 900 2747 900 2777 900C2812 901 2812 901 2816 915C2817 919 2819 925 2820 928C2824 939 2828 954 2827 959C2827 961 2826 963 2824 965C2815 973 2815 973 2816 975C2817 979 2817 979 2886 980C2921 980 2951 980 2953 980C2955 979 2956 976 2955 973C2955 972 2952 970 2949 968C2942 965 2937 959 2936 954C2934 949 2935 826 2936 824C2939 821 2942 823 2949 832C2960 847 2966 854 2978 870C2985 879 2992 888 2995 892C3012 913 3028 933 3043 953C3049 962 3058 972 3061 976L3069 983 3074 983C3078 983 3080 982 3082 981L3085 979 3085 887C3085 837 3085 793 3086 789C3086 781 3089 775 3096 771C3103 766 3104 763 3101 760C3099 758 3097 758 3076 758C3051 759 3048 759 3048 763C3048 765 3051 767 3054 769C3061 772 3063 776 3065 782C3066 787 3068 903 3067 905C3066 907 3063 908 3060 906C3059 906 3054 900 3049 893C3037 878 3023 860 3010 844C3005 838 2997 827 2992 821C2987 815 2979 804 2974 798C2969 792 2960 781 2954 774C2948 766 2943 761 2940 760C2937 758 2934 758 2917 758C2895 759 2892 759 2892 763C2892 765 2894 766 2898 768C2905 772 2908 775 2913 783C2916 790 2916 791 2917 802C2919 820 2918 949 2916 953C2914 958 2909 965 2901 969L2894 973 2889 970C2882 966 2876 960 2872 951C2870 946 2863 926 2856 906C2841 861 2838 852 2835 848C2833 842 2819 800 2815 788C2808 766 2805 757 2803 756C2800 753 2796 754 2792 756M3359 760L3356 763 3356 780C3356 800 3357 803 3362 804C3365 804 3365 804 3367 800C3374 784 3378 778 3386 776C3393 774 3411 774 3414 775C3419 778 3419 775 3419 868C3419 922 3419 955 3418 957C3417 962 3413 966 3408 968C3401 971 3399 977 3405 979C3406 980 3423 980 3441 980C3473 980 3476 980 3477 978C3481 975 3478 971 3470 967C3465 965 3461 959 3460 954C3460 951 3460 911 3460 865L3461 780 3463 777C3466 775 3466 775 3479 775C3486 775 3494 775 3496 776C3502 778 3506 782 3511 793C3513 797 3516 801 3517 801C3519 802 3521 801 3522 799C3522 797 3524 766 3524 763C3522 758 3525 758 3440 758L3362 758 3359 760M3597 758C3543 758 3541 758 3539 760C3537 763 3538 765 3545 770C3554 776 3554 777 3555 808C3556 822 3556 861 3555 895C3554 965 3555 960 3545 967C3538 972 3536 975 3540 978C3542 979 3546 980 3575 980C3621 981 3682 981 3684 981C3687 979 3688 975 3689 964C3690 958 3690 948 3691 943C3691 935 3691 934 3689 933C3686 930 3683 932 3678 940C3674 949 3668 955 3662 959C3657 962 3641 963 3620 963C3604 962 3601 961 3599 956C3597 952 3597 949 3596 918C3596 900 3597 883 3597 881C3599 874 3601 873 3620 874C3630 874 3639 874 3641 875C3645 876 3648 881 3652 889C3655 896 3658 898 3660 895C3662 894 3662 890 3662 871C3662 843 3662 841 3661 839C3659 837 3656 838 3652 845C3645 857 3644 857 3621 857C3602 857 3602 857 3599 855L3597 852 3597 818C3597 772 3595 775 3626 775C3650 775 3654 776 3661 783C3664 785 3667 790 3669 793C3673 800 3674 801 3677 801C3679 800 3680 797 3681 782C3682 763 3682 763 3679 760L3676 757 3664 757C3658 757 3627 758 3597 758M3125 759C3121 762 3122 765 3128 769C3139 776 3138 769 3138 867C3138 924 3138 953 3137 956C3136 961 3132 966 3127 968C3121 971 3120 974 3123 977C3125 979 3126 980 3158 980C3187 980 3192 980 3194 979C3195 978 3196 976 3196 975C3196 973 3190 967 3188 967C3186 967 3182 960 3181 955C3179 950 3179 936 3178 868C3178 794 3178 787 3179 781C3181 776 3184 772 3191 767C3194 765 3194 761 3191 760C3187 758 3129 757 3125 759M3714 759C3710 760 3709 761 3709 763C3709 764 3710 766 3712 767C3718 770 3724 776 3726 781C3727 785 3727 792 3727 868C3726 924 3726 953 3725 955C3723 960 3720 964 3714 968C3709 971 3708 972 3708 975C3708 977 3709 978 3710 979C3712 980 3777 981 3781 980C3783 979 3784 976 3784 973C3783 972 3781 970 3777 968C3769 961 3768 959 3767 935C3766 924 3766 885 3766 849L3767 784 3769 779C3771 775 3773 772 3776 770C3784 764 3785 761 3779 759C3775 758 3719 758 3714 759M2572 774C2565 777 2566 777 2565 820L2565 858 2568 861L2571 864 2582 864C2595 863 2600 861 2606 856C2612 851 2616 845 2618 836C2622 821 2622 810 2616 795C2614 788 2606 780 2600 777C2592 773 2578 772 2572 774M2775 814C2773 816 2767 831 2767 833C2767 834 2765 838 2763 844C2761 849 2758 858 2756 864C2750 881 2750 882 2777 882C2798 882 2800 882 2801 876C2802 874 2799 862 2796 854C2794 851 2793 846 2792 843C2791 840 2788 832 2786 826C2780 812 2779 810 2775 814M2353 849C2351 849 2350 851 2349 852C2347 854 2347 856 2347 901C2347 945 2347 948 2349 951C2352 957 2355 958 2367 959C2396 962 2416 952 2426 932C2438 909 2432 875 2415 863C2409 859 2391 852 2381 849C2374 848 2356 848 2353 849M3273 1002C3271 1002 3270 1004 3269 1006C3267 1010 3269 1013 3274 1016C3284 1021 3281 1030 3267 1034C3260 1036 3258 1037 3258 1040C3258 1044 3260 1045 3266 1045C3278 1045 3290 1038 3295 1029C3299 1020 3298 1013 3291 1007C3285 1000 3279 998 3273 1002M2016 1126C2011 1129 2007 1133 2005 1139C2003 1144 2003 1144 2005 1149C2010 1160 2022 1165 2033 1160C2037 1158 2043 1152 2044 1147C2045 1141 2040 1131 2032 1127C2026 1124 2022 1123 2016 1126M2080 1125C2079 1125 2077 1125 2076 1125C2069 1127 2061 1137 2062 1145C2063 1153 2074 1162 2081 1161C2090 1159 2098 1151 2099 1144C2100 1136 2093 1127 2084 1125C2082 1125 2080 1124 2080 1125M2124 1126C2116 1130 2111 1141 2114 1147C2117 1155 2126 1161 2135 1161C2143 1160 2154 1150 2154 1143C2154 1139 2148 1131 2143 1127C2137 1123 2130 1123 2124 1126M2163 1132C2158 1136 2157 1141 2158 1149C2161 1161 2154 1160 2223 1160C2295 1160 2407 1158 2465 1157C2599 1154 2738 1152 2908 1152C3128 1151 3207 1150 3244 1149C3265 1148 3303 1148 3329 1147C3376 1147 3390 1147 3390 1145C3390 1144 3376 1143 3358 1143C3349 1143 3331 1143 3319 1142C3286 1141 3191 1139 3032 1138C2955 1137 2866 1137 2834 1136C2801 1135 2755 1135 2731 1135C2706 1135 2622 1134 2544 1133C2465 1132 2348 1131 2283 1130L2166 1130 2163 1132M2354 1274C2348 1276 2348 1278 2348 1320C2348 1357 2348 1358 2350 1360C2353 1364 2357 1364 2360 1361C2361 1359 2362 1357 2362 1347C2363 1331 2363 1331 2377 1331C2390 1331 2390 1331 2403 1347C2412 1359 2416 1363 2420 1363C2427 1363 2427 1358 2420 1349C2413 1340 2410 1335 2410 1333C2410 1332 2412 1330 2414 1328C2427 1318 2429 1314 2429 1303C2429 1294 2425 1285 2418 1280C2410 1274 2408 1274 2381 1274C2368 1274 2356 1274 2354 1274M3121 1274C3109 1274 3107 1275 3105 1276C3103 1279 3104 1282 3107 1284C3109 1286 3111 1286 3119 1286C3127 1286 3128 1286 3131 1288L3134 1291 3134 1325L3135 1359 3137 1362C3139 1364 3140 1364 3142 1364C3147 1362 3148 1359 3148 1325C3148 1302 3149 1293 3150 1291C3152 1288 3157 1286 3166 1286C3174 1286 3175 1286 3178 1284C3181 1281 3180 1277 3177 1275C3175 1274 3138 1273 3121 1274M2485 1276L2483 1278 2482 1316C2482 1336 2483 1355 2483 1357C2485 1364 2485 1364 2519 1365C2538 1365 2551 1365 2553 1364C2558 1362 2560 1357 2556 1353C2554 1352 2552 1351 2527 1351C2495 1350 2497 1351 2497 1339C2497 1333 2497 1332 2499 1329L2502 1327 2522 1326C2545 1326 2547 1325 2547 1320C2547 1316 2544 1313 2540 1313C2538 1313 2535 1313 2533 1313C2531 1312 2523 1312 2516 1312C2499 1312 2499 1312 2498 1301C2497 1293 2498 1289 2503 1287C2504 1286 2515 1286 2529 1286C2551 1286 2553 1286 2555 1284C2558 1282 2558 1278 2555 1276C2554 1274 2550 1274 2520 1274C2489 1274 2487 1274 2485 1276M2606 1276C2603 1278 2603 1282 2606 1284C2608 1286 2610 1286 2620 1287C2631 1287 2631 1288 2634 1290L2636 1293 2636 1324C2636 1342 2636 1357 2637 1358C2638 1362 2642 1364 2645 1364C2650 1362 2650 1359 2650 1327C2650 1286 2650 1287 2667 1286C2675 1286 2677 1286 2679 1285C2682 1282 2682 1279 2679 1276C2677 1274 2676 1274 2643 1274C2613 1274 2608 1274 2606 1276M2732 1275C2728 1277 2728 1279 2728 1320C2729 1363 2729 1363 2736 1363C2741 1362 2743 1358 2743 1345C2743 1336 2743 1335 2746 1332C2748 1330 2749 1330 2757 1330C2769 1331 2770 1331 2781 1346C2793 1362 2798 1366 2804 1363C2807 1360 2807 1357 2803 1352C2797 1346 2790 1335 2790 1333C2790 1332 2793 1328 2797 1324C2806 1316 2809 1311 2808 1301C2808 1290 2801 1280 2788 1276C2783 1274 2779 1274 2758 1274C2745 1274 2734 1275 2732 1275M2863 1277C2861 1279 2860 1279 2860 1297C2859 1319 2860 1356 2861 1359C2863 1364 2865 1365 2899 1364C2934 1364 2935 1364 2935 1358C2935 1357 2934 1354 2933 1353C2931 1352 2929 1351 2905 1351C2875 1350 2876 1351 2875 1341C2874 1337 2874 1334 2875 1332C2877 1327 2881 1326 2900 1326C2921 1326 2922 1326 2923 1324C2926 1322 2925 1316 2922 1314C2920 1312 2918 1312 2900 1312C2888 1312 2880 1312 2879 1311C2875 1309 2874 1306 2874 1298C2874 1291 2876 1288 2881 1286C2882 1286 2893 1286 2904 1286C2928 1287 2931 1286 2933 1281C2933 1280 2933 1278 2931 1277C2929 1275 2928 1275 2897 1274L2866 1274 2863 1277M3022 1276C3018 1279 2995 1325 2986 1349C2982 1359 2982 1362 2988 1363C2991 1363 2993 1361 2999 1352C3002 1348 3005 1345 3006 1344C3008 1343 3014 1343 3027 1343C3050 1343 3051 1343 3056 1353C3061 1363 3067 1366 3070 1362C3073 1360 3072 1355 3070 1350C3068 1348 3066 1344 3065 1340C3064 1337 3062 1332 3060 1329C3058 1326 3052 1314 3046 1302C3041 1289 3035 1278 3033 1277C3030 1273 3025 1273 3022 1276M2367 1287C2363 1289 2362 1291 2363 1304C2363 1310 2363 1311 2365 1314C2368 1316 2368 1316 2385 1316C2404 1316 2407 1315 2412 1309C2419 1301 2412 1289 2401 1288C2392 1287 2369 1286 2367 1287M2745 1289C2743 1292 2743 1293 2743 1300C2743 1310 2745 1315 2749 1316C2750 1316 2758 1317 2766 1317C2778 1317 2780 1316 2784 1314C2796 1309 2796 1295 2785 1289C2781 1287 2779 1287 2764 1287C2748 1287 2748 1287 2745 1289M3024 1301C3021 1305 3013 1322 3013 1324C3014 1328 3018 1329 3027 1329C3034 1329 3036 1329 3038 1327C3040 1326 3041 1324 3041 1324C3041 1321 3032 1303 3030 1301C3027 1298 3027 1299 3024 1301"/></symbol><symbol id="whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol><symbol id="facebook" viewBox="0 0 24 24"><path d="M13.700 21v-7.700h2.600l.45-3.100H13.700V8.300c0-.9.3-1.550 1.600-1.550h1.600V4c-.3-.05-1.250-.1-2.300-.1-2.350 0-3.900 1.350-3.900 3.900v2.400H8.100v3.100h2.600V21z"/></symbol><symbol id="instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.600" y="3.600" width="16.800" height="16.800" rx="4.900"/><circle cx="12" cy="12" r="3.900"/></g><circle cx="16.900" cy="7.100" r="1.050"/></symbol></defs></svg>
+<div class="rv" id="rv">
+  <div class="rv-afara" aria-hidden="true">
+    <picture><source type="image/avif" srcset="/foto/casa-1716-900.avif 900w, /foto/casa-1716-1400.avif 1400w" sizes="(max-width:700px) 80vw, 40vw"><img src="/foto/casa-1716-900.webp" srcset="/foto/casa-1716-900.webp 900w, /foto/casa-1716-1400.webp 1400w" sizes="(max-width:700px) 80vw, 40vw" width="1400" height="1867" alt="" fetchpriority="high"></picture>
+    <div class="fulgi"><i></i><i></i><i></i></div>
   </div>
-
-  <main>
-
-  <!-- HERO -->
-  <section id="acasa" class="hero" aria-label="Hero">
-    <div class="hero-foto" aria-hidden="true"></div>
-    <div class="hero-box reveal-hero">
-      <img src="logo.webp" class="hero-logo" alt="Logo Cheile Braniștei" width="260" height="90" fetchpriority="high">
-      <h1>
-        <span class="small">The key to</span>
-        <span>your escape</span>
-      </h1>
-      <p class="hero-tagline">Cheile Braniștei • Mountain Retreat</p>
-      <p class="hero-rating">
-                  Descoperă ritmul lent al muntelui
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#rezerva">
-          <svg class="icon" aria-hidden="true"><use href="#whatsapp"></use></svg> Rezervă rapid
-        </a>
-        <a class="btn" href="#cazare">
-          <svg class="icon" aria-hidden="true"><use href="#images"></use></svg> Vezi galeria
-        </a>
-      </div>
-      <button type="button" class="hero-tur" id="heroTur" aria-haspopup="dialog"><span class="ht-play" aria-hidden="true"></span><span>Vezi turul de Crăciun</span><span class="ht-dur">· 30 s</span></button>
-    </div>
-    <div class="scroll-indicator"><span></span></div>
-  </section>
-
-  <section id="concept" class="section">
-    <div class="wrap">
-      <h2 class="reveal">Povestea de pe malul râului</h2>
-      <div class="divider reveal" data-delay="80"></div>
-      <p class="reveal" data-delay="140">
-        Ascunsă între munți și înconjurată de natură, Cheile Braniștei este mai mult decât o pensiune — este o invitație la liniște.
-
-        Aici, timpul curge mai încet. Diminețile încep cu priveliști spectaculoase, serile se termină sub cerul înstelat, iar fiecare moment este construit în jurul confortului, naturii și stării de bine.
-
-        Un refugiu autentic în inima Bucovinei, creat pentru cei care caută experiențe simple, dar memorabile.
-
-      </p>
-    </div>
-  </section>
-
-  <!-- FACILITATI -->
-  <section id="facilitati" class="section alt">
-    <div class="wrap">
-      <h2 class="reveal">Facilități</h2>
-      <div class="divider reveal" data-delay="80"></div>
-      <p class="reveal" data-delay="140" style="margin-bottom:18px;">
-        Tot ce ai nevoie pentru un sejur liniștit — confort, natură și detalii care contează.
-      </p>
-      <div class="features">
-        <div class="feature reveal" data-delay="80">
-          <div class="feature-top"><svg class="icon" aria-hidden="true"><use href="#wifi"></use></svg><h3>Wi-Fi</h3></div>
-          <p>Internet disponibil pentru lucru sau relaxare.</p>
-        </div>
-        <div class="feature reveal" data-delay="140">
-          <div class="feature-top"><svg class="icon" aria-hidden="true"><use href="#car"></use></svg><h3>Parcare</h3></div>
-          <p>Loc de parcare în curte, acces facil.</p>
-        </div>
-        <div class="feature reveal" data-delay="200">
-          <div class="feature-top"><svg class="icon" aria-hidden="true"><use href="#fire"></use></svg><h3>BBQ & Foișor</h3></div>
-          <p>Grătar și spațiu dedicat pentru seri cozy.</p>
-        </div>
-        <div class="feature reveal" data-delay="260">
-          <div class="feature-top"><svg class="icon" aria-hidden="true"><use href="#water"></use></svg><h3>Râu aproape</h3></div>
-          <p>Sunetul apei și aer curat lângă cabană.</p>
-        </div>
-        <div class="feature reveal" data-delay="320">
-          <div class="feature-top"><svg class="icon" aria-hidden="true"><use href="#mountain"></use></svg><h3>Priveliște</h3></div>
-          <p>Munții Bucovinei, vibe de postcard.</p>
-        </div>
-        <div class="feature reveal" data-delay="380">
-          <div class="feature-top"><svg class="icon" aria-hidden="true"><use href="#user"></use></svg><h3>Salon de evenimente</h3></div>
-          <p>Salon mare, de aproximativ 80 de persoane, pentru mese festive și <a href="/cabana-grupuri-teambuilding/" style="color:var(--accent)">evenimente</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REZERVA -->
-  <section id="rezerva" class="section">
-    <div class="wrap">
-      <h2 class="reveal">Rezervă rapid</h2>
-      <div class="divider reveal" data-delay="80"></div>
-      <p class="reveal" data-delay="140" style="margin-bottom:18px;">
-        Completează datele și îți confirmăm rezervarea în cel mai scurt timp.
-      </p>
-      <div class="reserve-card reveal" data-delay="200">
-        <div class="reserve-grid">
-          <div class="reserve-left reveal" data-delay="260">
-            <div class="kicker">Rezervare directă</div>
-            <h3>Rezervă-ți sejurul la munte</h3>
-
-            <!-- prețul se schimbă după sezon (main.js ascunde blocul care nu e valabil azi) -->
-            <div class="rv-price" data-sezon="iarna">
-              <div class="rv-price-badge">❄️ Ofertă de iarnă · −500 RON / noapte</div>
-              <div class="rv-price-main"><s>3.000</s><strong>2.500 RON</strong><span>/ noapte</span></div>
-              <div class="rv-price-sub">7 camere · 14 locuri · doar grupul vostru</div>
-              <div class="rv-price-note">Noiembrie – martie se închiriază doar toate cele 7 camere împreună, minim 2 nopți.</div>
-            </div>
-            <div class="rv-price" data-sezon="vara">
-              <div class="rv-price-main"><strong>250 RON</strong><span>/ cameră / noapte</span></div>
-              <div class="rv-price-sub">Sau toate cele 7 camere, pentru grupuri și evenimente</div>
-              <div class="rv-price-note">Minim 2 nopți în weekend.</div>
-            </div>
-
-
-            <div class="rv-facts">
-              <div><svg class="icon" aria-hidden="true"><use href="#arrow-right-to-bracket"></use></svg><span>Check-in<strong>de la 14:00</strong></span></div>
-              <div><svg class="icon" aria-hidden="true"><use href="#arrow-right-from-bracket"></use></svg><span>Check-out<strong>până la 12:00</strong></span></div>
-              <div><svg class="icon" aria-hidden="true"><use href="#wifi"></use></svg><span>Wi-Fi<strong>gratuit</strong></span></div>
-              <div><svg class="icon" aria-hidden="true"><use href="#square-parking"></use></svg><span>Parcare<strong>gratuită</strong></span></div>
-            </div>
-
-            <ul class="rv-trust">
-              <li><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg> Te sunăm pentru confirmare</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#whatsapp"></use></svg> Răspundem rapid și pe WhatsApp</li>
-            </ul>
-          </div>
-          <div class="reserve-right reveal" data-delay="320">
-            <form id="reserveForm">
-              <div class="rv-step"><span>1</span> Perioada sejurului</div>
-              <div class="field-dates">
-                <div class="field">
-                  <label for="checkin">Check-in</label>
-                  <div class="rv-input"><svg class="icon" aria-hidden="true"><use href="#arrow-right-to-bracket"></use></svg><input type="text" id="checkin" placeholder="Alege data" readonly inputmode="none" autocomplete="off" required></div>
-                </div>
-                <div class="field">
-                  <label for="checkout">Check-out</label>
-                  <div class="rv-input"><svg class="icon" aria-hidden="true"><use href="#arrow-right-from-bracket"></use></svg><input type="text" id="checkout" placeholder="Alege data" readonly inputmode="none" autocomplete="off" required></div>
-                </div>
-              </div>
-              <div class="field">
-                <label for="guests">Persoane</label>
-                <div class="rv-input rv-select"><svg class="icon" aria-hidden="true"><use href="#bed"></use></svg>
-                  <select id="guests" aria-label="Număr persoane" required>
-                    <option value="2">2 persoane</option>
-                    <option value="3">3 persoane</option>
-                    <option value="4">4 persoane</option>
-                    <option value="5">5 persoane</option>
-                    <option value="6">6 persoane</option>
-                    <option value="7">7 persoane</option>
-                    <option value="8">8 persoane</option>
-                    <option value="10">9-10 persoane</option>
-                    <option value="14">11-14 persoane</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="rv-step"><span>2</span> Datele tale</div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="nume">Nume</label>
-                  <div class="rv-input"><svg class="icon" aria-hidden="true"><use href="#user"></use></svg><input type="text" id="nume" placeholder="Numele tău" autocomplete="name" required></div>
-                </div>
-                <div class="field">
-                  <label for="telefon">Telefon</label>
-                  <div class="rv-input"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg><input type="tel" id="telefon" placeholder="07xx xxx xxx" autocomplete="tel" required></div>
-                </div>
-              </div>
-              <div class="field">
-                <label for="email">Email <em>(opțional)</em></label>
-                <div class="rv-input"><svg class="icon" aria-hidden="true"><use href="#envelope"></use></svg><input type="email" id="email" placeholder="email@exemplu.com" autocomplete="email"></div>
-              </div>
-              <div class="field"><label for="note">Mesaj <em>(opțional)</em></label><textarea id="note" placeholder="Ex: vrem și ciubăr / venim cu copil / ajungem seara..."></textarea></div>
-              <div class="privacy-consent">
-                <input type="checkbox" id="privacy" required>
-                <label for="privacy">
-                  Sunt de acord cu <a href="/privacy.html">Politica de confidențialitate</a>
-                </label>
-              </div>
-              <button type="submit" class="btn primary full rv-submit"><svg class="icon" aria-hidden="true"><use href="#calendar-check"></use></svg> Trimite cererea de rezervare</button>
-              <p class="rv-after">Nu plătești nimic acum — te contactăm pentru confirmare.</p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CAZARE / GALERIE -->
-  <section id="cazare" class="section alt">
-    <div class="wrap">
-      <h2 class="reveal">Cazare tihnită</h2>
-      <div class="divider reveal" data-delay="80"></div>
-      <div class="carousel" data-carousel>
-        <button class="car-btn prev" type="button" aria-label="Înapoi" data-prev>‹</button>
-        <div class="car-track" data-track>
-          <!-- ordinea: pozele cele mai noi primele (actualizat noiembrie 2026) -->
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-fatada.webp" data-iarna aria-label="Foto 1"><img src="iarna-fatada-thumb.webp" alt="Fațada casei Cheile Braniștei, acoperită de zăpadă" width="700" height="526" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-poarta.webp" data-iarna aria-label="Foto 2"><img src="iarna-poarta-thumb.webp" alt="Casa văzută de la poartă, cu munții înzăpeziți în spate" width="654" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-ciubar-lumini.webp" data-iarna aria-label="Foto 3"><img src="iarna-ciubar-lumini-thumb.webp" alt="Ciubărul sub foișor, cu ghirlanda de becuri" width="526" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="hero-iarna.jpg" data-iarna aria-label="Foto 4"><img src="iarna-noapte-thumb.jpg" alt="Casa Cheile Braniștei luminată, într-o seară de iarnă" width="700" height="525" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-curte-ciubar.webp" data-iarna aria-label="Foto 5"><img src="iarna-curte-ciubar-thumb.webp" alt="Curtea cu foișorul, ciubărul și casa" width="526" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-foisor-mare.webp" data-iarna data-nou aria-label="Foto 6"><img src="iarna-foisor-mare-thumb.webp" alt="Foișorul mare, cu muntele în spate" width="700" height="526" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-cuptor.webp" data-iarna data-nou aria-label="Foto 7"><img src="iarna-cuptor-thumb.webp" alt="Cuptorul de cărămidă și grătarul din foișorul nou" width="525" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-foisor-mese.webp" data-iarna data-nou aria-label="Foto 8"><img src="iarna-foisor-mese-thumb.webp" alt="Foișorul nou cu masă lungă și ferestre spre râu" width="682" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-foisoare.webp" data-iarna data-nou aria-label="Foto 9"><img src="iarna-foisoare-thumb.webp" alt="Foișoarele din curte, sub zăpadă" width="700" height="526" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-rau.webp" data-iarna aria-label="Foto 10"><img src="iarna-rau-thumb.webp" alt="Râul de lângă casă, iarna" width="700" height="526" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="iarna-alee.webp" data-iarna aria-label="Foto 11"><img src="iarna-alee-thumb.webp" alt="Casa și aleea înzăpezită" width="526" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="salon-masa-lunga.webp" aria-label="Foto 12"><img src="salon-masa-lunga-thumb.webp" alt="Salonul mare cu masa lungă și grinzi de lemn" width="525" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="salon-masa-fereastra.webp" aria-label="Foto 13"><img src="salon-masa-fereastra-thumb.webp" alt="Masă în salon, lângă fereastra cu priveliște spre curte" width="525" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="salon-mese.webp" aria-label="Foto 14"><img src="salon-mese-thumb.webp" alt="Salonul de mese, cu ferestre mari" width="525" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="bucatarie.webp" aria-label="Foto 15"><img src="bucatarie-thumb.webp" alt="Bucătăria" width="525" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="salon-mare.jpg" aria-label="Foto 16"><img src="salon-mare-thumb.jpg" alt="Salonul mare pentru mese și evenimente" width="700" height="525" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="salon-brad.jpg" data-iarna aria-label="Foto 17"><img src="salon-brad-thumb.jpg" alt="Salonul cu bradul de Crăciun" width="700" height="525" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="camera-iarna.jpg" data-iarna aria-label="Foto 18"><img src="camera-iarna-thumb.jpg" alt="Cameră dublă cu priveliște spre munții înzăpeziți" width="525" height="700" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="interior2.webp" aria-label="Foto 19"><img src="interior2-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="interior4.webp" aria-label="Foto 20"><img src="interior4-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="camera2.webp" aria-label="Foto 21"><img src="camera2-thumb.webp" alt="Cameră dublă Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="garden.webp" aria-label="Foto 22"><img src="garden-thumb.webp" alt="Curte Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="hol.webp" aria-label="Foto 23"><img src="hol-thumb.webp" alt="Hol Cheile Braniștei" width="1200" height="1600" loading="lazy"></button>
-          <button class="car-card" type="button" data-gallery-btn data-src="outside.webp" aria-label="Foto 24"><img src="outside-thumb.webp" alt="Exterior Cheile Braniștei" width="1200" height="900" loading="lazy"></button>
-        </div>
-        <button class="car-btn next" type="button" aria-label="Înainte" data-next>›</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- RECENZII -->
-  <!-- IMPREJURIMI -->
-  <section id="zona" class="section">
-    <div class="wrap">
-      <h2 class="reveal">Ce vizitezi în zonă</h2>
-      <div class="divider reveal" data-delay="80"></div>
-      <p class="reveal" data-delay="140" style="margin-bottom:18px;">
-        Stai la noi și ai cele mai frumoase locuri din Bucovina la o plimbare cu mașina distanță.
-      </p>
-      <div class="zona-grid">
-        <div class="zona-card reveal">
-          <h3>Rarău — Pietrele Doamnei &amp; Skywalk</h3>
-          <p class="zona-tip">Belvedere spectaculoasă și trasee de drumeție pe unul dintre cei mai iubiți munți din Bucovina.</p>
-          <span class="zona-dist"><svg class="icon" aria-hidden="true"><use href="#car"></use></svg> ~35 min</span>
-        </div>
-        <div class="zona-card reveal" data-delay="60">
-          <h3>Hanul Păstrăvarului</h3>
-          <p class="zona-tip">Popas culinar cu păstrăv proaspăt și bucate tradiționale din Bucovina.</p>
-          <span class="zona-dist"><svg class="icon" aria-hidden="true"><use href="#car"></use></svg> ~20 min</span>
-        </div>
-        <div class="zona-card reveal" data-delay="120">
-          <h3>Herghelia Lucina</h3>
-          <p class="zona-tip">Herghelia cailor huțuli — plimbări călare în peisaj de poveste.</p>
-          <span class="zona-dist"><svg class="icon" aria-hidden="true"><use href="#car"></use></svg> ~30 min</span>
-        </div>
-        <div class="zona-card reveal" data-delay="180">
-          <h3>Mănăstirea Moldovița &amp; Mocănița Huțulca</h3>
-          <p class="zona-tip">Patrimoniu UNESCO și o călătorie cu trenulețul cu abur pe valea Moldoviței.</p>
-          <span class="zona-dist"><svg class="icon" aria-hidden="true"><use href="#car"></use></svg> ~40 min</span>
-        </div>
-        <div class="zona-card reveal" data-delay="240">
-          <h3>Pârtia Rarău</h3>
-          <p class="zona-tip">Schi și snowboard iarna, telegondolă și priveliști tot anul.</p>
-          <span class="zona-dist"><svg class="icon" aria-hidden="true"><use href="#car"></use></svg> ~35 min</span>
-        </div>
-        <div class="zona-card reveal" data-delay="300">
-          <h3>Pasul Palma</h3>
-          <p class="zona-tip">Unul dintre cele mai spectaculoase drumuri de munte din România.</p>
-          <span class="zona-dist"><svg class="icon" aria-hidden="true"><use href="#car"></use></svg> ~1 oră</span>
-        </div>
-      </div>
-      <p class="zona-more reveal"><a class="btn" href="/ce-vizitezi-in-bucovina/">Ghidul complet + itinerar de 3 zile ›</a></p>
-    </div>
-  </section>
-
-  <section id="recenzii" class="section alt">
-    <div class="wrap">
-      <h2 class="reveal">Recenzii de la oaspeți</h2>
-      <div class="divider reveal" data-delay="80"></div>
-      <p class="reveal" data-delay="140" style="margin-bottom:1.2rem;">
-        Experiențe reale de la turiști care ne-au vizitat.
-      </p>
-      <a class="rv-nota reveal" data-delay="180" href="https://maps.app.goo.gl/fGCbCsRtcbRnctTH8" target="_blank" rel="noopener" aria-label="Nota 4,9 din 24 de recenzii pe Google — deschide profilul">
-        <svg class="icon" aria-hidden="true"><use href="#google"></use></svg>
-        <span class="rv-stele" aria-hidden="true">★★★★★</span>
-        <strong>4,9</strong><span>· 24 de recenzii pe Google</span>
-      </a>
-      <div class="reviews-grid">
-        <div class="review-card reveal" data-delay="80">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">„Recomand cu încredere. Locația este deosebită și te apropie mai mult de natură. Este perfectă pentru un weekend cu familia sau un team building."</p>
-          <div class="review-meta">
-            <div class="review-avatar">A</div>
-            <div>
-              <div class="review-name">Adelin Ș.</div>
-              <div class="review-source"><svg class="icon" aria-hidden="true"><use href="#google"></use></svg> Google Reviews · 5/5</div>
-            </div>
-          </div>
-        </div>
-        <div class="review-card reveal" data-delay="180">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">„O experiență superbă, oameni primitori deosebiți cu care poți sta liniștit la o poveste! Condițiile sunt extraordinare. Recomand cu mare încredere!"</p>
-          <div class="review-meta">
-            <div class="review-avatar">Ș</div>
-            <div>
-              <div class="review-name">Ștefan O.</div>
-              <div class="review-source"><svg class="icon" aria-hidden="true"><use href="#google"></use></svg> Google Reviews · 5/5</div>
-            </div>
-          </div>
-        </div>
-        <div class="review-card reveal" data-delay="260">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">„Pensiunea este foarte frumoasă, spațioasă, potrivită pentru teambuilding. Gazda este de nota 10 și are grijă să nu îți lipsească nimic. Aer curat și curte spațioasă!"</p>
-          <div class="review-meta">
-            <div class="review-avatar">M</div>
-            <div>
-              <div class="review-name">Mihaela B.</div>
-              <div class="review-source"><svg class="icon" aria-hidden="true"><use href="#google"></use></svg> Google Reviews · 5/5</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="rv-toate reveal"><a class="btn" href="https://maps.app.goo.gl/fGCbCsRtcbRnctTH8" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#google"></use></svg> Vezi toate recenziile pe Google</a></p>
-    </div>
-  </section>
-
-  <!-- ÎNTREBĂRI FRECVENTE -->
-  <section id="intrebari" class="section">
-    <div class="wrap">
-      <h2 class="reveal">Întrebări frecvente</h2>
-      <div class="divider reveal" data-delay="80"></div>
-      <div class="faq reveal" data-delay="140">
-        <details><summary>Unde se află Cheile Braniștei?</summary><p>Pe Calea Cernăuțiului 5, în satul Braniștea, comuna Fundu Moldovei, județul Suceava, la aproximativ 20 de minute de Câmpulung Moldovenesc și 35 de minute de pârtia Rarău.</p></details>
-        <details><summary>Câte persoane puteți caza?</summary><p>Avem 7 camere disponibile, cu 14 locuri.</p></details>
-        <details><summary>Se pot închiria camere separate?</summary><p>Vara, da: 250 lei pe cameră pe noapte, minim 2 nopți în weekend și minim o noapte în timpul săptămânii. Iarna (noiembrie – martie) se închiriază doar toate cele 7 camere împreună, doar pentru grupul vostru, minim 2 nopți, la 2.500 lei pe noapte.</p></details>
-        <details><summary>Oferiți mic dejun sau masă?</summary><p>Oferim doar cazare. Aveți la dispoziție o bucătărie complet utilată, salonul, curtea și foișoarele cu grătar și cuptor, ca să gătiți ca acasă.</p></details>
-        <details><summary>Ciubărul este inclus în preț?</summary><p>Ciubărul cu hidromasaj se plătește separat. Spuneți-ne la rezervare dacă îl doriți și vi-l pregătim.</p></details>
-        <details><summary>Se pot organiza evenimente?</summary><p>Da. Salonul are aproximativ 80 de locuri, potrivit pentru botezuri, aniversări, mese festive sau teambuilding. Evenimentele se plătesc separat, iar prețul îl stabilim la cerere, în funcție de numărul de invitați.</p></details>
-        <details><summary>Acceptați animale de companie?</summary><p>De regulă nu, dar putem discuta la cerere. Scrieți-ne înainte de rezervare.</p></details>
-        <details><summary>Se poate face foc de tabără?</summary><p>Da, la cerere. Grătarul și cuptorul din foișor sunt la dispoziția voastră.</p></details>
-        <details><summary>La ce oră este check-in-ul?</summary><p>Check-in de la ora 14:00, check-out până la ora 12:00. Wi-Fi-ul și parcarea în curte sunt gratuite.</p></details>
-        <details><summary>Cum pot rezerva?</summary><p>Alegeți datele în calendarul de rezervare de pe site și vă sunăm pentru confirmare, fără să plătiți nimic acum. Ne puteți scrie și pe WhatsApp sau ne puteți suna la 0733 623 000.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <div class="divider"></div>
-      <p style="margin-bottom:14px;">
-        Calea Cernăuțiului 5, Braniștea, jud. Suceava
-      </p>
-      <div style="margin:20px auto;max-width:700px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);">
-        <iframe
-          title="Harta locatie Cheile Branistei"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2691.25115252845!2d25.3518692!3d47.58235680000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4735c57ddf5e8e4b%3A0xcf489c2a286b0df8!2sCasa%20Cheile%20Brani%C8%99tei!5e0!3m2!1sro!2sro!4v1778758637244!5m2!1sro!2sro"
-          width="100%"
-          height="320"
-          style="border:0;display:block;"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
-      <a href="https://maps.app.goo.gl/fGCbCsRtcbRnctTH8" target="_blank" class="map-pin reveal" data-delay="80" aria-label="Deschide locația în Google Maps">
-        <svg class="icon" aria-hidden="true"><use href="#location-dot"></use></svg>
-        Navighează spre Cheile Braniștei
-      </a>
-      <div class="contact-grid reveal" data-delay="140">
-        <a class="contact-btn" href="tel:0733623000"><svg class="icon" aria-hidden="true"><use href="#phone"></use></svg> 0733 623 000</a>
-        <a class="contact-btn" href="mailto:cheilebranistei@gmail.com"><svg class="icon" aria-hidden="true"><use href="#envelope"></use></svg> Email</a>
-      </div>
-    </div>
-  </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <a href="/" class="footer-logo">
-        <img src="logo.webp" alt="Cheile Braniștei" width="110" height="52" loading="lazy">
-      </a>
-      <p style="margin:0 0 10px;color:var(--accent);font-family:'Prata',serif;font-size:.9rem;letter-spacing:2px;">Cheile Branistei Mountain Retreat</p>
-      <p style="margin:0;font-size:.72rem;letter-spacing:1.5px;line-height:1.7;color:var(--muted);">© 2026 · Toate drepturile rezervate · Braniștea, jud. Suceava</p>
-      <p style="margin:8px 0 0;font-size:.68rem;color:rgba(245,241,232,.4);letter-spacing:1px;">
-        CIF: 54261765 · Reg. Com.: F2026014073005
-      </p>
-      <div class="footer-social">
-        <a href="https://www.facebook.com/cheilebranistei/" target="_blank" rel="noopener" aria-label="Facebook Cheile Braniștei">
-          <svg class="icon" aria-hidden="true"><use href="#facebook"></use></svg>
-        </a>
-        <a href="https://www.instagram.com/cheile.branistei/" target="_blank" rel="noopener" aria-label="Instagram Cheile Braniștei">
-          <svg class="icon" aria-hidden="true"><use href="#instagram"></use></svg>
-        </a>
-      </div>
-      <nav class="footer-pages" aria-label="Oferte și ghiduri">
-        <a href="/craciun-la-munte/">Crăciun la munte</a>
-        <a href="/cazare-iarna-bucovina/">Cazare iarna în Bucovina</a>
-        <a href="/cabana-grupuri-teambuilding/">Grupuri &amp; teambuilding</a>
-        <a href="/ce-vizitezi-in-bucovina/">Ce vizitezi în Bucovina</a>
-      </nav>
-      <p class="footer-local">Cazare în <a href="/cazare-fundu-moldovei/">Fundu Moldovei</a> · lângă <a href="/cazare-campulung-moldovenesc/">Câmpulung Moldovenesc</a></p>
-      <p style="margin-top:22px;">
-        <a href="/privacy.html">Politică de confidențialitate</a>
-      </p>
-      <p style="margin-top:30px;font-size:.66rem;letter-spacing:1.5px;color:rgba(245,241,232,.35);text-transform:uppercase;">
-        Design &amp; dezvoltare — <span style="color:rgba(214,179,106,.55);">DCDesign</span>
-      </p>
-    </div>
-  </footer>
-
-  <a class="whatsapp" href="https://wa.me/40733623000" target="_blank" aria-label="WhatsApp">
-    <svg class="icon" aria-hidden="true"><use href="#whatsapp"></use></svg>
-    <span class="whatsapp-tooltip">Scrie-ne pe WhatsApp</span>
-  </a>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lb-close close" id="lbClose" aria-label="Închide">✕</button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Poza anterioară">‹</button>
-    <div class="lb-poza"><img id="lbImg" alt="Imagine galerie"><span class="lb-nou" id="lbNou" hidden>NOU</span></div>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="Poza următoare">›</button>
-    <div class="lb-counter" id="lbCounter"></div>
+  <div class="rv-usa st" aria-hidden="true"></div>
+  <div class="rv-usa dr" aria-hidden="true"></div>
+  <div class="rv-raza" aria-hidden="true"></div>
+  <div class="rv-logo" role="img" aria-label="Cheile Braniștei Mountain Retreat">
+    <span class="ln st"><svg aria-hidden="true"><use href="#logo-st"></use></svg></span>
+    <span class="ln dr"><svg aria-hidden="true"><use href="#logo-dr"></use></svg></span>
+    <span class="l-cheie"><svg aria-hidden="true"><use href="#cheie"></use></svg></span>
   </div>
-
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal-box">
-      <button class="modal-close" id="modalClose">✕</button>
-      <div class="modal-icon" id="modalIcon"></div>
-      <h3 id="modalTitle"></h3>
-      <p id="modalMsg"></p>
-      <div id="modalActions"></div>
+  <p class="rv-urare" id="rv-urare">Sărbători fericite!</p>
+  <div class="rv-text">
+    <p class="rv-titlu" role="heading" aria-level="1">Revenim cu o surpriză</p>
+    <p class="rv-cand" id="rv-cand">Pe 1 ianuarie deschidem ușa unui site nou.</p>
+    <p class="rv-rez">Până atunci, pentru rezervări ne găsiți la telefon sau pe WhatsApp.</p>
+    <div class="rv-act">
+      <a class="buton" href="tel:+40733623000">0733 623 000</a>
+      <a class="buton linie" href="https://wa.me/40733623000?text=Bun%C4%83%20ziua!%20A%C8%99%20dori%20s%C4%83%20aflu%20ce%20zile%20libere%20ave%C8%9Bi." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#whatsapp"></use></svg>WhatsApp</a>
     </div>
+    <div class="cercuri"><a href="https://www.facebook.com/cheilebranistei/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#facebook"></use></svg></a><a href="https://www.instagram.com/cheile.branistei/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#instagram"></use></svg></a></div>
   </div>
-
-  <a class="sticky-cta" id="stickyCta" href="#rezerva">
-    <svg class="icon" aria-hidden="true"><use href="#calendar-check"></use></svg> Rezervă
-  </a>
-
-  <script src="main.js"></script>
-  <!-- Decor de sărbători + oferta de Crăciun (se activează singur 15 nov – 7 ian) -->
-  <script src="sarbatori.js" defer></script>
-  <!-- Cloudflare Web Analytics (fara cookies, fara tracking personal) -->
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d5746165c7694d72bc28e3d435e04534"}'></script>
-
-  <div class="tur-modal" id="turModal" role="dialog" aria-modal="true" aria-label="Turul de Crăciun" hidden>
-    <div class="tm-box">
-      <video id="turVideo" playsinline preload="none" data-poster="/video/reel-craciun.jpg" width="720" height="1280">
-        <source src="/video/reel-craciun-muzica.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="tm-x" aria-label="Închide">×</button>
-      <button type="button" class="sunet tm-sunet" aria-label="Oprește sunetul" aria-pressed="true"></button>
-      <a class="btn primary tm-cta" href="#rezerva">Rezervă Crăciunul</a>
-      <p class="tm-credit">Muzică: „Dance of the Sugar Plum Fairies”, Kevin MacLeod (incompetech.com), CC BY 3.0</p>
-    </div>
-  </div>
+</div>
+<div hidden>
+<main>
+<section aria-label="Hero">
+<div aria-hidden="true"></div>
+<div>
+<h1>
+<span>The key to</span>
+<span>your escape</span>
+</h1>
+<p>Cheile Braniștei • Mountain Retreat</p>
+<p>
+Descoperă ritmul lent al muntelui
+</p>
+<div>
+<a href="#rezerva">
+Rezervă rapid
+</a>
+<a href="#cazare">
+Vezi galeria
+</a>
+</div>
+<button type="button" aria-haspopup="dialog"><span aria-hidden="true"></span><span>Vezi turul de Crăciun</span><span>· 30 s</span></button>
+</div>
+<div><span></span></div>
+</section>
+<section>
+<div>
+<h2>Povestea de pe malul râului</h2>
+<div data-delay="80"></div>
+<p data-delay="140">
+Ascunsă între munți și înconjurată de natură, Cheile Braniștei este mai mult decât o pensiune — este o invitație la liniște.
+Aici, timpul curge mai încet. Diminețile încep cu priveliști spectaculoase, serile se termină sub cerul înstelat, iar fiecare moment este construit în jurul confortului, naturii și stării de bine.
+Un refugiu autentic în inima Bucovinei, creat pentru cei care caută experiențe simple, dar memorabile.
+</p>
+</div>
+</section>
+<section>
+<div>
+<h2>Facilități</h2>
+<div data-delay="80"></div>
+<p data-delay="140">
+Tot ce ai nevoie pentru un sejur liniștit — confort, natură și detalii care contează.
+</p>
+<div>
+<div data-delay="80">
+<div><h3>Wi-Fi</h3></div>
+<p>Internet disponibil pentru lucru sau relaxare.</p>
+</div>
+<div data-delay="140">
+<div><h3>Parcare</h3></div>
+<p>Loc de parcare în curte, acces facil.</p>
+</div>
+<div data-delay="200">
+<div><h3>BBQ & Foișor</h3></div>
+<p>Grătar și spațiu dedicat pentru seri cozy.</p>
+</div>
+<div data-delay="260">
+<div><h3>Râu aproape</h3></div>
+<p>Sunetul apei și aer curat lângă cabană.</p>
+</div>
+<div data-delay="320">
+<div><h3>Priveliște</h3></div>
+<p>Munții Bucovinei, vibe de postcard.</p>
+</div>
+<div data-delay="380">
+<div><h3>Salon de evenimente</h3></div>
+<p>Salon mare, de aproximativ 80 de persoane, pentru mese festive și <a href="/cabana-grupuri-teambuilding/">evenimente</a>.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div>
+<h2>Rezervă rapid</h2>
+<div data-delay="80"></div>
+<p data-delay="140">
+Completează datele și îți confirmăm rezervarea în cel mai scurt timp.
+</p>
+<div data-delay="200">
+<div>
+<div data-delay="260">
+<div>Rezervare directă</div>
+<h3>Rezervă-ți sejurul la munte</h3>
+<div data-sezon="iarna">
+<div>❄️ Ofertă de iarnă · −500 RON / noapte</div>
+<div><s>3.000</s><strong>2.500 RON</strong><span>/ noapte</span></div>
+<div>7 camere · 14 locuri · doar grupul vostru</div>
+<div>Noiembrie – martie se închiriază doar toate cele 7 camere împreună, minim 2 nopți.</div>
+</div>
+<div data-sezon="vara">
+<div><strong>250 RON</strong><span>/ cameră / noapte</span></div>
+<div>Sau toate cele 7 camere, pentru grupuri și evenimente</div>
+<div>Minim 2 nopți în weekend.</div>
+</div>
+<div>
+<div><span>Check-in<strong>de la 14:00</strong></span></div>
+<div><span>Check-out<strong>până la 12:00</strong></span></div>
+<div><span>Wi-Fi<strong>gratuit</strong></span></div>
+<div><span>Parcare<strong>gratuită</strong></span></div>
+</div>
+<ul>
+<li> Te sunăm pentru confirmare</li>
+<li> Răspundem rapid și pe WhatsApp</li>
+</ul>
+</div>
+<div data-delay="320">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div>
+<h2>Cazare tihnită</h2>
+<div data-delay="80"></div>
+<div data-carousel>
+<button type="button" aria-label="Înapoi" data-prev>‹</button>
+<div data-track>
+<button type="button" data-gallery-btn data-src="iarna-fatada.webp" data-iarna aria-label="Foto 1"></button>
+<button type="button" data-gallery-btn data-src="iarna-poarta.webp" data-iarna aria-label="Foto 2"></button>
+<button type="button" data-gallery-btn data-src="iarna-ciubar-lumini.webp" data-iarna aria-label="Foto 3"></button>
+<button type="button" data-gallery-btn data-src="hero-iarna.jpg" data-iarna aria-label="Foto 4"></button>
+<button type="button" data-gallery-btn data-src="iarna-curte-ciubar.webp" data-iarna aria-label="Foto 5"></button>
+<button type="button" data-gallery-btn data-src="iarna-foisor-mare.webp" data-iarna data-nou aria-label="Foto 6"></button>
+<button type="button" data-gallery-btn data-src="iarna-cuptor.webp" data-iarna data-nou aria-label="Foto 7"></button>
+<button type="button" data-gallery-btn data-src="iarna-foisor-mese.webp" data-iarna data-nou aria-label="Foto 8"></button>
+<button type="button" data-gallery-btn data-src="iarna-foisoare.webp" data-iarna data-nou aria-label="Foto 9"></button>
+<button type="button" data-gallery-btn data-src="iarna-rau.webp" data-iarna aria-label="Foto 10"></button>
+<button type="button" data-gallery-btn data-src="iarna-alee.webp" data-iarna aria-label="Foto 11"></button>
+<button type="button" data-gallery-btn data-src="salon-masa-lunga.webp" aria-label="Foto 12"></button>
+<button type="button" data-gallery-btn data-src="salon-masa-fereastra.webp" aria-label="Foto 13"></button>
+<button type="button" data-gallery-btn data-src="salon-mese.webp" aria-label="Foto 14"></button>
+<button type="button" data-gallery-btn data-src="bucatarie.webp" aria-label="Foto 15"></button>
+<button type="button" data-gallery-btn data-src="salon-mare.jpg" aria-label="Foto 16"></button>
+<button type="button" data-gallery-btn data-src="salon-brad.jpg" data-iarna aria-label="Foto 17"></button>
+<button type="button" data-gallery-btn data-src="camera-iarna.jpg" data-iarna aria-label="Foto 18"></button>
+<button type="button" data-gallery-btn data-src="interior2.webp" aria-label="Foto 19"></button>
+<button type="button" data-gallery-btn data-src="interior4.webp" aria-label="Foto 20"></button>
+<button type="button" data-gallery-btn data-src="camera2.webp" aria-label="Foto 21"></button>
+<button type="button" data-gallery-btn data-src="garden.webp" aria-label="Foto 22"></button>
+<button type="button" data-gallery-btn data-src="hol.webp" aria-label="Foto 23"></button>
+<button type="button" data-gallery-btn data-src="outside.webp" aria-label="Foto 24"></button>
+</div>
+<button type="button" aria-label="Înainte" data-next>›</button>
+</div>
+</div>
+</section>
+<section>
+<div>
+<h2>Ce vizitezi în zonă</h2>
+<div data-delay="80"></div>
+<p data-delay="140">
+Stai la noi și ai cele mai frumoase locuri din Bucovina la o plimbare cu mașina distanță.
+</p>
+<div>
+<div>
+<h3>Rarău — Pietrele Doamnei &amp; Skywalk</h3>
+<p>Belvedere spectaculoasă și trasee de drumeție pe unul dintre cei mai iubiți munți din Bucovina.</p>
+<span> ~35 min</span>
+</div>
+<div data-delay="60">
+<h3>Hanul Păstrăvarului</h3>
+<p>Popas culinar cu păstrăv proaspăt și bucate tradiționale din Bucovina.</p>
+<span> ~20 min</span>
+</div>
+<div data-delay="120">
+<h3>Herghelia Lucina</h3>
+<p>Herghelia cailor huțuli — plimbări călare în peisaj de poveste.</p>
+<span> ~30 min</span>
+</div>
+<div data-delay="180">
+<h3>Mănăstirea Moldovița &amp; Mocănița Huțulca</h3>
+<p>Patrimoniu UNESCO și o călătorie cu trenulețul cu abur pe valea Moldoviței.</p>
+<span> ~40 min</span>
+</div>
+<div data-delay="240">
+<h3>Pârtia Rarău</h3>
+<p>Schi și snowboard iarna, telegondolă și priveliști tot anul.</p>
+<span> ~35 min</span>
+</div>
+<div data-delay="300">
+<h3>Pasul Palma</h3>
+<p>Unul dintre cele mai spectaculoase drumuri de munte din România.</p>
+<span> ~1 oră</span>
+</div>
+</div>
+<p><a href="/ce-vizitezi-in-bucovina/">Ghidul complet + itinerar de 3 zile ›</a></p>
+</div>
+</section>
+<section>
+<div>
+<h2>Recenzii de la oaspeți</h2>
+<div data-delay="80"></div>
+<p data-delay="140">
+Experiențe reale de la turiști care ne-au vizitat.
+</p>
+<a data-delay="180" href="https://maps.app.goo.gl/fGCbCsRtcbRnctTH8" target="_blank" rel="noopener" aria-label="Nota 4,9 din 24 de recenzii pe Google — deschide profilul">
+<span aria-hidden="true">★★★★★</span>
+<strong>4,9</strong><span>· 24 de recenzii pe Google</span>
+</a>
+<div>
+<div data-delay="80">
+<div>★★★★★</div>
+<p>„Recomand cu încredere. Locația este deosebită și te apropie mai mult de natură. Este perfectă pentru un weekend cu familia sau un team building."</p>
+<div>
+<div>A</div>
+<div>
+<div>Adelin Ș.</div>
+<div> Google Reviews · 5/5</div>
+</div>
+</div>
+</div>
+<div data-delay="180">
+<div>★★★★★</div>
+<p>„O experiență superbă, oameni primitori deosebiți cu care poți sta liniștit la o poveste! Condițiile sunt extraordinare. Recomand cu mare încredere!"</p>
+<div>
+<div>Ș</div>
+<div>
+<div>Ștefan O.</div>
+<div> Google Reviews · 5/5</div>
+</div>
+</div>
+</div>
+<div data-delay="260">
+<div>★★★★★</div>
+<p>„Pensiunea este foarte frumoasă, spațioasă, potrivită pentru teambuilding. Gazda este de nota 10 și are grijă să nu îți lipsească nimic. Aer curat și curte spațioasă!"</p>
+<div>
+<div>M</div>
+<div>
+<div>Mihaela B.</div>
+<div> Google Reviews · 5/5</div>
+</div>
+</div>
+</div>
+</div>
+<p><a href="https://maps.app.goo.gl/fGCbCsRtcbRnctTH8" target="_blank" rel="noopener"> Vezi toate recenziile pe Google</a></p>
+</div>
+</section>
+<section>
+<div>
+<h2>Întrebări frecvente</h2>
+<div data-delay="80"></div>
+<div data-delay="140">
+<details><summary>Unde se află Cheile Braniștei?</summary><p>Pe Calea Cernăuțiului 5, în satul Braniștea, comuna Fundu Moldovei, județul Suceava, la aproximativ 20 de minute de Câmpulung Moldovenesc și 35 de minute de pârtia Rarău.</p></details>
+<details><summary>Câte persoane puteți caza?</summary><p>Avem 7 camere disponibile, cu 14 locuri.</p></details>
+<details><summary>Se pot închiria camere separate?</summary><p>Vara, da: 250 lei pe cameră pe noapte, minim 2 nopți în weekend și minim o noapte în timpul săptămânii. Iarna (noiembrie – martie) se închiriază doar toate cele 7 camere împreună, doar pentru grupul vostru, minim 2 nopți, la 2.500 lei pe noapte.</p></details>
+<details><summary>Oferiți mic dejun sau masă?</summary><p>Oferim doar cazare. Aveți la dispoziție o bucătărie complet utilată, salonul, curtea și foișoarele cu grătar și cuptor, ca să gătiți ca acasă.</p></details>
+<details><summary>Ciubărul este inclus în preț?</summary><p>Ciubărul cu hidromasaj se plătește separat. Spuneți-ne la rezervare dacă îl doriți și vi-l pregătim.</p></details>
+<details><summary>Se pot organiza evenimente?</summary><p>Da. Salonul are aproximativ 80 de locuri, potrivit pentru botezuri, aniversări, mese festive sau teambuilding. Evenimentele se plătesc separat, iar prețul îl stabilim la cerere, în funcție de numărul de invitați.</p></details>
+<details><summary>Acceptați animale de companie?</summary><p>De regulă nu, dar putem discuta la cerere. Scrieți-ne înainte de rezervare.</p></details>
+<details><summary>Se poate face foc de tabără?</summary><p>Da, la cerere. Grătarul și cuptorul din foișor sunt la dispoziția voastră.</p></details>
+<details><summary>La ce oră este check-in-ul?</summary><p>Check-in de la ora 14:00, check-out până la ora 12:00. Wi-Fi-ul și parcarea în curte sunt gratuite.</p></details>
+<details><summary>Cum pot rezerva?</summary><p>Alegeți datele în calendarul de rezervare de pe site și vă sunăm pentru confirmare, fără să plătiți nimic acum. Ne puteți scrie și pe WhatsApp sau ne puteți suna la 0733 623 000.</p></details>
+</div>
+</div>
+</section>
+<section>
+<div>
+<h2>Contact</h2>
+<div></div>
+<p>
+Calea Cernăuțiului 5, Braniștea, jud. Suceava
+</p>
+<div>
+</div>
+<a href="https://maps.app.goo.gl/fGCbCsRtcbRnctTH8" target="_blank" data-delay="80" aria-label="Deschide locația în Google Maps">
+Navighează spre Cheile Braniștei
+</a>
+<div data-delay="140">
+<a href="tel:0733623000"> 0733 623 000</a>
+<a href="mailto:cheilebranistei@gmail.com"> Email</a>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d5746165c7694d72bc28e3d435e04534"}'></script>
 </body>
 </html>
