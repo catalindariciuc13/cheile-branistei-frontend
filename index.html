@@ -157,7 +157,7 @@ a{color:inherit}
     addEventListener('DOMContentLoaded', function () {
       var rv = document.getElementById('rv'), md = z % 10000, t;
       if (md <= 110) document.getElementById('rv-urare').textContent = 'La mulți ani, ' + d.getFullYear() + '!';
-      if (z > 20270101) document.getElementById('rv-cand').textContent = 'În curând deschidem ușa unui site nou.';
+      if (z > 20270105) document.getElementById('rv-cand').textContent = 'În curând deschidem ușa unui site nou.';
       rv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') rv.classList.toggle('larg', Math.abs(e.clientX - innerWidth / 2) < innerWidth * .19); });
       rv.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') rv.classList.remove('larg'); });
       rv.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || e.target.closest('a')) return; rv.classList.add('larg'); clearTimeout(t); t = setTimeout(function () { rv.classList.remove('larg'); }, 1800); });
@@ -182,7 +182,7 @@ a{color:inherit}
   <p class="rv-urare" id="rv-urare">Sărbători fericite!</p>
   <div class="rv-text">
     <p class="rv-titlu" role="heading" aria-level="1">Revenim cu o surpriză</p>
-    <p class="rv-cand" id="rv-cand">Pe 1 ianuarie deschidem ușa unui site nou.</p>
+    <p class="rv-cand" id="rv-cand">Pe 5 ianuarie deschidem ușa unui site nou.</p>
     <p class="rv-rez">Până atunci, pentru rezervări ne găsiți la telefon sau pe WhatsApp.</p>
     <div class="rv-act">
       <a class="buton" href="tel:+40733623000">0733 623 000</a>
